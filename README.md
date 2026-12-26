@@ -6,7 +6,7 @@ parda-gateway sits between your application and an AI model. It finds personal d
 
 ![The demo page. Your side shows real values, Gemini's side shows only placeholders.](docs/demo.png)
 
-> **Under active development.** It works from start to end, but it does not find names, addresses or numbers written in words yet. Use made-up data only.
+> **Under active development.** It works from start to end, but it does not find names or addresses yet. Use made-up data only.
 
 ## Why parda-gateway
 
@@ -19,6 +19,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Indian PII detection:** PAN, Aadhaar, phone numbers, UPI IDs, bank cards and email addresses
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
 - **Messy input:** handles spaces, hyphens and dots inside numbers, and Hinglish sentences
+- **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
@@ -79,7 +80,8 @@ Gemini receives `<PAN_1>`, and the reply comes back with the real PAN in place. 
 ```mermaid
 flowchart TD
     A["Your app"] --> B["Gateway"]
-    B --> C["Detect: patterns, checksums and nearby words"]
+    B --> N["Read number words and Hindi digits"]
+    N --> C["Detect: patterns, checksums and nearby words"]
     C --> D["Replace each value with a placeholder"]
     D -->|"safe text"| E["Gemini"]
     D -->|"real values"| F[("Vault, in memory")]
@@ -97,9 +99,9 @@ The benchmark creates 1,200 made-up messages containing 1,204 pieces of personal
 | Clean | `My PAN is ABCDE1234F` | 100% |
 | Hinglish | `mera number 98765 43210 hai` | 100% |
 | Typos and spacing | `ABCDE 1234 F` | 95% |
-| Numbers in words | `nau aath saat double five` | 0% |
+| Numbers in words | `nau aath saat double five` | 100% |
 | Names and addresses | `Rahul Sharma, Andheri West` | 0% |
-| **All** | | **57.8%** |
+| **All** | | **74.4%** |
 
 It also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
 
@@ -135,7 +137,7 @@ benchmark/        Message generator and scoring
 ## Planned
 
 - Names and addresses, using an NER model that runs locally
-- Numbers written in words and Devanagari digits
+- Hindi number pairs, such as "atthanve chhihattar"
 - Numbers split across several messages
 - Streaming replies
 - Encrypted storage for placeholders

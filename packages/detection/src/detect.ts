@@ -3,6 +3,7 @@ import { detectCard } from "./card.ts";
 import { detectEmail } from "./email.ts";
 import { detectPan } from "./pan.ts";
 import { detectPhone } from "./phone.ts";
+import { detectSpoken } from "./spoken.ts";
 import type { Finding } from "./types.ts";
 import { detectUpi } from "./upi.ts";
 
@@ -28,8 +29,14 @@ function mergeOverlaps(findings: Finding[]): Finding[] {
   return merged;
 }
 
+const DETECTORS = [detectEmail, detectCard, detectUpi, detectAadhaar, detectPan, detectPhone];
+
+function runDetectors(text: string): Finding[] {
+  return DETECTORS.flatMap((detector) => detector(text));
+}
+
 /** Runs every detector and returns the findings in text order, with no overlaps. */
 export function detect(text: string): Finding[] {
-  const detectors = [detectEmail, detectCard, detectUpi, detectAadhaar, detectPan, detectPhone];
-  return mergeOverlaps(detectors.flatMap((detector) => detector(text)));
+  // The original text is always checked too, so reading words can only add findings.
+  return mergeOverlaps([...runDetectors(text), ...detectSpoken(text, runDetectors)]);
 }

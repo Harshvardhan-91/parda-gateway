@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fill, generate } from "../src/generate.ts";
+import { readHandwritten, readLine } from "../src/handwritten.ts";
 import { isCaught, score } from "../src/score.ts";
 
 describe("the question paper", () => {
@@ -26,6 +27,22 @@ describe("the question paper", () => {
       expect(message.labels.length > 0).toBe(message.category !== "lookalike");
       expect(message.text).not.toMatch(/[{}]/);
     }
+  });
+});
+
+describe("the hand-written exam", () => {
+  it("marks exactly where each secret is", () => {
+    const { text, labels } = readLine("{NAME:Asha Rao}, {ADDRESS:22 MG Road, Pune} se");
+
+    expect(text).toBe("Asha Rao, 22 MG Road, Pune se");
+    expect(labels.map((l) => [l.type, text.slice(l.start, l.end)])).toEqual([
+      ["NAME", "Asha Rao"],
+      ["ADDRESS", "22 MG Road, Pune"],
+    ]);
+  });
+
+  it("has no marks left in the text", () => {
+    for (const { text } of readHandwritten()) expect(text).not.toMatch(/[{}#]/);
   });
 });
 

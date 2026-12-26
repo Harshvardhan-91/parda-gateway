@@ -3,11 +3,11 @@
   "messages": 1200,
   "total": {
     "secrets": 1204,
-    "caught": 896,
-    "missed": 308,
-    "recall": "74.4%",
+    "caught": 1048,
+    "missed": 156,
+    "recall": "87.0%",
     "falseAlarms": 50,
-    "precision": "94.7%"
+    "precision": "95.5%"
   },
   "categories": {
     "clean": {
@@ -44,11 +44,11 @@
     },
     "names": {
       "secrets": 298,
-      "caught": 0,
-      "missed": 298,
-      "recall": "0.0%",
+      "caught": 152,
+      "missed": 146,
+      "recall": "51.0%",
       "falseAlarms": 0,
-      "precision": "-"
+      "precision": "100.0%"
     },
     "lookalike": {
       "secrets": 0,
@@ -92,13 +92,34 @@
     },
     "NAME": {
       "secrets": 152,
-      "caught": 0,
-      "recall": "0.0%"
+      "caught": 152,
+      "recall": "100.0%"
     },
     "ADDRESS": {
       "secrets": 146,
       "caught": 0,
       "recall": "0.0%"
+    }
+  },
+  "handwritten": {
+    "messages": 69,
+    "secrets": 46,
+    "caught": 29,
+    "missed": 17,
+    "recall": "63.0%",
+    "falseAlarms": 1,
+    "precision": "96.9%",
+    "types": {
+      "NAME": {
+        "secrets": 30,
+        "caught": 29,
+        "recall": "96.7%"
+      },
+      "ADDRESS": {
+        "secrets": 16,
+        "caught": 0,
+        "recall": "0.0%"
+      }
     }
   }
 }

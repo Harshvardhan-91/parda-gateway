@@ -107,14 +107,15 @@ The benchmark creates 1,200 made-up messages containing 1,204 pieces of personal
 | Hinglish | `mera number 98765 43210 hai` | 100% |
 | Typos and spacing | `ABCDE 1234 F` | 95% |
 | Numbers in words | `nau aath saat double five` | 100% |
-| Names and addresses | `Rahul Sharma, Andheri West` | 0% |
-| **All** | | **74.4%** |
+| Names | `Main Rahul Sharma bol raha hoon` | 100% |
+| Addresses | `House 12, Civil Lines, Agra` | 0% |
+| **All** | | **87.0%** |
 
-These scores are for the rules only. The benchmark does not use the names model yet. On a separate hand-written exam of 69 messages, the model found 29 of 30 names.
+The generated names are easy, so there is also a harder [hand-written exam](benchmark/names-exam.txt) with lowercase names, Hindi script and words that only look like names. There it caught 29 of 30 names, with 1 false alarm. The model and its settings were chosen using this exam.
 
-It also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
+The main benchmark also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
 
-These messages are generated, and some formats were fixed after seeing them fail here, so expect lower numbers on real messages. Run it yourself with `pnpm benchmark`. Results are saved in [`benchmark/results.json`](benchmark/results.json).
+These messages are generated, and some formats were fixed after seeing them fail here, so expect lower numbers on real messages. To run it yourself, start the names service with `pnpm detector`, then run `pnpm benchmark` in another terminal. Results are saved in [`benchmark/results.json`](benchmark/results.json).
 
 ## Privacy and security
 
@@ -143,7 +144,8 @@ benchmark/        Message generator and scoring
 | `pnpm dev:no-names` | The same without the Python service |
 | `pnpm demo "message"` | Shows every step in the terminal. Needs `pnpm dev` running |
 | `pnpm test` | Runs all tests |
-| `pnpm benchmark` | Runs the benchmark |
+| `pnpm detector` | Starts only the Python service |
+| `pnpm benchmark` | Runs the benchmark. Needs the Python service running |
 | `pnpm typecheck` | Checks types |
 
 ## Planned

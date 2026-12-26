@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @parda/detector --filter @parda/gateway --filter @parda/dashboard dev",
     "dev:no-names": "NAME_DETECTION=off pnpm --parallel --filter @parda/gateway --filter @parda/dashboard dev",
+    "detector": "pnpm --filter @parda/detector dev",
     "demo": "pnpm --silent --filter @parda/gateway demo",
     "benchmark": "pnpm --filter @parda/benchmark start",
     "test": "pnpm -r test",

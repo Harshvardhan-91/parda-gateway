@@ -5,10 +5,10 @@ import * as fake from "./values.ts";
 export const CATEGORIES = ["clean", "hinglish", "messy", "words", "names", "lookalike"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** NAME and ADDRESS have no detector yet, so the benchmark shows them as missed. */
-export type LabelType = EntityType | "NAME" | "ADDRESS";
+/** ADDRESS has no detector yet, so the benchmark shows it as missed. */
+export type LabelType = EntityType | "ADDRESS";
 export type Label = { type: LabelType; start: number; end: number };
-export type Message = { category: Category; text: string; labels: Label[] };
+export type Message = { category: Category | "handwritten"; text: string; labels: Label[] };
 
 type Values = Partial<Record<LabelType, string>>;
 

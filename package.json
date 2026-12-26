@@ -8,6 +8,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "dev": "pnpm --filter @parda/gateway dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }

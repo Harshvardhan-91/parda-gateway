@@ -3,6 +3,7 @@ import { findRepeatedNames, findSplitNumbers, redact, restore, Vault, type Findi
 import type { RequestHandler } from "express";
 import type { AskModel, ChatMessage, ModelReply, StreamModel } from "./model.ts";
 import { sendStream } from "./stream.ts";
+import { countHidden } from "./usage.ts";
 
 export type Detect = (text: string) => Finding[] | Promise<Finding[]>;
 
@@ -79,6 +80,10 @@ export function chatHandler(
       res.status(503).json({ error: "detection_failed" });
       return;
     }
+
+    // Older messages come again with every request, and were already counted the first time.
+    const firstNew = messages.findLastIndex(({ role }) => role === "assistant") + 1;
+    countHidden(res, hidden.findings.slice(firstNew).flat());
 
     if (wantsStream) {
       await sendStream(res, (signal) => streamModel!(hidden.messages, signal), hidden.vault);

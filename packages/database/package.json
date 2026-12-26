@@ -6,8 +6,9 @@
   "exports": "./src/index.ts",
   "scripts": {
     "postinstall": "prisma7 generate",
-    "migrate": "prisma7 migrate deploy",
-    "keys": "node --env-file-if-exists=../../.env src/cli.ts",
+    "migrate": "prisma7 generate && prisma7 migrate deploy",
+    "keys": "node --env-file-if-exists=../../.env src/cli.ts keys",
+    "usage": "node --env-file-if-exists=../../.env src/cli.ts usage",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

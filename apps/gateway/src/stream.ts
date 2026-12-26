@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { createRestorer, type Vault } from "@parda/detection";
 import type { Response } from "express";
 import type { ModelPiece } from "./model.ts";
+import { markFailed } from "./usage.ts";
 
 /**
  * Sends the AI's reply piece by piece, in the same format as OpenAI, with the real values put
@@ -63,6 +64,7 @@ export async function sendStream(
       res.status(502).json({ error: "model_failed" });
       return;
     }
+    markFailed(res);
     // Without [DONE], the app knows that the reply is not complete.
     res.end(`data: ${JSON.stringify({ error: { message: "model_failed" } })}\n\n`);
   }

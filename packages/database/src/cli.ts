@@ -1,11 +1,15 @@
-import { connectDatabase, createApiKey, listApiKeys, revokeApiKey } from "./index.ts";
+import { connectDatabase, createApiKey, getUsage, listApiKeys, revokeApiKey } from "./index.ts";
 
 const HELP = `Usage:
   pnpm keys create "My app"   Makes a new key for an app
   pnpm keys list              Shows all keys
-  pnpm keys revoke 1          Turns off the key with this id`;
+  pnpm keys revoke 1          Turns off the key with this id
+  pnpm usage                  Shows what each app did today
+  pnpm usage 7                Shows the last 7 days`;
 
-const [command, value = ""] = process.argv.slice(2);
+const [group, ...args] = process.argv.slice(2);
+const command = group === "usage" ? "usage" : args[0];
+const value = (group === "usage" ? args[0] : args[1]) ?? "";
 const url = process.env.DATABASE_URL;
 
 function stop(message: string): never {
@@ -30,6 +34,21 @@ try {
   } else if (command === "revoke" && /^[0-9]{1,9}$/.test(value)) {
     if (!(await revokeApiKey(db, Number(value)))) stop(`There is no working key with id ${value}.`);
     console.log(`Key ${value} is off now.`);
+  } else if (command === "usage" && /^(?:[1-9][0-9]{0,2})?$/.test(value)) {
+    const days = Number(value || 1);
+    // Whole days on this computer's clock, so "today" starts at midnight.
+    const since = new Date();
+    since.setHours(0, 0, 0, 0);
+    since.setDate(since.getDate() - (days - 1));
+
+    const projects = await getUsage(db, since);
+    console.log(days === 1 ? "Today\n" : `Last ${days} days\n`);
+    if (projects.length === 0) console.log("No requests yet.");
+    for (const { name, requests, failed, hidden } of projects) {
+      const types = Object.entries(hidden).map(([type, count]) => `${count} ${type}`);
+      console.log(`${name}: ${requests} requests, ${failed} failed`);
+      console.log(`  Hidden: ${types.join(", ") || "nothing"}`);
+    }
   } else {
     stop(HELP);
   }

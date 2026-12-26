@@ -4,6 +4,7 @@ import { requireKey, type FindProject } from "./auth.ts";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler } from "./demo-chat.ts";
 import type { AskModel, StreamModel } from "./model.ts";
+import { countHidden, trackUsage, type SaveUsage } from "./usage.ts";
 
 type Options = {
   /** Finds personal data. Without it, only the rules run and names are not found. */
@@ -14,6 +15,8 @@ type Options = {
   streamModel?: StreamModel | undefined;
   /** Checks API keys. Without it, everyone who can connect can use the gateway. */
   findProject?: FindProject | undefined;
+  /** Saves how much each project uses the gateway. Works only together with findProject. */
+  saveUsage?: SaveUsage | undefined;
   /** Adds the endpoint used by the demo page. */
   demo?: boolean;
 };
@@ -24,6 +27,7 @@ export function createApp({
   askModel,
   streamModel,
   findProject,
+  saveUsage,
   demo = false,
 }: Options = {}): Express {
   const app = express();
@@ -32,7 +36,7 @@ export function createApp({
   if (findProject) app.use("/v1", requireKey(findProject));
   app.use(express.json({ limit: "100kb" }));
 
-  app.post("/v1/redact", async (req, res) => {
+  app.post("/v1/redact", trackUsage("redact", saveUsage), async (req, res) => {
     const text: unknown = req.body?.text;
     if (typeof text !== "string") {
       res.status(400).json({ error: "text_must_be_a_string" });
@@ -41,14 +45,20 @@ export function createApp({
 
     try {
       const findings = findRepeatedNames([text], [await detect(text)])[0]!;
-      res.json({ text: redact(text, findings), findings });
+      const hidden = redact(text, findings);
+      countHidden(res, findings);
+      res.json({ text: hidden, findings });
     } catch {
       // Fail closed: never send the original text back.
       res.status(503).json({ error: "detection_failed" });
     }
   });
 
-  app.post("/v1/chat/completions", chatHandler(detect, askModel, streamModel));
+  app.post(
+    "/v1/chat/completions",
+    trackUsage("chat", saveUsage),
+    chatHandler(detect, askModel, streamModel),
+  );
 
   if (demo) app.post("/demo/chat", demoChatHandler(detect, askModel));
 

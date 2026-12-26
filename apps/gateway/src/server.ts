@@ -1,4 +1,4 @@
-import { connectDatabase, findProjectId } from "@parda/database";
+import { connectDatabase, findProjectId, saveUsage } from "@parda/database";
 import { createApp } from "./app.ts";
 import { checksNames, detectFromSettings } from "./detection.ts";
 import { createModel, createStreamModel, DEFAULT_MODEL } from "./model.ts";
@@ -14,6 +14,7 @@ const app = createApp({
   askModel: apiKey ? createModel({ apiKey, model }) : undefined,
   streamModel: apiKey ? createStreamModel({ apiKey, model }) : undefined,
   findProject: db && ((key) => findProjectId(db, key)),
+  saveUsage: db && ((usage) => saveUsage(db, usage)),
   demo: true,
 });
 

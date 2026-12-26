@@ -20,6 +20,7 @@ export function requireKey(findProject: FindProject): RequestHandler {
       res.status(401).set("WWW-Authenticate", "Bearer").json({ error: "invalid_api_key" });
       return;
     }
+    res.locals.projectId = projectId;
     next();
   };
 }

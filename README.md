@@ -28,6 +28,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
+- **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
@@ -71,6 +72,13 @@ curl -X POST http://localhost:8080/v1/redact \
 ```
 
 With the OpenAI library, pass the key as `apiKey`. The demo page works without a key.
+
+See what each app did today with `pnpm usage`, or in the last 7 days with `pnpm usage 7`:
+
+```
+Bank chatbot: 2 requests, 0 failed
+  Hidden: 1 ADDRESS, 1 PAN, 1 PHONE
+```
 
 ## Usage
 
@@ -161,7 +169,7 @@ These messages are generated, and some formats were fixed after seeing them fail
 
 - **Local detection:** raw text is never sent to an external model for detection.
 - **No PII in logs:** messages, findings and provider errors are never logged.
-- **Messages are not stored:** real values stay in memory for one request, then they are gone.
+- **Messages are not stored:** real values stay in memory for one request, then they are gone. With API keys on, only counts are saved, such as `{"PAN": 1}`.
 - **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
 - **Keys are stored as hashes:** someone who reads the database can't get a working key from it. If a key can't be checked, the request is blocked.
 - **Local only for now:** the gateway accepts connections only from your own computer, because the demo page has no login yet.
@@ -174,7 +182,7 @@ apps/
   dashboard/      Next.js demo page
 packages/
   detection/      Patterns, checksums, masking and restoring
-  database/       PostgreSQL tables and API keys
+  database/       PostgreSQL tables, API keys and usage counts
 services/
   detector/       Python service that finds names
 benchmark/        Message generator and scoring
@@ -187,6 +195,7 @@ benchmark/        Message generator and scoring
 | `pnpm demo "message"` | Shows every step in the terminal. Needs `pnpm dev` running |
 | `pnpm db` | Starts the database and creates its tables |
 | `pnpm keys` | Makes, lists and turns off API keys |
+| `pnpm usage` | Shows what each app did today |
 | `pnpm test` | Runs all tests. The database tests need `DATABASE_URL` |
 | `pnpm detector` | Starts only the Python service |
 | `pnpm benchmark` | Runs the benchmark. Needs the Python service running |
@@ -196,7 +205,7 @@ benchmark/        Message generator and scoring
 
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
-- Login, per-project policies and usage counts in the dashboard
+- Dashboard with login, usage charts and per-project policies
 - TypeScript SDK and Docker Compose setup
 
 ## Limitations

@@ -48,6 +48,9 @@ importers:
 
   packages/detection:
     devDependencies:
+      '@types/node':
+        specifier: ^22.20.8
+        version: 22.20.8
       typescript:
         specifier: ^7.1.2
         version: 7.1.2

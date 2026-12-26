@@ -1,4 +1,5 @@
 export { detectAadhaar } from "./aadhaar.ts";
+export { detectCard } from "./card.ts";
 export { detect } from "./detect.ts";
 export { detectEmail } from "./email.ts";
 export { detectPan } from "./pan.ts";

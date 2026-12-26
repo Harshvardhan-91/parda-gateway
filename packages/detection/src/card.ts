@@ -1,0 +1,41 @@
+import { passesLuhn } from "./luhn.ts";
+import type { Finding } from "./types.ts";
+
+// The three ways a card number is usually written, with small gaps allowed between groups.
+const GAP = String.raw`[\s-]{0,3}`;
+const FOUR_GROUPS = `[2-68][0-9]{3}${GAP}[0-9]{4}${GAP}[0-9]{4}${GAP}[0-9]{4}`;
+const AMEX = `3[47][0-9]{2}${GAP}[0-9]{6}${GAP}[0-9]{5}`;
+const NO_GAPS = "[2-68][0-9]{12,18}";
+
+// (?=...) looks ahead without using up the text, so digits before a card can't hide it.
+const CARD = new RegExp(
+  `(?<![A-Z0-9])(?=(${FOUR_GROUPS}|${AMEX}|${NO_GAPS})(?![0-9]))`,
+  "gi",
+);
+
+const MENTIONS_CARD = /(?<![A-Z])cards?(?![A-Z])|कार्ड/i;
+
+/**
+ * A correct check digit counts as a card. A wrong one counts only if the message mentions a
+ * card, because it is probably a real number with a typing mistake.
+ * Findings can overlap each other. detect() merges them.
+ */
+export function detectCard(text: string): Finding[] {
+  const mentioned = MENTIONS_CARD.test(text);
+  const findings: Finding[] = [];
+
+  for (const match of text.matchAll(CARD)) {
+    const value = match[1]!;
+    const valid = passesLuhn(value.replace(/[\s-]/g, ""));
+    if (!valid && !mentioned) continue;
+
+    findings.push({
+      type: "CARD",
+      start: match.index,
+      end: match.index + value.length,
+      // Higher than Aadhaar, because the first 12 digits of a card can look like an Aadhaar.
+      score: valid ? 0.97 : 0.6,
+    });
+  }
+  return findings;
+}

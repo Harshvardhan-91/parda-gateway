@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @parda/gateway dev",
+    "benchmark": "pnpm --filter @parda/benchmark start",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }

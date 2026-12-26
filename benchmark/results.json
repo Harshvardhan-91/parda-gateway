@@ -1,0 +1,104 @@
+{
+  "seed": 2026,
+  "messages": 1200,
+  "total": {
+    "secrets": 1204,
+    "caught": 604,
+    "missed": 600,
+    "recall": "50.2%",
+    "falseAlarms": 50,
+    "precision": "92.4%"
+  },
+  "categories": {
+    "clean": {
+      "secrets": 251,
+      "caught": 251,
+      "missed": 0,
+      "recall": "100.0%",
+      "falseAlarms": 0,
+      "precision": "100.0%"
+    },
+    "hinglish": {
+      "secrets": 255,
+      "caught": 255,
+      "missed": 0,
+      "recall": "100.0%",
+      "falseAlarms": 0,
+      "precision": "100.0%"
+    },
+    "messy": {
+      "secrets": 200,
+      "caught": 98,
+      "missed": 102,
+      "recall": "49.0%",
+      "falseAlarms": 0,
+      "precision": "100.0%"
+    },
+    "words": {
+      "secrets": 200,
+      "caught": 0,
+      "missed": 200,
+      "recall": "0.0%",
+      "falseAlarms": 0,
+      "precision": "-"
+    },
+    "names": {
+      "secrets": 298,
+      "caught": 0,
+      "missed": 298,
+      "recall": "0.0%",
+      "falseAlarms": 0,
+      "precision": "-"
+    },
+    "lookalike": {
+      "secrets": 0,
+      "caught": 0,
+      "missed": 0,
+      "recall": "-",
+      "falseAlarms": 50,
+      "precision": "0.0%"
+    }
+  },
+  "types": {
+    "CARD": {
+      "secrets": 74,
+      "caught": 61,
+      "recall": "82.4%"
+    },
+    "EMAIL": {
+      "secrets": 106,
+      "caught": 92,
+      "recall": "86.8%"
+    },
+    "PHONE": {
+      "secrets": 314,
+      "caught": 179,
+      "recall": "57.0%"
+    },
+    "AADHAAR": {
+      "secrets": 202,
+      "caught": 88,
+      "recall": "43.6%"
+    },
+    "PAN": {
+      "secrets": 157,
+      "caught": 136,
+      "recall": "86.6%"
+    },
+    "UPI": {
+      "secrets": 53,
+      "caught": 48,
+      "recall": "90.6%"
+    },
+    "NAME": {
+      "secrets": 152,
+      "caught": 0,
+      "recall": "0.0%"
+    },
+    "ADDRESS": {
+      "secrets": 146,
+      "caught": 0,
+      "recall": "0.0%"
+    }
+  }
+}

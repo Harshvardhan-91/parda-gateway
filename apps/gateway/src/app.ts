@@ -2,19 +2,26 @@ import { detect as detectWithRules, findRepeatedNames, redact } from "@parda/det
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler } from "./demo-chat.ts";
-import type { AskModel } from "./model.ts";
+import type { AskModel, StreamModel } from "./model.ts";
 
 type Options = {
   /** Finds personal data. Without it, only the rules run and names are not found. */
   detect?: Detect;
   /** Without it, only /v1/redact works. */
   askModel?: AskModel | undefined;
+  /** Used when an app asks for the reply piece by piece. */
+  streamModel?: StreamModel | undefined;
   /** Adds the endpoint used by the demo page. */
   demo?: boolean;
 };
 
 /** Builds the API. */
-export function createApp({ detect = detectWithRules, askModel, demo = false }: Options = {}): Express {
+export function createApp({
+  detect = detectWithRules,
+  askModel,
+  streamModel,
+  demo = false,
+}: Options = {}): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));
@@ -35,7 +42,7 @@ export function createApp({ detect = detectWithRules, askModel, demo = false }: 
     }
   });
 
-  app.post("/v1/chat/completions", chatHandler(detect, askModel));
+  app.post("/v1/chat/completions", chatHandler(detect, askModel, streamModel));
 
   if (demo) app.post("/demo/chat", demoChatHandler(detect, askModel));
 

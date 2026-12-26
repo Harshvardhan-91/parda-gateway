@@ -73,7 +73,6 @@ describe("POST /v1/chat/completions", () => {
     ["messages are empty", { messages: [] }],
     ["the role is unknown", { messages: [{ role: "tool", content: "hi" }] }],
     ["the content is not text", { messages: [{ role: "user", content: [{ type: "text", text: "hi" }] }] }],
-    ["streaming is asked for", { stream: true, messages: [user("hi")] }],
   ])("returns 400 when %s, without asking the AI", async (_name, body) => {
     const { askModel, received } = pretendModel("ok");
 

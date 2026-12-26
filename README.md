@@ -26,6 +26,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Numbers split across messages:** "mera number 98765" and then "43210" are joined, and both parts are hidden
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
+- **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
@@ -81,7 +82,21 @@ curl -X POST http://localhost:8080/v1/chat/completions \
   -d '{"messages": [{"role": "user", "content": "Mera PAN ABCDE1234F hai. Ek line me confirm karo."}]}'
 ```
 
-Gemini receives `<PAN_1>`, and the reply comes back with the real PAN in place. Streaming is not supported yet.
+Gemini receives `<PAN_1>`, and the reply comes back with the real PAN in place.
+
+Add `"stream": true` to get the reply piece by piece. The format is the same as OpenAI's, so its library works too:
+
+```js
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://localhost:8080/v1", apiKey: "not-needed" });
+const stream = await client.chat.completions.create({
+  model: "not-used", // The gateway uses GEMINI_MODEL from .env
+  messages: [{ role: "user", content: "Mera PAN ABCDE1234F hai. Confirm karo." }],
+  stream: true,
+});
+for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+```
 
 ## How it works
 
@@ -156,7 +171,6 @@ benchmark/        Message generator and scoring
 ## Planned
 
 - Hindi number pairs, such as "atthanve chhihattar"
-- Streaming replies
 - Encrypted storage for placeholders
 - API keys, per-project policies and usage counts in the dashboard
 - TypeScript SDK and Docker Compose setup

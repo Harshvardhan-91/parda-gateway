@@ -116,10 +116,11 @@ describe("does not join", () => {
   });
 });
 
-it("stays fast on a very long chat", () => {
+// The gateway accepts up to 100 KB, and these are about as big as that allows.
+it("stays fast on the longest chats", () => {
   const start = performance.now();
-  hide(...Array.from({ length: 5000 }, () => "number 98 76 a 12 b 34 c 5"));
-  hide(...Array.from({ length: 20_000 }, () => "7"));
-  hide("number " + "98 a ".repeat(20_000), "number " + "12 b ".repeat(20_000));
+  hide(...Array.from({ length: 1800 }, () => "number 98 76 a 12 b 34 c 5"));
+  hide(...Array.from({ length: 3300 }, () => "7"));
+  hide("number " + "98 a ".repeat(10_000), "number " + "12 b ".repeat(10_000));
   expect(performance.now() - start).toBeLessThan(3000);
 });

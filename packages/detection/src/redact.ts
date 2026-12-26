@@ -3,6 +3,8 @@ import { Vault } from "./vault.ts";
 
 // Text that looks like one of our placeholders, such as <PAN_1>.
 const PLACEHOLDER = /<[A-Z]+_[0-9]+>/gi;
+// The start of one at the end of the text, such as "<PA". Ours are never longer than this.
+const UNFINISHED_PLACEHOLDER = /<(?:[A-Z]{1,10}(?:_[0-9]{0,10})?)?$/i;
 
 /**
  * Finds placeholders the user typed. We hide these too. Otherwise restore() would think they
@@ -42,4 +44,26 @@ export function redact(text: string, findings: Finding[], vault = new Vault()): 
 /** Puts the real values back. Placeholders the vault doesn't know are left unchanged. */
 export function restore(text: string, vault: Vault): string {
   return text.replace(PLACEHOLDER, (placeholder) => vault.reveal(placeholder) ?? placeholder);
+}
+
+/**
+ * Does the same as restore(), for a reply that arrives in small pieces. A placeholder can be cut
+ * in two, such as "<PHO" and "NE_1>", so an unfinished one is kept until the rest arrives.
+ */
+export function createRestorer(vault: Vault) {
+  let waiting = "";
+  return {
+    /** Takes the next piece and returns the text that is ready to show. */
+    push(piece: string): string {
+      const text = waiting + piece;
+      waiting = UNFINISHED_PLACEHOLDER.exec(text)?.[0] ?? "";
+      return restore(text.slice(0, text.length - waiting.length), vault);
+    },
+    /** Returns what is left when the reply is over. */
+    end(): string {
+      const rest = waiting;
+      waiting = "";
+      return rest;
+    },
+  };
 }

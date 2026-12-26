@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { findRepeatedNames, findSplitNumbers, redact, restore, Vault, type Finding } from "@parda/detection";
 import type { RequestHandler } from "express";
-import type { AskModel, ChatMessage, ModelReply } from "./model.ts";
+import type { AskModel, ChatMessage, ModelReply, StreamModel } from "./model.ts";
+import { sendStream } from "./stream.ts";
 
 export type Detect = (text: string) => Finding[] | Promise<Finding[]>;
 
@@ -52,18 +53,19 @@ export async function hideMessages(messages: ChatMessage[], detect: Detect) {
 }
 
 /** Hides personal data, asks the AI, then puts the real values back in its reply. */
-export function chatHandler(detect: Detect, askModel: AskModel | undefined): RequestHandler {
+export function chatHandler(
+  detect: Detect,
+  askModel: AskModel | undefined,
+  streamModel: StreamModel | undefined,
+): RequestHandler {
   return async (req, res) => {
     const messages = readMessages(req.body?.messages);
     if (!messages) {
       res.status(400).json({ error: "invalid_messages" });
       return;
     }
-    if (req.body.stream) {
-      res.status(400).json({ error: "streaming_not_supported" });
-      return;
-    }
-    if (!askModel) {
+    const wantsStream = Boolean(req.body.stream);
+    if (wantsStream ? !streamModel : !askModel) {
       res.status(503).json({ error: "model_not_configured" });
       return;
     }
@@ -78,9 +80,14 @@ export function chatHandler(detect: Detect, askModel: AskModel | undefined): Req
       return;
     }
 
+    if (wantsStream) {
+      await sendStream(res, (signal) => streamModel!(hidden.messages, signal), hidden.vault);
+      return;
+    }
+
     let reply: ModelReply;
     try {
-      reply = await askModel(hidden.messages);
+      reply = await askModel!(hidden.messages);
     } catch {
       res.status(502).json({ error: "model_failed" });
       return;

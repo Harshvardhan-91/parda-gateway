@@ -1,17 +1,15 @@
 import { ChatDemo } from "@/components/chat-demo";
+import { TopBar } from "@/components/top-bar";
 
 export default function Home() {
   return (
     <>
-      <header className="topbar">
-        <div className="brand">
-          <img src="/logo.svg" alt="" width={28} height={28} />
-          <span>Parda Gateway</span>
-        </div>
+      <TopBar>
+        <a href="/dashboard">Dashboard</a>
         <a href="https://github.com/Harshvardhan-91/parda-gateway" target="_blank" rel="noreferrer">
           View on GitHub
         </a>
-      </header>
+      </TopBar>
 
       <main>
         <ChatDemo>

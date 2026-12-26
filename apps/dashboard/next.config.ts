@@ -1,8 +1,15 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
+
+// The gateway and the dashboard share one .env, in the main folder.
+const envFile = "../../.env";
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  transpilePackages: ["@parda/database"],
+  serverExternalPackages: ["@prisma/client", "@prisma/adapter-pg", "pg"],
   // These two stop "next dev" from creating an AGENTS.md file.
   agentRules: false,
   experimental: { agentUpgrade: false },

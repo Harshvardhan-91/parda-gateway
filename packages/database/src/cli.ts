@@ -1,4 +1,4 @@
-import { connectDatabase, createApiKey, getUsage, listApiKeys, revokeApiKey } from "./index.ts";
+import { connectDatabase, createApiKey, getDayStarts, getUsage, listApiKeys, revokeApiKey } from "./index.ts";
 
 const HELP = `Usage:
   pnpm keys create "My app"   Makes a new key for an app
@@ -36,12 +36,7 @@ try {
     console.log(`Key ${value} is off now.`);
   } else if (command === "usage" && /^(?:[1-9][0-9]{0,2})?$/.test(value)) {
     const days = Number(value || 1);
-    // Whole days on this computer's clock, so "today" starts at midnight.
-    const since = new Date();
-    since.setHours(0, 0, 0, 0);
-    since.setDate(since.getDate() - (days - 1));
-
-    const projects = await getUsage(db, since);
+    const projects = await getUsage(db, getDayStarts(days)[0]!);
     console.log(days === 1 ? "Today\n" : `Last ${days} days\n`);
     if (projects.length === 0) console.log("No requests yet.");
     for (const { name, requests, failed, hidden } of projects) {

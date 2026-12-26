@@ -2,7 +2,15 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/client.ts";
 
 export { createApiKey, findProjectId, listApiKeys, revokeApiKey } from "./keys.ts";
-export { getUsage, saveUsage, type ProjectUsage, type Usage } from "./usage.ts";
+export {
+  getDailyUsage,
+  getDayStarts,
+  getUsage,
+  saveUsage,
+  type DayUsage,
+  type ProjectUsage,
+  type Usage,
+} from "./usage.ts";
 
 export type Database = PrismaClient;
 

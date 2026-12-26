@@ -17,6 +17,18 @@ export type ProjectUsage = {
   hidden: Record<string, number>;
 };
 
+export type DayUsage = { day: Date; requests: number; hidden: number };
+
+/** The midnights that start each of the last days, on this computer's clock. Today is the last. */
+export function getDayStarts(days: number): Date[] {
+  return Array.from({ length: days }, (_, i) => {
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() - (days - 1 - i));
+    return day;
+  });
+}
+
 export async function saveUsage(db: Database, usage: Usage): Promise<void> {
   // Each field is named, so nothing else can be saved by mistake.
   const { projectId, endpoint, status, durationMs, hidden } = usage;
@@ -47,4 +59,21 @@ export async function getUsage(db: Database, since: Date): Promise<ProjectUsage[
       types.filter(({ projectId }) => projectId === id).map(({ type, count }) => [type, count]),
     ),
   }));
+}
+
+/** Adds up the requests of each day. Takes the result of getDayStarts, and keeps empty days. */
+export async function getDailyUsage(db: Database, dayStarts: Date[]): Promise<DayUsage[]> {
+  const rows = await db.$queryRaw<{ day: number; requests: number; hidden: number }[]>`
+    SELECT width_bucket(r."createdAt", ${dayStarts}::timestamptz[]) AS "day",
+           count(*)::int AS "requests",
+           coalesce(sum((SELECT sum(h.value::int) FROM jsonb_each_text(r."hidden") h)), 0)::int AS "hidden"
+    FROM "Request" r
+    WHERE r."createdAt" >= ${dayStarts[0]}
+    GROUP BY 1`;
+
+  const byDay = new Map(rows.map((row) => [row.day, row]));
+  return dayStarts.map((day, i) => {
+    const { requests = 0, hidden = 0 } = byDay.get(i + 1) ?? {};
+    return { day, requests, hidden };
+  });
 }

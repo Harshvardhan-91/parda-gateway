@@ -29,6 +29,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
+- **Dashboard:** charts of requests and hidden values, behind a password
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
@@ -79,6 +80,12 @@ See what each app did today with `pnpm usage`, or in the last 7 days with `pnpm 
 Bank chatbot: 2 requests, 0 failed
   Hidden: 1 ADDRESS, 1 PAN, 1 PHONE
 ```
+
+### Dashboard
+
+Add an `ADMIN_PASSWORD` of at least 12 characters to your `.env`, restart `pnpm dev`, and open `http://localhost:3000/dashboard`. It needs the database from the step above.
+
+![The dashboard, with made-up numbers.](docs/dashboard.png)
 
 ## Usage
 
@@ -172,14 +179,14 @@ These messages are generated, and some formats were fixed after seeing them fail
 - **Messages are not stored:** real values stay in memory for one request, then they are gone. With API keys on, only counts are saved, such as `{"PAN": 1}`.
 - **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
 - **Keys are stored as hashes:** someone who reads the database can't get a working key from it. If a key can't be checked, the request is blocked.
-- **Local only for now:** the gateway accepts connections only from your own computer, because the demo page has no login yet.
+- **Local only for now:** the gateway accepts connections only from your own computer, because the demo page has no login.
 
 ## Project structure
 
 ```
 apps/
   gateway/        Express API
-  dashboard/      Next.js demo page
+  dashboard/      Next.js demo page and dashboard
 packages/
   detection/      Patterns, checksums, masking and restoring
   database/       PostgreSQL tables, API keys and usage counts
@@ -205,7 +212,7 @@ benchmark/        Message generator and scoring
 
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
-- Dashboard with login, usage charts and per-project policies
+- Managing API keys and per-project policies in the dashboard
 - TypeScript SDK and Docker Compose setup
 
 ## Limitations

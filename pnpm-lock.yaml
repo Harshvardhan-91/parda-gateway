@@ -10,6 +10,9 @@ importers:
 
   apps/dashboard:
     dependencies:
+      '@parda/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       next:
         specifier: ^16.5.3
         version: 16.5.3(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -32,6 +35,9 @@ importers:
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(jiti@2.7.0))
 
   apps/gateway:
     dependencies:

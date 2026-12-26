@@ -36,8 +36,8 @@ const REPEAT_WORDS = new Map([
   ["ट्रिपल", 3],
 ]);
 
-// These also mean "give" and "a", so at the edge of a number they may not belong to it.
-const COMMON_WORDS = new Set(["do", "ek", "दो", "एक"]);
+// These also mean "give", "a" and "oh!", so at the edge of a number they may not belong to it.
+const COMMON_WORDS = new Set(["do", "ek", "oh", "दो", "एक"]);
 const MAX_TRIM = 3;
 
 // The zero of each script: Arabic, Urdu, Hindi, Bengali, Punjabi, Gujarati, Odia, Tamil, Telugu,
@@ -48,7 +48,7 @@ const OTHER_DIGIT = /[٠-٩۰-۹०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-�
 const TOKEN = /[0-9]+|[\p{L}\p{M}]+/gu;
 const SMALL_GAP = /^[\s,.…–-]{0,4}$/;
 
-const PHONE_SHAPE = /^(?:(?:00)?91|0)?[6-9][0-9]{9}$/;
+export const PHONE_SHAPE = /^(?:(?:00)?91|0)?[6-9][0-9]{9}$/;
 
 /** One word or group of digits, such as "nau", "double five" or "98765". */
 type Part = {
@@ -127,6 +127,22 @@ function findRuns(text: string): Part[][] {
 }
 
 const join = (run: Part[]) => run.map((part) => part.digits).join("");
+
+/** "43210 do" means "give 43210", so this "do" is not a digit. */
+function trimAfterDigits(run: Part[]): Part[] {
+  const parts = [...run];
+  while (parts.length > 1 && parts.at(-1)!.common && !parts.at(-2)!.spoken) parts.pop();
+  while (parts.length > 1 && parts[0]!.common && !parts[1]!.spoken) parts.shift();
+  return parts;
+}
+
+/** Reads every group of digits in a text, also when they are written in words. */
+export function readNumbers(text: string): { value: string; start: number; end: number }[] {
+  return findRuns(toPlainDigits(text)).map((run) => {
+    const parts = trimAfterDigits(run);
+    return { value: join(parts), start: parts[0]!.start, end: parts.at(-1)!.end };
+  });
+}
 
 function looksComplete(digits: string): boolean {
   return (

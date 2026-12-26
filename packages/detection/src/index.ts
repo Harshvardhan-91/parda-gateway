@@ -9,6 +9,7 @@ export { detectPan } from "./pan.ts";
 export { detectPhone } from "./phone.ts";
 export { redact, restore } from "./redact.ts";
 export { findRepeatedNames } from "./repeated-names.ts";
+export { findSplitNumbers } from "./split-numbers.ts";
 export type { EntityType, Finding } from "./types.ts";
 export { detectUpi } from "./upi.ts";
 export { Vault } from "./vault.ts";

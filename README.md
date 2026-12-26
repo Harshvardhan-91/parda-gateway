@@ -23,6 +23,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
 - **Messy input:** handles spaces, hyphens and dots inside numbers, and Hinglish sentences
 - **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
+- **Numbers split across messages:** "mera number 98765" and then "43210" are joined, and both parts are hidden
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
@@ -155,7 +156,6 @@ benchmark/        Message generator and scoring
 ## Planned
 
 - Hindi number pairs, such as "atthanve chhihattar"
-- Numbers split across several messages
 - Streaming replies
 - Encrypted storage for placeholders
 - API keys, per-project policies and usage counts in the dashboard
@@ -166,5 +166,6 @@ benchmark/        Message generator and scoring
 - Detection is not perfect, and some personal data can be missed, such as names in lowercase.
 - Names that are also normal words, such as "asha" or "suraj", are remembered only when they start with a capital letter.
 - Addresses without clear clues can be missed or only partly hidden, such as "near Dadar station, Mumbai".
+- The first part of a split number reaches the model before the second part is sent. After that, all parts are hidden.
 - Names of famous people are hidden too, so the model can't answer questions about them.
 - This is a privacy tool, not a guarantee of DPDP compliance.

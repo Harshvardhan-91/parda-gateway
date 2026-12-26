@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { findRepeatedNames, redact, restore, Vault, type Finding } from "@parda/detection";
+import { findRepeatedNames, findSplitNumbers, redact, restore, Vault, type Finding } from "@parda/detection";
 import type { RequestHandler } from "express";
 import type { AskModel, ChatMessage, ModelReply } from "./model.ts";
 
@@ -34,11 +34,16 @@ function readMessages(value: unknown): ChatMessage[] | undefined {
 export async function hideMessages(messages: ChatMessage[], detect: Detect) {
   const found = await Promise.all(messages.map(async ({ content }) => detect(content)));
   // A name found in one message is hidden in all of them.
-  const findings = findRepeatedNames(
+  const withNames = findRepeatedNames(
     messages.map(({ content }) => content),
     found,
   );
   const vault = new Vault();
+  const findings = findSplitNumbers(
+    messages.map(({ role, content }) => ({ text: content, isUser: role === "user" })),
+    withNames,
+    vault,
+  );
   const hidden = messages.map(({ role, content }, i) => ({
     role,
     content: redact(content, findings[i]!, vault),

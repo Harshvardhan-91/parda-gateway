@@ -125,6 +125,23 @@ describe("POST /v1/chat/completions", () => {
     );
   });
 
+  it("hides a phone number sent in two messages, and shows the full number in the reply", async () => {
+    const { askModel, received } = pretendModel("<PHONE_1> save ho gaya");
+    const messages = [
+      user("mera number 98765"),
+      { role: "assistant", content: "98765 ke aage?" },
+      user("43210"),
+    ];
+    const response = await chat({ askModel }, { messages });
+
+    expect(received[0]?.slice(1).map(({ content }) => content)).toEqual([
+      "mera number <PHONE_1>",
+      "<PHONE_1> ke aage?",
+      "<PHONE_1>",
+    ]);
+    expect(JSON.parse(response.body).choices[0].message.content).toBe("9876543210 save ho gaya");
+  });
+
   it.each(["/v1/chat/completions", "/v1/redact", "/demo/chat"])(
     "blocks the message on %s when the detector service fails",
     async (path) => {

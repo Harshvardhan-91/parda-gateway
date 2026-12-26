@@ -70,6 +70,13 @@ export class Vault {
     return match;
   }
 
+  /** Makes a piece of a value use the placeholder of the full value. */
+  link(type: PlaceholderType, piece: string, value: string): void {
+    const placeholder = this.hide(type, value);
+    const key = `${type}:${normalise(type, piece)}`;
+    if (!this.#placeholders.has(key)) this.#placeholders.set(key, placeholder);
+  }
+
   /** Returns the real value, or undefined if this vault never created the placeholder. */
   reveal(placeholder: string): string | undefined {
     return this.#values.get(placeholder.toUpperCase());

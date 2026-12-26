@@ -3,11 +3,11 @@
   "messages": 1200,
   "total": {
     "secrets": 1204,
-    "caught": 604,
-    "missed": 600,
-    "recall": "50.2%",
+    "caught": 696,
+    "missed": 508,
+    "recall": "57.8%",
     "falseAlarms": 50,
-    "precision": "92.4%"
+    "precision": "93.3%"
   },
   "categories": {
     "clean": {
@@ -28,9 +28,9 @@
     },
     "messy": {
       "secrets": 200,
-      "caught": 98,
-      "missed": 102,
-      "recall": "49.0%",
+      "caught": 190,
+      "missed": 10,
+      "recall": "95.0%",
       "falseAlarms": 0,
       "precision": "100.0%"
     },
@@ -62,33 +62,33 @@
   "types": {
     "CARD": {
       "secrets": 74,
-      "caught": 61,
-      "recall": "82.4%"
+      "caught": 74,
+      "recall": "100.0%"
     },
     "EMAIL": {
       "secrets": 106,
-      "caught": 92,
-      "recall": "86.8%"
+      "caught": 106,
+      "recall": "100.0%"
     },
     "PHONE": {
       "secrets": 314,
-      "caught": 179,
-      "recall": "57.0%"
+      "caught": 207,
+      "recall": "65.9%"
     },
     "AADHAAR": {
       "secrets": 202,
-      "caught": 88,
-      "recall": "43.6%"
+      "caught": 99,
+      "recall": "49.0%"
     },
     "PAN": {
       "secrets": 157,
-      "caught": 136,
-      "recall": "86.6%"
+      "caught": 157,
+      "recall": "100.0%"
     },
     "UPI": {
       "secrets": 53,
-      "caught": 48,
-      "recall": "90.6%"
+      "caught": 53,
+      "recall": "100.0%"
     },
     "NAME": {
       "secrets": 152,

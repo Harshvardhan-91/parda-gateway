@@ -1,8 +1,8 @@
+import { GAP, removeGaps } from "./gap.ts";
 import { passesLuhn } from "./luhn.ts";
 import type { Finding } from "./types.ts";
 
 // The three ways a card number is usually written, with small gaps allowed between groups.
-const GAP = String.raw`[\s-]{0,3}`;
 const FOUR_GROUPS = `[2-68][0-9]{3}${GAP}[0-9]{4}${GAP}[0-9]{4}${GAP}[0-9]{4}`;
 const AMEX = `3[47][0-9]{2}${GAP}[0-9]{6}${GAP}[0-9]{5}`;
 const NO_GAPS = "[2-68][0-9]{12,18}";
@@ -26,7 +26,7 @@ export function detectCard(text: string): Finding[] {
 
   for (const match of text.matchAll(CARD)) {
     const value = match[1]!;
-    const valid = passesLuhn(value.replace(/[\s-]/g, ""));
+    const valid = passesLuhn(removeGaps(value));
     if (!valid && !mentioned) continue;
 
     findings.push({

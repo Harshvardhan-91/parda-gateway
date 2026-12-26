@@ -1,3 +1,4 @@
+import { removeGaps } from "./gap.ts";
 import type { EntityType, Finding } from "./types.ts";
 
 /**
@@ -5,10 +6,10 @@ import type { EntityType, Finding } from "./types.ts";
  * "abcde 1234 f" becomes "ABCDE1234F", and "+91 98765 43210" becomes "9876543210".
  */
 function normalise(type: EntityType, value: string): string {
-  // A hyphen is a real part of an address: a-b@example.com and ab@example.com are different.
-  if (type === "EMAIL" || type === "UPI") return value.toLowerCase();
+  // Hyphens and dots are a real part of an address: a-b@example.com is not ab@example.com.
+  if (type === "EMAIL" || type === "UPI") return value.replace(/\s/g, "").toLowerCase();
 
-  const compact = value.replace(/[\s-]/g, "").toUpperCase();
+  const compact = removeGaps(value).toUpperCase();
   return type === "PHONE" ? compact.slice(-10) : compact;
 }
 

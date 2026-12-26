@@ -1,0 +1,10 @@
+{
+  "name": "@parda/detector",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lets pnpm start and test the Python service together with everything else",
+  "scripts": {
+    "dev": "uv run service.py",
+    "test": "uv run pytest -q"
+  }
+}

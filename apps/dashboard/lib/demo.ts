@@ -62,6 +62,7 @@ export const SAVED: Steps = {
 };
 
 const NAMES: Record<string, string> = {
+  NAME: "name",
   PAN: "PAN",
   AADHAAR: "Aadhaar",
   PHONE: "phone number",
@@ -74,7 +75,7 @@ const ERRORS: Record<string, string> = {
   gateway_offline: "The gateway is not running. Start it with pnpm dev.",
   model_failed: "Gemini did not reply. It may be busy, so wait a minute and send it again.",
   model_not_configured: "Gemini is not connected. Add GEMINI_API_KEY to .env and restart the gateway.",
-  detection_failed: "The message could not be checked, so it was not sent to Gemini.",
+  detection_failed: "The message could not be checked, so it was not sent to Gemini. The Python service may still be starting, so try again in 20 seconds.",
   invalid_text: "Write a message of up to 2,000 characters.",
 };
 

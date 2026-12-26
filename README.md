@@ -6,7 +6,7 @@ parda-gateway sits between your application and an AI model. It finds personal d
 
 ![The demo page. Your side shows real values, Gemini's side shows only placeholders.](docs/demo.png)
 
-> **Under active development.** It works from start to end, but it does not find names or addresses yet. Use made-up data only.
+> **Under active development.** It works from start to end, but it can miss some names and does not find addresses yet. Use made-up data only.
 
 ## Why parda-gateway
 
@@ -17,6 +17,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 ## Features
 
 - **Indian PII detection:** PAN, Aadhaar, phone numbers, UPI IDs, bank cards and email addresses
+- **Names:** found by a small AI model that runs on your own machine, in English, Hinglish and Hindi
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
 - **Messy input:** handles spaces, hyphens and dots inside numbers, and Hinglish sentences
 - **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
@@ -26,7 +27,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 
 ## Getting started
 
-**Requirements:** Node.js 22.18 or newer, pnpm, and a [Gemini API key](https://aistudio.google.com/apikey).
+**Requirements:** Node.js 22.18 or newer, pnpm, [uv](https://docs.astral.sh/uv/) for the Python service, about 1.2 GB of free memory, and a [Gemini API key](https://aistudio.google.com/apikey).
 
 ```bash
 git clone https://github.com/Harshvardhan-91/parda-gateway.git
@@ -42,6 +43,10 @@ pnpm dev
 ```
 
 The demo page opens on `http://localhost:3000` and the gateway runs on `http://localhost:8080`. Masking and the benchmark work without a key.
+
+The first start downloads the Python tools (about 1.2 GB on disk) and the model (about 300 MB). After that, the model takes about 20 seconds to load, and messages are blocked until it is ready.
+
+To run without Python, use `pnpm dev:no-names`. Names then reach the AI model.
 
 ## Usage
 
@@ -81,7 +86,9 @@ Gemini receives `<PAN_1>`, and the reply comes back with the real PAN in place. 
 flowchart TD
     A["Your app"] --> B["Gateway"]
     B --> N["Read number words and Hindi digits"]
-    N --> C["Detect: patterns, checksums and nearby words"]
+    N --> C["Rules: patterns, checksums and nearby words"]
+    B --> P["Python service: local model finds names"]
+    P --> D
     C --> D["Replace each value with a placeholder"]
     D -->|"safe text"| E["Gemini"]
     D -->|"real values"| F[("Vault, in memory")]
@@ -103,6 +110,8 @@ The benchmark creates 1,200 made-up messages containing 1,204 pieces of personal
 | Names and addresses | `Rahul Sharma, Andheri West` | 0% |
 | **All** | | **74.4%** |
 
+These scores are for the rules only. The benchmark does not use the names model yet. On a separate hand-written exam of 69 messages, the model found 29 of 30 names.
+
 It also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
 
 These messages are generated, and some formats were fixed after seeing them fail here, so expect lower numbers on real messages. Run it yourself with `pnpm benchmark`. Results are saved in [`benchmark/results.json`](benchmark/results.json).
@@ -112,7 +121,7 @@ These messages are generated, and some formats were fixed after seeing them fail
 - **Local detection:** raw text is never sent to an external model for detection.
 - **No PII in logs:** messages, findings and provider errors are never logged.
 - **Nothing stored:** real values stay in memory for one request, then they are gone.
-- **Fails closed:** if detection crashes, the request is blocked and the model receives nothing.
+- **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
 - **Local only for now:** there are no API keys yet, so the gateway accepts connections only from your own computer.
 
 ## Project structure
@@ -123,20 +132,23 @@ apps/
   dashboard/      Next.js demo page
 packages/
   detection/      Patterns, checksums, masking and restoring
+services/
+  detector/       Python service that finds names
 benchmark/        Message generator and scoring
 ```
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Starts the gateway and the demo page |
-| `pnpm demo "message"` | Shows every step in the terminal |
+| `pnpm dev` | Starts the gateway, the demo page and the Python service |
+| `pnpm dev:no-names` | The same without the Python service |
+| `pnpm demo "message"` | Shows every step in the terminal. Needs `pnpm dev` running |
 | `pnpm test` | Runs all tests |
 | `pnpm benchmark` | Runs the benchmark |
 | `pnpm typecheck` | Checks types |
 
 ## Planned
 
-- Names and addresses, using an NER model that runs locally
+- Addresses
 - Hindi number pairs, such as "atthanve chhihattar"
 - Numbers split across several messages
 - Streaming replies
@@ -146,5 +158,6 @@ benchmark/        Message generator and scoring
 
 ## Limitations
 
-- Detection is not perfect, and some personal data can be missed.
+- Detection is not perfect, and some personal data can be missed, such as names in lowercase.
+- Names of famous people are hidden too, so the model can't answer questions about them.
 - This is a privacy tool, not a guarantee of DPDP compliance.

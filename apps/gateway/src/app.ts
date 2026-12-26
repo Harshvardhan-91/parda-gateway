@@ -1,11 +1,11 @@
-import { detect as detectAll, redact } from "@parda/detection";
+import { detect as detectWithRules, redact } from "@parda/detection";
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler } from "./demo-chat.ts";
 import type { AskModel } from "./model.ts";
 
 type Options = {
-  /** Tests can pass their own to see what happens when detection crashes. */
+  /** Finds personal data. Without it, only the rules run and names are not found. */
   detect?: Detect;
   /** Without it, only /v1/redact works. */
   askModel?: AskModel | undefined;
@@ -14,12 +14,12 @@ type Options = {
 };
 
 /** Builds the API. */
-export function createApp({ detect = detectAll, askModel, demo = false }: Options = {}): Express {
+export function createApp({ detect = detectWithRules, askModel, demo = false }: Options = {}): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));
 
-  app.post("/v1/redact", (req, res) => {
+  app.post("/v1/redact", async (req, res) => {
     const text: unknown = req.body?.text;
     if (typeof text !== "string") {
       res.status(400).json({ error: "text_must_be_a_string" });
@@ -27,7 +27,7 @@ export function createApp({ detect = detectAll, askModel, demo = false }: Option
     }
 
     try {
-      const findings = detect(text);
+      const findings = await detect(text);
       res.json({ text: redact(text, findings), findings });
     } catch {
       // Fail closed: never send the original text back.

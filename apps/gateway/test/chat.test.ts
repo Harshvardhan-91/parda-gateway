@@ -92,6 +92,34 @@ describe("POST /v1/chat/completions", () => {
     expect(received).toEqual([]);
   });
 
+  it("hides what a slow detector finds, and keeps each finding with its own message", async () => {
+    const { askModel, received } = pretendModel("<NAME_2> aur <NAME_1>");
+    // The first message takes longer to check than the second.
+    const detect = async (text: string) => {
+      await new Promise((resolve) => setTimeout(resolve, text.startsWith("first") ? 20 : 0));
+      return [{ type: "NAME" as const, start: 6, end: text.length, score: 0.9 }];
+    };
+    const response = await chat({ askModel, detect }, { messages: [user("first Asha"), user("other Ravi")] });
+
+    expect(received[0]?.slice(1)).toEqual([user("first <NAME_1>"), user("other <NAME_2>")]);
+    expect(JSON.parse(response.body).choices[0].message.content).toBe("Ravi aur Asha");
+  });
+
+  it.each(["/v1/chat/completions", "/v1/redact", "/demo/chat"])(
+    "blocks the message on %s when the detector service fails",
+    async (path) => {
+      const { askModel, received } = pretendModel("ok");
+      const detect = async () => {
+        throw new Error("failed on Asha");
+      };
+      const body = JSON.stringify({ text: "Asha", messages: [user("Asha")] });
+      const response = await send(createApp({ askModel, detect, demo: true }), path, body);
+
+      expect(response).toEqual({ status: 503, body: '{"error":"detection_failed"}' });
+      expect(received).toEqual([]);
+    },
+  );
+
   it("returns a safe error and logs nothing when the AI fails", async () => {
     const logs = (["log", "warn", "error"] as const).map((name) =>
       vi.spyOn(console, name).mockImplementation(() => {}),

@@ -7,11 +7,17 @@ import { detectSpoken } from "./spoken.ts";
 import type { Finding } from "./types.ts";
 import { detectUpi } from "./upi.ts";
 
+/** Rules know the exact shape of a value, so they always win over the model that finds names. */
+function wins(a: Finding, b: Finding): boolean {
+  if ((a.type === "NAME") !== (b.type === "NAME")) return b.type === "NAME";
+  return a.score > b.score;
+}
+
 /**
- * Joins findings that overlap. The higher score decides the type, and the joined finding
+ * Joins findings that overlap. The stronger one decides the type, and the joined finding
  * covers both, so no part of either value stays visible.
  */
-function mergeOverlaps(findings: Finding[]): Finding[] {
+export function mergeOverlaps(findings: Finding[]): Finding[] {
   const merged: Finding[] = [];
   for (const finding of [...findings].sort((a, b) => a.start - b.start)) {
     const last = merged.at(-1);
@@ -19,7 +25,7 @@ function mergeOverlaps(findings: Finding[]): Finding[] {
       merged.push(finding);
       continue;
     }
-    const winner = finding.score > last.score ? finding : last;
+    const winner = wins(finding, last) ? finding : last;
     merged[merged.length - 1] = {
       ...winner,
       start: last.start,

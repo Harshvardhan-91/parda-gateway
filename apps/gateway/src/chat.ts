@@ -3,14 +3,14 @@ import { redact, restore, Vault, type Finding } from "@parda/detection";
 import type { RequestHandler } from "express";
 import type { AskModel, ChatMessage, ModelReply } from "./model.ts";
 
-export type Detect = (text: string) => Finding[];
+export type Detect = (text: string) => Finding[] | Promise<Finding[]>;
 
 const ROLES: unknown[] = ["system", "user", "assistant"];
 
 const PLACEHOLDER_RULE: ChatMessage = {
   role: "system",
   content:
-    "Some personal data was replaced with placeholders such as <PAN_1> or <PHONE_1>. " +
+    "Some personal data was replaced with placeholders such as <NAME_1> or <PAN_1>. " +
     "When you refer to one, copy it exactly, including the < and >. " +
     "Never guess the real value and never invent new placeholders.",
 };
@@ -27,14 +27,18 @@ function readMessages(value: unknown): ChatMessage[] | undefined {
   return messages;
 }
 
-/** Hides personal data in every message. The vault can put it back in the reply. */
-export function hideMessages(messages: ChatMessage[], detect: Detect) {
+/**
+ * Hides personal data in every message. The vault can put it back in the reply.
+ * `findings` has one list for each message that was passed in.
+ */
+export async function hideMessages(messages: ChatMessage[], detect: Detect) {
+  const findings = await Promise.all(messages.map(async ({ content }) => detect(content)));
   const vault = new Vault();
-  const hidden = messages.map(({ role, content }) => ({
+  const hidden = messages.map(({ role, content }, i) => ({
     role,
-    content: redact(content, detect(content), vault),
+    content: redact(content, findings[i]!, vault),
   }));
-  return { messages: [PLACEHOLDER_RULE, ...hidden], vault };
+  return { messages: [PLACEHOLDER_RULE, ...hidden], findings, vault };
 }
 
 /** Hides personal data, asks the AI, then puts the real values back in its reply. */
@@ -55,9 +59,9 @@ export function chatHandler(detect: Detect, askModel: AskModel | undefined): Req
     }
 
     // The app sends the whole conversation every time, so one vault per request is enough.
-    let hidden: ReturnType<typeof hideMessages>;
+    let hidden: Awaited<ReturnType<typeof hideMessages>>;
     try {
-      hidden = hideMessages(messages, detect);
+      hidden = await hideMessages(messages, detect);
     } catch {
       // Fail closed: if we can't hide the data, the AI gets nothing.
       res.status(503).json({ error: "detection_failed" });

@@ -13,6 +13,8 @@ function normalise(type: PlaceholderType, value: string): string {
   // Hyphens and dots are a real part of an address: a-b@example.com is not ab@example.com.
   if (type === "EMAIL" || type === "UPI") return value.replace(/\s/g, "").toLowerCase();
 
+  if (type === "NAME") return value.replace(/\s+/g, " ").toLowerCase();
+
   const compact = removeGaps(value).toUpperCase();
   return type === "PHONE" ? compact.replace(/^(?:(?:\+|00)?91|0)(?=[0-9]{10}$)/, "") : compact;
 }

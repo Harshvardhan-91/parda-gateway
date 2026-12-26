@@ -3,6 +3,7 @@
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
 import { createApp } from "./app.ts";
+import { detectFromSettings } from "./detection.ts";
 import { createModel, DEFAULT_MODEL } from "./model.ts";
 
 const text =
@@ -16,6 +17,7 @@ const gemini = createModel({ apiKey, model: process.env.GEMINI_MODEL || DEFAULT_
 let received = "";
 let replied = "";
 const app = createApp({
+  detect: detectFromSettings,
   askModel: async (messages) => {
     received = messages.at(-1)?.content ?? "";
     const reply = await gemini(messages);
@@ -38,6 +40,9 @@ const body = (await response.json()) as {
   error?: string;
   choices?: { message: { content: string } }[];
 };
+if (body.error === "detection_failed") {
+  throw new Error("Names could not be checked. Start the Python service with pnpm dev first.");
+}
 if (!response.ok) throw new Error(`The gateway returned ${response.status}: ${body.error}`);
 
 console.log(`

@@ -57,10 +57,10 @@ export function demoChatHandler(detect: Detect, askModel: AskModel | undefined):
     }
 
     let typed: Segment[];
-    let hidden: ReturnType<typeof hideMessages>;
+    let hidden: Awaited<ReturnType<typeof hideMessages>>;
     try {
-      typed = markFindings(text, detect(text));
-      hidden = hideMessages([STYLE, { role: "user", content: text }], detect);
+      hidden = await hideMessages([STYLE, { role: "user", content: text }], detect);
+      typed = markFindings(text, hidden.findings.at(-1)!);
     } catch {
       res.status(503).json({ error: "detection_failed" });
       return;

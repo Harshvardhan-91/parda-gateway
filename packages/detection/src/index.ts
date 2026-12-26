@@ -3,6 +3,7 @@ export { detectCard } from "./card.ts";
 export { detect } from "./detect.ts";
 export { detectEmail } from "./email.ts";
 export { passesLuhn } from "./luhn.ts";
+export { createDetectWithNames } from "./names.ts";
 export { detectPan } from "./pan.ts";
 export { detectPhone } from "./phone.ts";
 export { redact, restore } from "./redact.ts";

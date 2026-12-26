@@ -24,8 +24,8 @@ export default function Home() {
       </main>
 
       <footer>
-        Use made-up details only. This version finds PAN, Aadhaar, phone, email, UPI and card
-        numbers, also when they are written in words. It does not find names or addresses yet.
+        Use made-up details only. This version finds names, PAN, Aadhaar, phone, email, UPI and card
+        numbers. It can miss some names, and it does not find addresses yet.
       </footer>
     </>
   );

@@ -1,7 +1,9 @@
 import { detectAadhaar } from "./aadhaar.ts";
+import { detectEmail } from "./email.ts";
 import { detectPan } from "./pan.ts";
 import { detectPhone } from "./phone.ts";
 import type { Finding } from "./types.ts";
+import { detectUpi } from "./upi.ts";
 
 /**
  * Joins findings that overlap. The higher score decides the type, and the joined finding
@@ -27,5 +29,6 @@ function mergeOverlaps(findings: Finding[]): Finding[] {
 
 /** Runs every detector and returns the findings in text order, with no overlaps. */
 export function detect(text: string): Finding[] {
-  return mergeOverlaps([...detectPan(text), ...detectPhone(text), ...detectAadhaar(text)]);
+  const detectors = [detectEmail, detectUpi, detectAadhaar, detectPan, detectPhone];
+  return mergeOverlaps(detectors.flatMap((detector) => detector(text)));
 }

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { detectPan, redact } from "../src/index.ts";
+import { detect, detectPan, redact } from "../src/index.ts";
 
-// All PANs here are fake.
+// All PANs and phone numbers here are fake.
 
-/** Finds the PANs in the text and hides them. */
+/** Finds all personal data in the text and hides it. */
 function mask(text: string): string {
-  return redact(text, detectPan(text));
+  return redact(text, detect(text));
 }
 
 describe("redact", () => {
@@ -19,6 +19,17 @@ describe("redact", () => {
       "knows the same PAN written in different ways",
       "PAN ABCDE1234F, abcde1234f, ABCDE 1234 F, ABCDE-1234-F",
       "PAN <PAN_1>, <PAN_1>, <PAN_1>, <PAN_1>",
+    ],
+    [
+      "counts each type separately",
+      "PAN ABCDE1234F, call 98765 43210 ya 8765432109",
+      "PAN <PAN_1>, call <PHONE_1> ya <PHONE_2>",
+    ],
+    ["hides a phone number that comes before a PAN", "9876543210, PAN ABCDE1234F", "<PHONE_1>, PAN <PAN_1>"],
+    [
+      "knows the same phone number with and without +91",
+      "+91 98765 43210, 9876543210, 09876543210",
+      "<PHONE_1>, <PHONE_1>, <PHONE_1>",
     ],
     ["keeps Hindi text and emoji unchanged", "😀 मेरा पैन ABCDE1234F है", "😀 मेरा पैन <PAN_1> है"],
     ["leaves text without a PAN unchanged", "loan status batao", "loan status batao"],

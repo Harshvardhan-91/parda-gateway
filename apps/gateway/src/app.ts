@@ -1,10 +1,10 @@
-import { detectPan, redact, type Finding } from "@parda/detection";
+import { detect as detectAll, redact, type Finding } from "@parda/detection";
 import express, { type ErrorRequestHandler, type Express } from "express";
 
 type Detect = (text: string) => Finding[];
 
 /** Builds the API. Tests can pass their own detect function to see what happens when it crashes. */
-export function createApp(detect: Detect = detectPan): Express {
+export function createApp(detect: Detect = detectAll): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));

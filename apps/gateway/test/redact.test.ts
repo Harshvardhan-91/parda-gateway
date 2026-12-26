@@ -39,6 +39,14 @@ describe("POST /v1/redact", () => {
     });
   });
 
+  it("hides a PAN and a phone number in the same message", async () => {
+    const response = await post(
+      JSON.stringify({ text: "Mera PAN ABCDE1234F hai, call me on 98765 43210" }),
+    );
+
+    expect(JSON.parse(response.body).text).toBe("Mera PAN <PAN_1> hai, call me on <PHONE_1>");
+  });
+
   it("returns normal text unchanged", async () => {
     const response = await post(JSON.stringify({ text: "loan status batao" }));
 

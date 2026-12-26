@@ -3,6 +3,8 @@ import { redact, restore, Vault, type Finding } from "@parda/detection";
 import type { RequestHandler } from "express";
 import type { AskModel, ChatMessage, ModelReply } from "./model.ts";
 
+export type Detect = (text: string) => Finding[];
+
 const ROLES: unknown[] = ["system", "user", "assistant"];
 
 const PLACEHOLDER_RULE: ChatMessage = {
@@ -25,11 +27,18 @@ function readMessages(value: unknown): ChatMessage[] | undefined {
   return messages;
 }
 
+/** Hides personal data in every message. The vault can put it back in the reply. */
+export function hideMessages(messages: ChatMessage[], detect: Detect) {
+  const vault = new Vault();
+  const hidden = messages.map(({ role, content }) => ({
+    role,
+    content: redact(content, detect(content), vault),
+  }));
+  return { messages: [PLACEHOLDER_RULE, ...hidden], vault };
+}
+
 /** Hides personal data, asks the AI, then puts the real values back in its reply. */
-export function chatHandler(
-  detect: (text: string) => Finding[],
-  askModel: AskModel | undefined,
-): RequestHandler {
+export function chatHandler(detect: Detect, askModel: AskModel | undefined): RequestHandler {
   return async (req, res) => {
     const messages = readMessages(req.body?.messages);
     if (!messages) {
@@ -46,13 +55,9 @@ export function chatHandler(
     }
 
     // The app sends the whole conversation every time, so one vault per request is enough.
-    const vault = new Vault();
-    let hidden: ChatMessage[];
+    let hidden: ReturnType<typeof hideMessages>;
     try {
-      hidden = messages.map(({ role, content }) => ({
-        role,
-        content: redact(content, detect(content), vault),
-      }));
+      hidden = hideMessages(messages, detect);
     } catch {
       // Fail closed: if we can't hide the data, the AI gets nothing.
       res.status(503).json({ error: "detection_failed" });
@@ -61,7 +66,7 @@ export function chatHandler(
 
     let reply: ModelReply;
     try {
-      reply = await askModel([PLACEHOLDER_RULE, ...hidden]);
+      reply = await askModel(hidden.messages);
     } catch {
       res.status(502).json({ error: "model_failed" });
       return;
@@ -74,7 +79,7 @@ export function chatHandler(
       choices: [
         {
           index: 0,
-          message: { role: "assistant", content: restore(reply.content, vault) },
+          message: { role: "assistant", content: restore(reply.content, hidden.vault) },
           finish_reason: reply.finishReason,
         },
       ],

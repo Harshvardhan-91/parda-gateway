@@ -1,0 +1,431 @@
+:root {
+  color-scheme: light;
+  --page: #f1f3ee;
+  --card: #ffffff;
+  --ink: #14211b;
+  --muted: #56645c;
+  --line: #d5dad1;
+  --outside: #14211b;
+  --outside-line: #2c3d35;
+  --outside-ink: #e8ede9;
+  --outside-muted: #9db0a5;
+  --action: #17694c;
+  --action-hover: #115339;
+  /* Yellow always means personal data, on both sides. */
+  --mark: #ffd866;
+  --mark-ink: #2b2000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-sans), system-ui, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar,
+main,
+footer {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.topbar a {
+  color: var(--ink);
+  font-size: 15px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.topbar a:hover {
+  text-decoration-color: currentColor;
+}
+
+main {
+  flex: 1;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+  padding: 24px 0 36px;
+}
+
+h1 {
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin-top: 16px;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.composer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+}
+
+.composer label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.composer textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0 14px;
+  padding: 11px 14px;
+  border: 1px solid #b9c2b9;
+  border-radius: 10px;
+  outline: 0;
+  resize: none;
+  background: #fbfcfa;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+}
+
+.composer textarea::placeholder {
+  color: #6b7970;
+}
+
+.composer textarea:hover {
+  border-color: var(--muted);
+}
+
+.composer textarea:focus {
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px rgb(23 105 76 / 16%);
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.examples button {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.examples button:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.send {
+  flex: none;
+  min-width: 148px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--action);
+  color: #fff;
+  font-weight: 600;
+}
+
+.send:hover {
+  background: var(--action-hover);
+}
+
+.send:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+:is(button, a):focus-visible {
+  outline: 3px solid rgb(23 105 76 / 45%);
+  outline-offset: 2px;
+}
+
+.error {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #e5b8ae;
+  border-radius: 10px;
+  background: #fdf1ee;
+  color: #82270f;
+}
+
+/* Two sides with a border between them. Real values stay on the left. */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "side-you side-ai"
+    "typed received"
+    "restored replied";
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(to right, var(--card) 50%, var(--outside) 50%);
+}
+
+.side {
+  padding: 20px 32px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.side-you {
+  grid-area: side-you;
+  color: var(--muted);
+}
+
+.side-ai {
+  grid-area: side-ai;
+  padding-left: 44px;
+  color: var(--outside-muted);
+}
+
+.typed {
+  grid-area: typed;
+}
+
+.received {
+  grid-area: received;
+}
+
+.replied {
+  grid-area: replied;
+}
+
+.restored {
+  grid-area: restored;
+}
+
+.step {
+  position: relative;
+  min-height: 158px;
+  padding: 20px 40px 26px 32px;
+}
+
+.ai {
+  padding-left: 44px;
+  color: var(--outside-ink);
+}
+
+.restored {
+  border-top: 1px solid var(--line);
+}
+
+.replied {
+  border-top: 1px solid var(--outside-line);
+}
+
+.step h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.step h3 span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--page);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai h3 span {
+  background: var(--outside-line);
+}
+
+.step p {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Arrows on the border: out to Gemini on top, back to you below. */
+.ai::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card) url("/arrow.svg") center / 18px no-repeat;
+}
+
+.replied::before {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* inline-block keeps a number together instead of splitting it across two lines. */
+mark {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 6px;
+  line-height: 1.35;
+  border-radius: 5px;
+  background: var(--mark);
+  color: var(--mark-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ai mark {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.waiting {
+  color: var(--muted);
+}
+
+.ai .waiting {
+  color: var(--outside-muted);
+}
+
+.summary {
+  min-height: 24px;
+  margin: 16px 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+footer {
+  padding-top: 18px;
+  padding-bottom: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow.arrived .step p {
+    animation: arrive 0.35s ease-out backwards;
+  }
+  .flow.arrived .received p {
+    animation-delay: 0.15s;
+  }
+  .flow.arrived .replied p {
+    animation-delay: 0.3s;
+  }
+  .flow.arrived .restored p {
+    animation-delay: 0.45s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  main,
+  footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 8px 0 24px;
+  }
+
+  .composer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow {
+    grid-template-columns: 1fr;
+    grid-template-areas: "typed" "received" "replied" "restored";
+    background: var(--card);
+  }
+
+  .side {
+    display: none;
+  }
+
+  .step {
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .ai {
+    background: var(--outside);
+  }
+
+  .restored {
+    border-top: 0;
+  }
+
+  .received::before {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .replied::before {
+    top: 100%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

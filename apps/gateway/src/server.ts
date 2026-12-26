@@ -5,7 +5,10 @@ const port = Number(process.env.PORT ?? 8080);
 const apiKey = process.env.GEMINI_API_KEY;
 const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
-const app = createApp({ askModel: apiKey ? createModel({ apiKey, model }) : undefined });
+const app = createApp({
+  askModel: apiKey ? createModel({ apiKey, model }) : undefined,
+  demo: true,
+});
 
 // Only this computer can connect, because there are no API keys yet.
 app.listen(port, "127.0.0.1", (error) => {

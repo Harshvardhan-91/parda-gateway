@@ -8,7 +8,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @parda/gateway dev",
+    "dev": "pnpm --parallel --filter @parda/gateway --filter @parda/dashboard dev",
     "demo": "pnpm --silent --filter @parda/gateway demo",
     "benchmark": "pnpm --filter @parda/benchmark start",
     "test": "pnpm -r test",

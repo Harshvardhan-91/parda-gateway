@@ -1,4 +1,4 @@
-export type EntityType = "PAN" | "PHONE";
+export type EntityType = "PAN" | "PHONE" | "AADHAAR";
 
 /** Where personal data was found. Never holds the value itself, so it is safe to log. */
 export type Finding = {

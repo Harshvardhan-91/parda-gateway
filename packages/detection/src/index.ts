@@ -1,3 +1,4 @@
+export { detectAadhaar } from "./aadhaar.ts";
 export { detect } from "./detect.ts";
 export { detectPan } from "./pan.ts";
 export { detectPhone } from "./phone.ts";

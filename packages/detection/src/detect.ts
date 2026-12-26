@@ -1,4 +1,5 @@
 import { detectAadhaar } from "./aadhaar.ts";
+import { detectAddress } from "./address.ts";
 import { detectCard } from "./card.ts";
 import { detectEmail } from "./email.ts";
 import { detectPan } from "./pan.ts";
@@ -35,7 +36,15 @@ export function mergeOverlaps(findings: Finding[]): Finding[] {
   return merged;
 }
 
-const DETECTORS = [detectEmail, detectCard, detectUpi, detectAadhaar, detectPan, detectPhone];
+const DETECTORS = [
+  detectEmail,
+  detectCard,
+  detectUpi,
+  detectAadhaar,
+  detectPan,
+  detectPhone,
+  detectAddress,
+];
 
 function runDetectors(text: string): Finding[] {
   return DETECTORS.flatMap((detector) => detector(text));

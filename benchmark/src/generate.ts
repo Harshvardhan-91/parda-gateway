@@ -5,8 +5,7 @@ import * as fake from "./values.ts";
 export const CATEGORIES = ["clean", "hinglish", "messy", "words", "names", "lookalike"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** ADDRESS has no detector yet, so the benchmark shows it as missed. */
-export type LabelType = EntityType | "ADDRESS";
+export type LabelType = EntityType;
 export type Label = { type: LabelType; start: number; end: number };
 export type Message = { category: Category | "handwritten"; text: string; labels: Label[] };
 

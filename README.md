@@ -6,7 +6,7 @@ parda-gateway sits between your application and an AI model. It finds personal d
 
 ![The demo page. Your side shows real values, Gemini's side shows only placeholders.](docs/demo.png)
 
-> **Under active development.** It works from start to end, but it can miss some names and does not find addresses yet. Use made-up data only.
+> **Under active development.** It works from start to end, but it can miss some names and addresses. Use made-up data only.
 
 ## Why parda-gateway
 
@@ -18,6 +18,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 
 - **Indian PII detection:** PAN, Aadhaar, phone numbers, UPI IDs, bank cards and email addresses
 - **Names:** found by a small AI model that runs on your own machine, in English, Hinglish and Hindi
+- **Addresses:** found by adding up clues, such as "flat 302", "Laxmi Nagar", a city and a PIN code
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
 - **Messy input:** handles spaces, hyphens and dots inside numbers, and Hinglish sentences
 - **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
@@ -108,10 +109,12 @@ The benchmark creates 1,200 made-up messages containing 1,204 pieces of personal
 | Typos and spacing | `ABCDE 1234 F` | 95% |
 | Numbers in words | `nau aath saat double five` | 100% |
 | Names | `Main Rahul Sharma bol raha hoon` | 100% |
-| Addresses | `House 12, Civil Lines, Agra` | 0% |
-| **All** | | **87.0%** |
+| Addresses | `House 12, Civil Lines, Agra` | 100% |
+| **All** | | **99.2%** |
 
-The generated names are easy, so there is also a harder [hand-written exam](benchmark/names-exam.txt) with lowercase names, Hindi script and words that only look like names. There it caught 29 of 30 names, with 1 false alarm. The model and its settings were chosen using this exam.
+The generated names and addresses are easy, so there is also a harder [hand-written exam](benchmark/names-exam.txt) with lowercase names, Hindi script and words that only look like names. There it caught 29 of 30 names and all 16 addresses, with 1 false alarm. The names model and the address rules were tuned while looking at this exam.
+
+New addresses are harder. On 16 made-up addresses the rules had not seen before, 14 were fully hidden.
 
 The main benchmark also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
 
@@ -150,7 +153,6 @@ benchmark/        Message generator and scoring
 
 ## Planned
 
-- Addresses
 - Hindi number pairs, such as "atthanve chhihattar"
 - Numbers split across several messages
 - Streaming replies
@@ -161,5 +163,6 @@ benchmark/        Message generator and scoring
 ## Limitations
 
 - Detection is not perfect, and some personal data can be missed, such as names in lowercase.
+- Addresses without clear clues can be missed or only partly hidden, such as "near Dadar station, Mumbai".
 - Names of famous people are hidden too, so the model can't answer questions about them.
 - This is a privacy tool, not a guarantee of DPDP compliance.

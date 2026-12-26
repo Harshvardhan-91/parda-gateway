@@ -63,6 +63,7 @@ export const SAVED: Steps = {
 
 const NAMES: Record<string, string> = {
   NAME: "name",
+  ADDRESS: "address",
   PAN: "PAN",
   AADHAAR: "Aadhaar",
   PHONE: "phone number",

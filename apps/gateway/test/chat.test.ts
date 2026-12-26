@@ -105,6 +105,26 @@ describe("POST /v1/chat/completions", () => {
     expect(JSON.parse(response.body).choices[0].message.content).toBe("Ravi aur Asha");
   });
 
+  it("remembers a name from an earlier message when the detector misses it later", async () => {
+    const { askModel, received } = pretendModel("<NAME_1> ka loan pass ho gaya");
+    const detect = (text: string) => {
+      const start = text.indexOf("Rahul Sharma");
+      return start < 0 ? [] : [{ type: "NAME" as const, start, end: start + 12, score: 0.9 }];
+    };
+    const response = await chat(
+      { askModel, detect },
+      { messages: [user("Main Rahul Sharma hoon"), user("rahul ka loan pass hua?")] },
+    );
+
+    expect(received[0]?.slice(1)).toEqual([
+      user("Main <NAME_1> hoon"),
+      user("<NAME_1> ka loan pass hua?"),
+    ]);
+    expect(JSON.parse(response.body).choices[0].message.content).toBe(
+      "Rahul Sharma ka loan pass ho gaya",
+    );
+  });
+
   it.each(["/v1/chat/completions", "/v1/redact", "/demo/chat"])(
     "blocks the message on %s when the detector service fails",
     async (path) => {

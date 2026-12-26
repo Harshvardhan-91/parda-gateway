@@ -1,4 +1,5 @@
 import { removeGaps } from "./gap.ts";
+import { readWords } from "./name-words.ts";
 import type { EntityType } from "./types.ts";
 
 /** TEXT is for text typed by the user that only looks like one of our placeholders. */
@@ -27,6 +28,8 @@ export class Vault {
   #placeholders = new Map<string, string>();
   #values = new Map<string, string>();
   #counts = new Map<PlaceholderType, number>();
+  /** For each word of a name, the placeholders of the names that contain it. */
+  #nameWords = new Map<string, Set<string>>();
 
   /** Returns the placeholder for a value, and creates one the first time the value is seen. */
   hide(type: PlaceholderType, value: string): string {
@@ -34,12 +37,37 @@ export class Vault {
     const existing = this.#placeholders.get(key);
     if (existing) return existing;
 
+    const words = type === "NAME" ? readWords(value).map(({ word }) => word) : [];
+    const fullName = this.#findFullName(words);
+    if (fullName) return fullName;
+
     const count = (this.#counts.get(type) ?? 0) + 1;
     const placeholder = `<${type}_${count}>`;
     this.#counts.set(type, count);
     this.#placeholders.set(key, placeholder);
     this.#values.set(placeholder, value);
+    for (const word of words) {
+      const placeholders = this.#nameWords.get(word) ?? new Set();
+      this.#nameWords.set(word, placeholders.add(placeholder));
+    }
     return placeholder;
+  }
+
+  /**
+   * "rahul" is the same person as "Rahul Sharma", so the AI should see one placeholder.
+   * If two people share the word, we don't guess.
+   */
+  #findFullName(words: string[]): string | undefined {
+    const [first, ...rest] = words.map((word) => this.#nameWords.get(word));
+    if (!first) return undefined;
+    // Two people called "Sharma" are enough to stop, so a long list is never read to the end.
+    let match: string | undefined;
+    for (const placeholder of first) {
+      if (!rest.every((placeholders) => placeholders?.has(placeholder))) continue;
+      if (match) return undefined;
+      match = placeholder;
+    }
+    return match;
   }
 
   /** Returns the real value, or undefined if this vault never created the placeholder. */

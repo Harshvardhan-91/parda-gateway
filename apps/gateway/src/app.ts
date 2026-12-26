@@ -1,4 +1,4 @@
-import { detect as detectWithRules, redact } from "@parda/detection";
+import { detect as detectWithRules, findRepeatedNames, redact } from "@parda/detection";
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler } from "./demo-chat.ts";
@@ -27,7 +27,7 @@ export function createApp({ detect = detectWithRules, askModel, demo = false }: 
     }
 
     try {
-      const findings = await detect(text);
+      const findings = findRepeatedNames([text], [await detect(text)])[0]!;
       res.json({ text: redact(text, findings), findings });
     } catch {
       // Fail closed: never send the original text back.

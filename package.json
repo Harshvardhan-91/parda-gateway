@@ -12,6 +12,8 @@
     "dev:no-names": "NAME_DETECTION=off pnpm --parallel --filter @parda/gateway --filter @parda/dashboard dev",
     "detector": "pnpm --filter @parda/detector dev",
     "demo": "pnpm --silent --filter @parda/gateway demo",
+    "db": "docker compose up -d --wait && pnpm --filter @parda/database migrate",
+    "keys": "pnpm --silent --filter @parda/database keys",
     "benchmark": "pnpm --filter @parda/benchmark start",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"

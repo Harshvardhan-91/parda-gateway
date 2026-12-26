@@ -27,6 +27,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
+- **API keys:** give each app its own key, and turn it off at any time
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
@@ -51,6 +52,25 @@ The demo page opens on `http://localhost:3000` and the gateway runs on `http://l
 The first start downloads the Python tools (about 1.2 GB on disk) and the model (about 300 MB). After that, the model takes about 20 seconds to load, and messages are blocked until it is ready.
 
 To run without Python, use `pnpm dev:no-names`. Names then reach the AI model.
+
+### API keys
+
+Keys are optional, and need [Docker](https://docs.docker.com/get-docker/) for the PostgreSQL database.
+
+1. Add the `DATABASE_URL` line from `.env.example` to your `.env`.
+2. Start the database and create its tables with `pnpm db`.
+3. Make a key with `pnpm keys create "My app"`. It is shown only once.
+
+Restart `pnpm dev`. Every request to `/v1` now needs the key:
+
+```bash
+curl -X POST http://localhost:8080/v1/redact \
+  -H "Authorization: Bearer parda_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Mera PAN ABCDE1234F hai"}'
+```
+
+With the OpenAI library, pass the key as `apiKey`. The demo page works without a key.
 
 ## Usage
 
@@ -89,7 +109,7 @@ Add `"stream": true` to get the reply piece by piece. The format is the same as 
 ```js
 import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "http://localhost:8080/v1", apiKey: "not-needed" });
+const client = new OpenAI({ baseURL: "http://localhost:8080/v1", apiKey: "parda_your_key" });
 const stream = await client.chat.completions.create({
   model: "not-used", // The gateway uses GEMINI_MODEL from .env
   messages: [{ role: "user", content: "Mera PAN ABCDE1234F hai. Confirm karo." }],
@@ -141,9 +161,10 @@ These messages are generated, and some formats were fixed after seeing them fail
 
 - **Local detection:** raw text is never sent to an external model for detection.
 - **No PII in logs:** messages, findings and provider errors are never logged.
-- **Nothing stored:** real values stay in memory for one request, then they are gone.
+- **Messages are not stored:** real values stay in memory for one request, then they are gone.
 - **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
-- **Local only for now:** there are no API keys yet, so the gateway accepts connections only from your own computer.
+- **Keys are stored as hashes:** someone who reads the database can't get a working key from it. If a key can't be checked, the request is blocked.
+- **Local only for now:** the gateway accepts connections only from your own computer, because the demo page has no login yet.
 
 ## Project structure
 
@@ -153,6 +174,7 @@ apps/
   dashboard/      Next.js demo page
 packages/
   detection/      Patterns, checksums, masking and restoring
+  database/       PostgreSQL tables and API keys
 services/
   detector/       Python service that finds names
 benchmark/        Message generator and scoring
@@ -163,7 +185,9 @@ benchmark/        Message generator and scoring
 | `pnpm dev` | Starts the gateway, the demo page and the Python service |
 | `pnpm dev:no-names` | The same without the Python service |
 | `pnpm demo "message"` | Shows every step in the terminal. Needs `pnpm dev` running |
-| `pnpm test` | Runs all tests |
+| `pnpm db` | Starts the database and creates its tables |
+| `pnpm keys` | Makes, lists and turns off API keys |
+| `pnpm test` | Runs all tests. The database tests need `DATABASE_URL` |
 | `pnpm detector` | Starts only the Python service |
 | `pnpm benchmark` | Runs the benchmark. Needs the Python service running |
 | `pnpm typecheck` | Checks types |
@@ -172,7 +196,7 @@ benchmark/        Message generator and scoring
 
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
-- API keys, per-project policies and usage counts in the dashboard
+- Login, per-project policies and usage counts in the dashboard
 - TypeScript SDK and Docker Compose setup
 
 ## Limitations

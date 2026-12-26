@@ -1,0 +1,31 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// One app that uses the gateway.
+model Project {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  keys      ApiKey[]
+}
+
+model ApiKey {
+  id        Int       @id @default(autoincrement())
+  projectId Int
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the key. The key itself is never stored.
+  hash      String    @unique
+  /// The last 4 characters, so people can tell their keys apart.
+  hint      String
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([projectId])
+}

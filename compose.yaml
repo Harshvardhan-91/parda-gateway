@@ -1,0 +1,22 @@
+# The database for API keys. Only this computer can connect to it.
+name: parda-gateway
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: parda
+      POSTGRES_PASSWORD: parda
+      POSTGRES_DB: parda
+    ports:
+      # 5433, because another Postgres often uses 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "parda", "-h", "127.0.0.1"]
+      interval: 1s
+      retries: 30
+
+volumes:
+  postgres:

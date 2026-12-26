@@ -1,5 +1,6 @@
 import { detect as detectWithRules, findRepeatedNames, redact } from "@parda/detection";
 import express, { type ErrorRequestHandler, type Express } from "express";
+import { requireKey, type FindProject } from "./auth.ts";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler } from "./demo-chat.ts";
 import type { AskModel, StreamModel } from "./model.ts";
@@ -11,6 +12,8 @@ type Options = {
   askModel?: AskModel | undefined;
   /** Used when an app asks for the reply piece by piece. */
   streamModel?: StreamModel | undefined;
+  /** Checks API keys. Without it, everyone who can connect can use the gateway. */
+  findProject?: FindProject | undefined;
   /** Adds the endpoint used by the demo page. */
   demo?: boolean;
 };
@@ -20,10 +23,13 @@ export function createApp({
   detect = detectWithRules,
   askModel,
   streamModel,
+  findProject,
   demo = false,
 }: Options = {}): Express {
   const app = express();
   app.disable("x-powered-by");
+  // Before the message is read, so strangers can't make the gateway do any work.
+  if (findProject) app.use("/v1", requireKey(findProject));
   app.use(express.json({ limit: "100kb" }));
 
   app.post("/v1/redact", async (req, res) => {

@@ -3,3 +3,9 @@ packages:
   - "packages/*"
   - "services/*"
   - "benchmark"
+
+# pnpm runs install scripts only for these. Prisma needs its engine to build the tables.
+onlyBuiltDependencies:
+  - "@prisma/engines"
+ignoredBuiltDependencies:
+  - prisma

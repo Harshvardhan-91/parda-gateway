@@ -6,6 +6,9 @@ node_modules/
 __pycache__/
 /services/detector/models/
 
+# Made by Prisma
+/packages/database/generated/
+
 # Build output
 dist/
 .next/

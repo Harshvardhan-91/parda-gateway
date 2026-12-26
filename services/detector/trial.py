@@ -9,40 +9,22 @@ What we found (caught / false alarms, at the best score for each):
     model                                 names       addresses
     gliner-x-base, compressed             29/30, 1    11/16, 12    <- chosen, best for names
     gliner-pii-base-v1.0, compressed      24/30, 6    12/16, 1
+    gliner-pii-edge-v1.0                  25/30, many 11/16
     gliner_multi_pii-v1, compressed       16/30       5/16
     gliner_multi-v2.1, compressed         12/30       0/16
 """
 
-import json
 import re
 import resource
 import sys
 import time
 from pathlib import Path
 
-from gliner import GLiNER
-from huggingface_hub import snapshot_download
+from model import CHOSEN, load_model
 
-HERE = Path(__file__).parent
-EXAM = HERE.parents[1] / "benchmark" / "names-exam.txt"
-CHOSEN = ("knowledgator/gliner-x-base", "onnx/model_quantized.onnx")
+EXAM = Path(__file__).parents[2] / "benchmark" / "names-exam.txt"
 LABELS = {"NAME": "person name", "ADDRESS": "address"}
 SCORES = [0.3, 0.4, 0.5, 0.6]
-
-
-def load_model(name, weights):
-    """Downloads only the one copy we use, about 300 MB. After that it works without internet."""
-    folder = HERE / "models" / name.split("/")[-1]
-    if not (folder / weights).exists():
-        snapshot_download(name, allow_patterns=["*.json", weights], local_dir=folder)
-
-    # The model asks for a big extra library just to split text into words. Spaces work well too.
-    config_file = folder / "gliner_config.json"
-    config = json.loads(config_file.read_text())
-    if config.get("words_splitter_type") != "whitespace":
-        config["words_splitter_type"] = "whitespace"
-        config_file.write_text(json.dumps(config, indent=2))
-    return GLiNER.from_pretrained(str(folder), load_onnx_model=True, onnx_model_file=weights)
 
 
 def read_exam():

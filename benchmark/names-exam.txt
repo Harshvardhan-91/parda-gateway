@@ -1,0 +1,89 @@
+# A small exam for names and addresses, written by hand. Every person and address is made up.
+# {NAME:...} and {ADDRESS:...} mark what must be hidden. Lines without a mark are harmless.
+
+# Names, English
+My name is {NAME:Rohit Malhotra} and I need help with my loan.
+This is {NAME:Ananya Krishnan}, I called yesterday.
+Please change the nominee to {NAME:Suresh Babu Naidu}.
+The account is in the name of {NAME:Mohammed Faizan Qureshi}.
+Can you check the application of {NAME:Harpreet Kaur Gill}?
+{NAME:Thomas Kurian} is my guarantor.
+Regards, {NAME:Meenakshi Sundaram}
+I am {NAME:Lalrinpuii Hmar} from Aizawl branch.
+My wife {NAME:Deepika} will collect the card.
+Transfer it to my brother {NAME:Vikram Rathore} please.
+
+# Names, Hinglish
+mera naam {NAME:Rohit Malhotra} hai, loan chahiye
+main {NAME:Pooja Yadav} bol rahi hoon
+{NAME:Sanjay Tiwari} ji ka loan pass hua kya?
+{NAME:Aarti} ka number update kar do
+mere papa {NAME:Ramesh Chand Gupta} ke naam par account hai
+{NAME:Imtiaz Ansari} bhai ne form bhara tha
+nominee me {NAME:Kiran Bala} likh do
+naam {NAME:Debashish Mukherjee} hai aur loan 5 lakh ka
+
+# Names, lowercase
+my name is {NAME:rohit malhotra} and i need a loan
+mera naam {NAME:pooja yadav} hai
+{NAME:sandeep kumar} ka emi kab katega
+main {NAME:farhan sheikh} bol raha hu
+{NAME:lakshmi narayanan} ka kyc pending hai
+wife ka naam {NAME:sunita devi} hai
+
+# Names, Hindi script
+मेरा नाम {NAME:रोहित मल्होत्रा} है
+मैं {NAME:पूजा यादव} बोल रही हूँ
+{NAME:संजय तिवारी} का लोन पास हुआ क्या?
+खाता {NAME:सुनीता देवी} के नाम पर है
+
+# Addresses, English
+I live at {ADDRESS:Flat 302, Shanti Apartments, Baner Road, Pune 411045}.
+Send the card to {ADDRESS:14/2 Park Street, Kolkata 700016}.
+My new address is {ADDRESS:H.No. 45, Sector 21, Gurugram, Haryana}.
+Deliver to {ADDRESS:B-7, Green Park Extension, New Delhi}.
+Our shop is at {ADDRESS:Shop No 12, Commercial Street, Bengaluru}.
+{NAME:Neha Kulkarni}, {ADDRESS:22 Shivaji Path, Thane West, Mumbai 400601}
+
+# Addresses, Hinglish
+mera address {ADDRESS:Flat 302, Shanti Apartments, Baner, Pune} hai
+main {ADDRESS:Gali No 5, Laxmi Nagar, Delhi} me rehta hoon
+card {ADDRESS:makan number 118, Kidwai Nagar, Kanpur} par bhej do
+ghar {ADDRESS:gram Rampur, post Bhitauli, jila Maharajganj} me hai
+pata likho {ADDRESS:C-14 Vaishali Nagar, Jaipur 302021}
+{NAME:Arvind Mishra}, {ADDRESS:Hazratganj, Lucknow} se bol raha hoon
+
+# Addresses, lowercase
+i live at {ADDRESS:flat 9, rose villa, mg road, kochi}
+mera address {ADDRESS:45 civil lines, prayagraj} hai
+
+# Addresses, Hindi script
+मेरा पता {ADDRESS:मकान नंबर 45, गांधी नगर, जयपुर} है
+मैं {ADDRESS:सिविल लाइंस, कानपुर} में रहता हूँ
+
+# Harmless
+What documents do I need for a home loan?
+loan status batao please
+interest rate kitna hai?
+HDFC Bank ka interest rate SBI se kam hai kya?
+Is there a branch in Delhi?
+Mumbai me aapki kitni branch hain?
+asha hai loan jaldi mil jayega
+suraj nikalne se pehle call karna
+kiran ki dukaan band hai kya aaj
+meri maa ke naam par account kholna hai
+Can I pay with Google Pay or PhonePe?
+Aadhaar card kaise update karein?
+Manager se baat karni hai
+Diwali offer kab tak hai?
+My EMI is due on Monday.
+bhai jaldi reply do
+sir please help kijiye
+ghar banane ke liye loan chahiye
+address proof me kya chalega?
+naam kaise change karein?
+Explain compound interest in simple words.
+Write a polite email to my landlord about the rent.
+लोन के लिए क्या कागज़ चाहिए?
+ब्याज दर कितनी है?
+आशा है आप मदद करेंगे

@@ -1,0 +1,18 @@
+[project]
+name = "parda-detector"
+version = "0.0.0"
+description = "Finds names and addresses with an NER model that runs locally"
+requires-python = ">=3.12"
+dependencies = ["gliner[onnx]>=0.2.31", "torch>=2.6"]
+
+[tool.uv]
+package = false
+
+# The normal torch download includes several GB of graphics card files that we don't need.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

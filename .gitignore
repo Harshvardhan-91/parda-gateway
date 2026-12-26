@@ -1,6 +1,11 @@
 # Dependencies
 node_modules/
 
+# Python and downloaded models
+.venv/
+__pycache__/
+/services/detector/models/
+
 # Build output
 dist/
 .next/

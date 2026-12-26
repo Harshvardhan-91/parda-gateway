@@ -30,7 +30,16 @@ describe("detectPan finds", () => {
     },
   );
 
-  it.todo("a PAN with spaces: ABCDE 1234 F");
+  it.each([
+    ["spaces", "Mera number ABCDE 1234 F hai", "ABCDE 1234 F"],
+    ["hyphens", "Mera number ABCDE-1234-F hai", "ABCDE-1234-F"],
+    ["one gap only", "Mera number ABCDE1234 F hai", "ABCDE1234 F"],
+    ["double spaces", "Mera number ABCDE  1234  F hai", "ABCDE  1234  F"],
+    ["small letters and hyphens", "mera number abcde-1234-f hai", "abcde-1234-f"],
+    ["small letters and spaces, when the message says PAN", "mera pan abcde 1234 f hai", "abcde 1234 f"],
+  ])("a PAN with %s", (_name, text, expected) => {
+    expect(found(text)).toEqual([expected]);
+  });
 });
 
 describe("detectPan ignores", () => {
@@ -40,6 +49,8 @@ describe("detectPan ignores", () => {
     ["an order ID", "Order ABCD12345"],
     ["too few digits", "ABCDE123F"],
     ["a longer code", "XXABCDE1234F99"],
+    ["a normal sentence with a year", "since 2020 I have a loan"],
+    ["a month and year", "In March 2024 I applied"],
   ])("%s", (_name, text) => {
     expect(detectPan(text)).toEqual([]);
   });

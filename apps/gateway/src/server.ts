@@ -1,9 +1,15 @@
 import { createApp } from "./app.ts";
+import { createModel, DEFAULT_MODEL } from "./model.ts";
 
 const port = Number(process.env.PORT ?? 8080);
+const apiKey = process.env.GEMINI_API_KEY;
+const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+
+const app = createApp({ askModel: apiKey ? createModel({ apiKey, model }) : undefined });
 
 // Only this computer can connect, because there are no API keys yet.
-createApp().listen(port, "127.0.0.1", (error) => {
+app.listen(port, "127.0.0.1", (error) => {
   if (error) throw error;
   console.log(`Gateway running on http://localhost:${port}`);
+  console.log(apiKey ? `AI model: ${model}` : "No GEMINI_API_KEY in .env, so chat is turned off");
 });

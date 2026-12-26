@@ -1,10 +1,17 @@
 import { detect as detectAll, redact, type Finding } from "@parda/detection";
 import express, { type ErrorRequestHandler, type Express } from "express";
+import { chatHandler } from "./chat.ts";
+import type { AskModel } from "./model.ts";
 
-type Detect = (text: string) => Finding[];
+type Options = {
+  /** Tests can pass their own to see what happens when detection crashes. */
+  detect?: (text: string) => Finding[];
+  /** Without it, only /v1/redact works. */
+  askModel?: AskModel | undefined;
+};
 
-/** Builds the API. Tests can pass their own detect function to see what happens when it crashes. */
-export function createApp(detect: Detect = detectAll): Express {
+/** Builds the API. */
+export function createApp({ detect = detectAll, askModel }: Options = {}): Express {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));
@@ -24,6 +31,8 @@ export function createApp(detect: Detect = detectAll): Express {
       res.status(503).json({ error: "detection_failed" });
     }
   });
+
+  app.post("/v1/chat/completions", chatHandler(detect, askModel));
 
   app.use(handleError);
   return app;

@@ -1,32 +1,14 @@
-import type { Server } from "node:http";
-import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.ts";
+import { send } from "./send.ts";
 
 // All PANs here are fake.
 
-let server: Server | undefined;
-
 afterEach(() => {
-  server?.close();
-  server = undefined;
   vi.restoreAllMocks();
 });
 
-/** Starts the app on a free port and sends one request to /v1/redact. */
-async function post(body: string, app = createApp()) {
-  const running = app.listen(0, "127.0.0.1");
-  server = running;
-  await new Promise((resolve) => running.once("listening", resolve));
-
-  const { port } = running.address() as AddressInfo;
-  const response = await fetch(`http://127.0.0.1:${port}/v1/redact`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body,
-  });
-  return { status: response.status, body: await response.text() };
-}
+const post = (body: string, app = createApp()) => send(app, "/v1/redact", body);
 
 describe("POST /v1/redact", () => {
   it("returns the masked text and the positions", async () => {
@@ -65,8 +47,10 @@ describe("POST /v1/redact", () => {
 
 describe("privacy", () => {
   it("blocks the request when detection crashes", async () => {
-    const app = createApp(() => {
-      throw new Error("crashed on ABCDE1234F");
+    const app = createApp({
+      detect: () => {
+        throw new Error("crashed on ABCDE1234F");
+      },
     });
     const response = await post(JSON.stringify({ text: "Mera PAN ABCDE1234F hai" }), app);
 

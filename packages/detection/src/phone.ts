@@ -10,11 +10,16 @@ const START = `(?:(?<![A-Z0-9])|(?<=(?<![A-Z0-9])${PHONE_WORD}))`;
 const PREFIX = `(?:(?:\\+|00)?91${GAP}|0${GAP})?`;
 const PHONE = new RegExp(`${START}${PREFIX}[6-9](?:${GAP}[0-9]){9}(?![0-9])`, "gi");
 
+/** "60000-80000" has the shape of a phone number, but it is a range such as a salary. */
+const ROUND_RANGE = /^[0-9]{2}000[\s-]{1,3}[0-9]{2}000$/;
+
 export function detectPhone(text: string): Finding[] {
-  return [...text.matchAll(PHONE)].map((match) => ({
-    type: "PHONE",
-    start: match.index,
-    end: match.index + match[0].length,
-    score: 0.9,
-  }));
+  return [...text.matchAll(PHONE)]
+    .filter((match) => !ROUND_RANGE.test(match[0]))
+    .map((match) => ({
+      type: "PHONE",
+      start: match.index,
+      end: match.index + match[0].length,
+      score: 0.9,
+    }));
 }

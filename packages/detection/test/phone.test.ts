@@ -39,6 +39,11 @@ describe("detectPhone finds", () => {
     },
   );
 
+  it.each(["whatsapp karo9876543210 pe", "call kar do9876543210", "refund is number pe9876543210"])(
+    "a number joined to a normal word: %s",
+    (text) => expect(found(text)).toEqual(["9876543210"]),
+  );
+
   it("two numbers, in order", () => {
     expect(found("9876543210 ya 8765432109")).toEqual(["9876543210", "8765432109"]);
   });

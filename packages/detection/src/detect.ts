@@ -2,6 +2,7 @@ import { detectAadhaar } from "./aadhaar.ts";
 import { detectAddress } from "./address.ts";
 import { detectCard } from "./card.ts";
 import { detectEmail } from "./email.ts";
+import { dropLabelledIds } from "./labels.ts";
 import { detectPan } from "./pan.ts";
 import { detectPhone } from "./phone.ts";
 import { detectSpoken } from "./spoken.ts";
@@ -47,7 +48,10 @@ const DETECTORS = [
 ];
 
 function runDetectors(text: string): Finding[] {
-  return DETECTORS.flatMap((detector) => detector(text));
+  return dropLabelledIds(
+    text,
+    DETECTORS.flatMap((detector) => detector(text)),
+  );
 }
 
 /** Runs every detector and returns the findings in text order, with no overlaps. */

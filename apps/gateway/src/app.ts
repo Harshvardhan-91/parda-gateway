@@ -32,6 +32,7 @@ export function createApp({
 }: Options = {}): Express {
   const app = express();
   app.disable("x-powered-by");
+  app.get("/health", (_req, res) => void res.json({ status: "ok" }));
   // Before the message is read, so strangers can't make the gateway do any work.
   if (findProject) app.use("/v1", requireKey(findProject));
   app.use(express.json({ limit: "100kb" }));

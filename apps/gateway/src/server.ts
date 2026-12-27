@@ -4,6 +4,9 @@ import { checksNames, detectFromSettings } from "./detection.ts";
 import { createModel, createStreamModel, DEFAULT_MODEL } from "./model.ts";
 
 const port = Number(process.env.PORT ?? 8080);
+// Only this computer can connect, because API keys are optional and the demo page has none.
+// Docker sets GATEWAY_HOST, and compose.yaml then opens the port for this computer only.
+const host = process.env.GATEWAY_HOST ?? "127.0.0.1";
 const apiKey = process.env.GEMINI_API_KEY;
 const databaseUrl = process.env.DATABASE_URL;
 const db = databaseUrl ? connectDatabase(databaseUrl) : undefined;
@@ -18,8 +21,7 @@ const app = createApp({
   demo: true,
 });
 
-// Only this computer can connect, because API keys are optional and the demo page has none.
-app.listen(port, "127.0.0.1", (error) => {
+app.listen(port, host, (error) => {
   if (error) throw error;
   console.log(`Gateway running on http://localhost:${port}`);
   console.log(apiKey ? `AI model: ${model}` : "No GEMINI_API_KEY in .env, so chat is turned off");

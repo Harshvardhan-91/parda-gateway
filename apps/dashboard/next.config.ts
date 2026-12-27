@@ -6,6 +6,8 @@ const envFile = "../../.env";
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const config: NextConfig = {
+  // Docker needs only the files that the page really uses.
+  output: process.env.STANDALONE ? "standalone" : undefined,
   poweredByHeader: false,
   devIndicators: false,
   // "next dev" would print what is sent to the server, and that can be private.

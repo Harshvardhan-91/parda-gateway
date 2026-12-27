@@ -1,4 +1,5 @@
-# The database for API keys. Only this computer can connect to it.
+# "docker compose up" starts everything. "pnpm db" starts only the database.
+# Every port starts with 127.0.0.1, so only this computer can connect.
 name: parda-gateway
 
 services:
@@ -17,6 +18,81 @@ services:
       test: ["CMD", "pg_isready", "-U", "parda", "-h", "127.0.0.1"]
       interval: 1s
       retries: 30
+
+  # Creates the tables, then stops.
+  tables:
+    image: parda-gateway
+    build: &gateway-build
+      context: .
+      target: gateway
+    working_dir: /app/packages/database
+    command: ["node_modules/.bin/prisma7", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: &database-url postgresql://parda:parda@postgres:5432/parda
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Reads the raw messages to find names, so it gets no internet and no open port.
+  detector:
+    image: parda-detector
+    build: services/detector
+    init: true
+    environment:
+      DETECTOR_HOST: 0.0.0.0
+    networks:
+      - private
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      start_period: 120s
+      retries: 5
+
+  gateway:
+    image: parda-gateway
+    build: *gateway-build
+    init: true
+    environment:
+      DATABASE_URL: *database-url
+      DETECTOR_URL: http://detector:8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      NAME_DETECTION: ${NAME_DETECTION:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - default
+      - private
+    depends_on:
+      tables:
+        condition: service_completed_successfully
+      detector:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then((r) => process.exit(r.ok ? 0 : 1))"]
+      interval: 3s
+      retries: 10
+
+  dashboard:
+    image: parda-dashboard
+    build:
+      context: .
+      target: dashboard
+    init: true
+    environment:
+      DATABASE_URL: *database-url
+      GATEWAY_URL: http://gateway:8080
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+networks:
+  # "internal" means that nothing in this network can reach the internet through it.
+  private:
+    internal: true
 
 volumes:
   postgres:

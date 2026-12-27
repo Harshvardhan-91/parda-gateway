@@ -4,7 +4,9 @@ import json
 import os
 from pathlib import Path
 
-os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+# Both libraries send usage reports to their makers. This must be set before they are imported.
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
 
 from gliner import GLiNER  # noqa: E402
 from huggingface_hub import snapshot_download  # noqa: E402

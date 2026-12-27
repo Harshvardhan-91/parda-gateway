@@ -30,22 +30,43 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **API keys:** give each app its own key, and turn it off at any time
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
+- **One command to start:** Docker runs every part, and the part that reads raw messages has no internet access
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
 
-**Requirements:** Node.js 22.18 or newer, pnpm, [uv](https://docs.astral.sh/uv/) for the Python service, about 1.2 GB of free memory, and a [Gemini API key](https://aistudio.google.com/apikey).
+You need a [Gemini API key](https://aistudio.google.com/apikey) and about 1.2 GB of free memory.
 
 ```bash
 git clone https://github.com/Harshvardhan-91/parda-gateway.git
 cd parda-gateway
-pnpm install
 cp .env.example .env
 ```
 
-Add your key to `.env` as `GEMINI_API_KEY`, then start it:
+Add your key to `.env` as `GEMINI_API_KEY`. For the dashboard, also add an `ADMIN_PASSWORD` of at least 12 characters.
+
+### With Docker
+
+This needs only [Docker](https://docs.docker.com/get-docker/), and about 5 GB of disk space:
 
 ```bash
+docker compose up
+```
+
+The first start builds everything and takes a few minutes. Later starts take about 20 seconds. Then open:
+
+- `http://localhost:3000` for the demo page
+- `http://localhost:3000/dashboard/keys` to make an API key
+- `http://localhost:8080` is the gateway for your apps. It always needs a key here.
+
+Stop it with `Ctrl+C`. After you change the code or pull a new version, use `docker compose up --build`.
+
+### Without Docker
+
+This is better for changing the code. It needs Node.js 22.18 or newer, pnpm, and [uv](https://docs.astral.sh/uv/) for the Python service:
+
+```bash
+pnpm install
 pnpm dev
 ```
 
@@ -57,7 +78,7 @@ To run without Python, use `pnpm dev:no-names`. Names then reach the AI model.
 
 ### API keys
 
-Keys are optional, and need [Docker](https://docs.docker.com/get-docker/) for the PostgreSQL database.
+With `docker compose up`, keys are already on, so make one on the [dashboard](#dashboard). With `pnpm dev`, keys are optional, and need [Docker](https://docs.docker.com/get-docker/) for the PostgreSQL database.
 
 1. Add the `DATABASE_URL` line from `.env.example` to your `.env`.
 2. Start the database and create its tables with `pnpm db`.
@@ -83,7 +104,7 @@ Bank chatbot: 2 requests, 0 failed
 
 ### Dashboard
 
-Add an `ADMIN_PASSWORD` of at least 12 characters to your `.env`, restart `pnpm dev`, and open `http://localhost:3000/dashboard`. It needs the database from the step above.
+Add an `ADMIN_PASSWORD` of at least 12 characters to your `.env`, restart, and open `http://localhost:3000/dashboard`. With `pnpm dev`, it also needs the database from the step above.
 
 The Usage page shows charts, and the Keys page makes keys and turns them off. A key that is off can't be turned on again.
 
@@ -177,6 +198,7 @@ These messages are generated, and some formats were fixed after seeing them fail
 ## Privacy and security
 
 - **Local detection:** raw text is never sent to an external model for detection.
+- **No internet for the names service:** in Docker, the service that reads raw messages can't reach the internet. Usage reports from its libraries are turned off too.
 - **No PII in logs:** messages, findings and provider errors are never logged.
 - **Messages are not stored:** real values stay in memory for one request, then they are gone. With API keys on, only counts are saved, such as `{"PAN": 1}`.
 - **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
@@ -199,6 +221,7 @@ benchmark/        Message generator and scoring
 
 | Command | What it does |
 |---|---|
+| `docker compose up` | Starts everything in Docker |
 | `pnpm dev` | Starts the gateway, the demo page and the Python service |
 | `pnpm dev:no-names` | The same without the Python service |
 | `pnpm demo "message"` | Shows every step in the terminal. Needs `pnpm dev` running |
@@ -215,7 +238,7 @@ benchmark/        Message generator and scoring
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
 - Per-project policies in the dashboard
-- TypeScript SDK and Docker Compose setup
+- TypeScript SDK
 
 ## Limitations
 

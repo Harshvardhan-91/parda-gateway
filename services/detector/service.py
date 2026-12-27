@@ -50,7 +50,9 @@ def create_app(model):
 if __name__ == "__main__":
     from model import load_model
 
-    print("Loading the model. The first time, it downloads about 300 MB.")
-    # Only this computer can connect.
+    print("Loading the model. If it is not here yet, about 300 MB is downloaded first.")
+    # Only this computer can connect. In Docker, only the gateway can.
+    host = os.environ.get("DETECTOR_HOST", "127.0.0.1")
     port = int(os.environ.get("DETECTOR_PORT", "8000"))
-    uvicorn.run(create_app(load_model()), host="127.0.0.1", port=port)
+    # No line for every request, because Docker asks for /health every few seconds.
+    uvicorn.run(create_app(load_model()), host=host, port=port, access_log=False)

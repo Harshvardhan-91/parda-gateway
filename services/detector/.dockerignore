@@ -1,0 +1,7 @@
+# Only these files go into the image.
+*
+!pyproject.toml
+!uv.lock
+!model.py
+!names.py
+!service.py

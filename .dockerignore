@@ -1,0 +1,13 @@
+# Secrets must never end up inside an image.
+**/.env
+**/.env.*
+
+.git
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/*.log
+packages/database/generated
+benchmark
+docs
+services

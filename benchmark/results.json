@@ -6,8 +6,8 @@
     "caught": 1194,
     "missed": 10,
     "recall": "99.2%",
-    "falseAlarms": 50,
-    "precision": "96.0%"
+    "falseAlarms": 7,
+    "precision": "99.4%"
   },
   "categories": {
     "clean": {
@@ -55,7 +55,7 @@
       "caught": 0,
       "missed": 0,
       "recall": "-",
-      "falseAlarms": 50,
+      "falseAlarms": 7,
       "precision": "0.0%"
     }
   },

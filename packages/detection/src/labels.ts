@@ -6,8 +6,10 @@ import type { Finding } from "./types.ts";
 const THINGS =
   "order|booking|ticket|complaint|transaction|txn|tracking|reference|ref|invoice|bill|receipt|" +
   "application|policy|consumer|docket|shipment|request|claim|challan|sr|" +
-  "ऑर्डर|बुकिंग|टिकट";
-const ID = "id|ref|आईडी";
+  "ऑर्डर|बुकिंग|टिकट|शिकायत";
+/** These count only with "id", because "delivery number" can be a phone number. */
+const THINGS_WITH_ID = "refund|return|delivery|subscription|exchange";
+const ID = "id|ref|आईडी|संख्या";
 const NUMBER = "(?:number|num|no|नंबर)[.]?";
 /** These never mean anything else, so they need no "id" or "number" after them. */
 const SURE_THINGS = "awb|pnr|utr|rrn";
@@ -19,7 +21,10 @@ const BETWEEN = "[ ]*(?:is|hai|है|[:=#-])?[ ]*";
 
 const endsWith = (words: string) => new RegExp(`${START}(?:${words})${BETWEEN}$`, "iu");
 
-const ID_LABEL = endsWith(`(?:${THINGS})(?:[ _]?(?:${ID})|[ ]*#)|(?:${SURE_THINGS})(?:[ ](?:id|${NUMBER}))?`);
+const ID_LABEL = endsWith(
+  `(?:${THINGS})(?:[ _]?(?:${ID})|[ ]*#)|(?:${THINGS_WITH_ID})[ _]?id|` +
+    `(?:${SURE_THINGS})(?:[ ](?:id|${NUMBER}))?`,
+);
 /**
  * Weaker, because "order number 98..." can also mean a phone number. "order 98..." is no label at
  * all: in "order 98... ke naam se hai" it is a phone number.

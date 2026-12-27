@@ -36,6 +36,11 @@ describe("detectAadhaar finds", () => {
     expect(found(`mera number ${aadhaar} hai`)).toEqual([aadhaar]);
   });
 
+  it.each(["sending aadhaar234567890124", "AADHAAR234567890124", "mera number hai234567890124"])(
+    "a number joined to a word: %s",
+    (text) => expect(found(text)).toEqual(["234567890124"]),
+  );
+
   it("a number that comes right after other digits", () => {
     expect(found("OTP 4521 2345 6789 0124")).toEqual(["2345 6789 0124"]);
   });

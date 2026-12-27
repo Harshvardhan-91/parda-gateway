@@ -205,7 +205,9 @@ The generated names and addresses are easy, so there is also a harder [hand-writ
 
 New addresses are harder. On 16 made-up addresses the rules had not seen before, 14 were fully hidden.
 
-The main benchmark also raised 50 false alarms on 200 harmless messages, such as order IDs that look like personal data.
+The main benchmark also raised 7 false alarms on 200 harmless messages. All 7 are order or reference numbers that pass the check digit of an Aadhaar or card number by luck.
+
+Harmless numbers are harder in real chats. On a test of 40 harmless messages and 60 tricky ones that the rules had not seen before, 28 harmless values were still hidden, and 59 of 61 real values were caught. The 2 misses were numbers joined to a word, such as `aadhaar234567890124`, and are fixed now.
 
 These messages are generated, and some formats were fixed after seeing them fail here, so expect lower numbers on real messages. To run it yourself, start the names service with `pnpm detector`, then run `pnpm benchmark` in another terminal. Results are saved in [`benchmark/results.json`](benchmark/results.json).
 
@@ -258,6 +260,7 @@ benchmark/        Message generator and scoring
 ## Limitations
 
 - Detection is not perfect, and some personal data can be missed, such as names in lowercase.
+- Some harmless numbers are still hidden. An order ID that looks like a phone number is let through only when a clear label such as `order id` is right before it. This is on purpose, because a leak is worse than a false alarm.
 - Names that are also normal words, such as "asha" or "suraj", are remembered only when they start with a capital letter.
 - Addresses without clear clues can be missed or only partly hidden, such as "near Dadar station, Mumbai".
 - The first part of a split number reaches the model before the second part is sent. After that, all parts are hidden.

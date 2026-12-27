@@ -31,15 +31,16 @@ jobs:
       # Only for this test run. The database is deleted when the run ends.
       DATABASE_URL: postgresql://parda:parda@127.0.0.1:5432/parda
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm -r --filter "!@parda/detector" test
+      # Without the main folder, whose test script runs everything again, and the Python service.
+      - run: pnpm -r --filter "!parda-gateway" --filter "!@parda/detector" test
 
   python:
     name: Names service
@@ -49,8 +50,8 @@ jobs:
       run:
         working-directory: services/detector
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
           cache-dependency-glob: services/detector/uv.lock

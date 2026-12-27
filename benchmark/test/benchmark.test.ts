@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fill, generate } from "../src/generate.ts";
-import { readHandwritten, readLine } from "../src/handwritten.ts";
-import { isCaught, score } from "../src/score.ts";
+import { readHandwritten, readLine, readSections } from "../src/handwritten.ts";
+import { isCaught, mergeOverlaps, score } from "../src/score.ts";
 
 describe("the question paper", () => {
   it("marks exactly where each secret is", () => {
@@ -44,6 +44,14 @@ describe("the hand-written exam", () => {
   it("has no marks left in the text", () => {
     for (const { text } of readHandwritten()) expect(text).not.toMatch(/[{}#]/);
   });
+
+  it("can have sections", () => {
+    const sections = readSections("# A note about this exam\n\n# English\nhi\nI am {NAME:Asha}\n# Harmless\nbye");
+    expect(Object.entries(sections).map(([name, list]) => [name, list.map(({ text }) => text)])).toEqual([
+      ["English", ["hi", "I am Asha"]],
+      ["Harmless", ["bye"]],
+    ]);
+  });
 });
 
 describe("the marking", () => {
@@ -56,6 +64,11 @@ describe("the marking", () => {
     expect(isCaught(label, [finding(5, 14)])).toBe(false);
     expect(isCaught(label, [finding(6, 15)])).toBe(false);
     expect(isCaught(label, [])).toBe(false);
+  });
+
+  it("does not count the same words twice", () => {
+    const merged = mergeOverlaps([finding(8, 20), finding(5, 15), finding(20, 25)]);
+    expect(merged.map(({ start, end }) => [start, end])).toEqual([[5, 20], [20, 25]]);
   });
 
   it("counts caught secrets and false alarms", () => {

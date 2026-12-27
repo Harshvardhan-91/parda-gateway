@@ -213,6 +213,33 @@ Harmless numbers are harder in real chats. On a test of 40 harmless messages and
 
 These messages are generated, and some formats were fixed after seeing them fail here, so expect lower numbers on real messages. To run it yourself, start the names service with `pnpm detector`, then run `pnpm benchmark` in another terminal. Results are saved in [`benchmark/results.json`](benchmark/results.json).
 
+### Compared with Microsoft Presidio
+
+[Presidio](https://github.com/microsoft/presidio) is a well-known open-source tool for the same job. Both tools got the same [160 made-up messages](benchmark/compare-exam.txt) with 166 pieces of personal data. An AI agent wrote them without seeing the rules of Parda or knowing which tools would be compared. This is the first run, and nothing was changed after it.
+
+| | Parda | Presidio |
+|---|---|---|
+| All 166 values | **154 (93%)** | 107 (64%) |
+| Only the 136 values of types that both support | **128 (94%)** | 107 (79%) |
+| False alarms | **6** | 156 |
+
+| Messages | Values | Parda | Presidio |
+|---|---|---|---|
+| English | 49 | 49 | 39 |
+| Hinglish | 47 | 46 | 36 |
+| Messy | 31 | 25 | 18 |
+| Spoken numbers | 18 | 13 | 3 |
+| Hindi | 21 | 21 | 11 |
+
+To read this fairly:
+
+- Presidio had its large English model, its Aadhaar and PAN checks turned on, and phone numbers set to India. All its results were counted, also those it was not sure about.
+- Its English model reads Hinglish words as names, which causes most of its false alarms. Another 21 are city names, because places are the closest thing it has to an address.
+- It has no check for UPI IDs or full addresses, so the second row leaves those out.
+- Presidio covers many more countries and types of data, and can be extended with your own checks. Parda is only for Indian data.
+
+Run it with `pnpm compare` while `pnpm detector` is running. Results are saved in [`benchmark/compare-results.json`](benchmark/compare-results.json).
+
 ## Privacy and security
 
 - **Local detection:** raw text is never sent to an external model for detection.
@@ -251,6 +278,7 @@ benchmark/        Message generator and scoring
 | `pnpm test` | Runs all tests. The database tests need `DATABASE_URL` |
 | `pnpm detector` | Starts only the Python service |
 | `pnpm benchmark` | Runs the benchmark. Needs the Python service running |
+| `pnpm compare` | Compares Parda with Microsoft Presidio. Needs the Python service running |
 | `pnpm typecheck` | Checks types |
 
 ## Planned

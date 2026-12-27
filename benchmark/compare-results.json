@@ -1,17 +1,131 @@
 {
-  "messages": 0,
+  "messages": 160,
   "total": {
     "parda": {
-      "secrets": 0,
-      "caught": 0,
-      "falseAlarms": 0
+      "secrets": 166,
+      "caught": 154,
+      "falseAlarms": 6
     },
     "presidio": {
-      "secrets": 0,
-      "caught": 0,
-      "falseAlarms": 0
+      "secrets": 166,
+      "caught": 107,
+      "falseAlarms": 156
     }
   },
-  "sections": {},
-  "types": {}
+  "sections": {
+    "English": {
+      "parda": {
+        "secrets": 49,
+        "caught": 49,
+        "falseAlarms": 0
+      },
+      "presidio": {
+        "secrets": 49,
+        "caught": 39,
+        "falseAlarms": 10
+      }
+    },
+    "Hinglish": {
+      "parda": {
+        "secrets": 47,
+        "caught": 46,
+        "falseAlarms": 2
+      },
+      "presidio": {
+        "secrets": 47,
+        "caught": 36,
+        "falseAlarms": 99
+      }
+    },
+    "Messy": {
+      "parda": {
+        "secrets": 31,
+        "caught": 25,
+        "falseAlarms": 0
+      },
+      "presidio": {
+        "secrets": 31,
+        "caught": 18,
+        "falseAlarms": 10
+      }
+    },
+    "Spoken": {
+      "parda": {
+        "secrets": 18,
+        "caught": 13,
+        "falseAlarms": 0
+      },
+      "presidio": {
+        "secrets": 18,
+        "caught": 3,
+        "falseAlarms": 9
+      }
+    },
+    "Hindi": {
+      "parda": {
+        "secrets": 21,
+        "caught": 21,
+        "falseAlarms": 0
+      },
+      "presidio": {
+        "secrets": 21,
+        "caught": 11,
+        "falseAlarms": 2
+      }
+    },
+    "Harmless": {
+      "parda": {
+        "secrets": 0,
+        "caught": 0,
+        "falseAlarms": 4
+      },
+      "presidio": {
+        "secrets": 0,
+        "caught": 0,
+        "falseAlarms": 26
+      }
+    }
+  },
+  "types": {
+    "AADHAAR": {
+      "secrets": 16,
+      "parda": 15,
+      "presidio": 12
+    },
+    "ADDRESS": {
+      "secrets": 15,
+      "parda": 12,
+      "presidio": 0
+    },
+    "CARD": {
+      "secrets": 14,
+      "parda": 12,
+      "presidio": 10
+    },
+    "EMAIL": {
+      "secrets": 16,
+      "parda": 13,
+      "presidio": 12
+    },
+    "NAME": {
+      "secrets": 40,
+      "parda": 39,
+      "presidio": 30
+    },
+    "PAN": {
+      "secrets": 15,
+      "parda": 14,
+      "presidio": 13
+    },
+    "PHONE": {
+      "secrets": 35,
+      "parda": 35,
+      "presidio": 30
+    },
+    "UPI": {
+      "secrets": 15,
+      "parda": 14,
+      "presidio": 0
+    }
+  }
 }

@@ -1,0 +1,169 @@
+# Compares Parda with other tools. Every person and value is made up. An AI agent wrote it
+# without seeing Parda's rules or knowing which tools would be compared.
+
+# English
+Hi, my UPI payment of Rs 2,450 failed yesterday but the amount was debited. My registered number is {PHONE:9744830223}. Please check.
+I have not received the refund for order 408-2291736-5521904 yet. It has been 12 days. When will it be credited?
+Please change the delivery address for my order to {ADDRESS:Flat 302, Silver Oak Residency, Baner Road, Pune 411045}. I shifted last week.
+My name is {NAME:Meenakshi Sundaresan} and I applied for a home loan on 3 December. Could you tell me the current status?
+I want to link my Aadhaar {AADHAAR:5857 6120 6731} to my savings account. The branch told me it can be done on chat.
+There is a charge of Rs 8,999 on my credit card {CARD:6521 3988 9832 5514} that I did not make. Please block the card immediately.
+Please send the policy document to {EMAIL:gurpreet.dhaliwal84@gmail.com}. The email ID you have on record is an old one.
+I need to move my appointment with Dr. {NAME:Farida Contractor} from Tuesday to Thursday evening, if a slot is available.
+The new SIM was delivered but it is still not active after 24 hours. The number is {PHONE:+91 73897 77795} and you can reach me on {PHONE:8529549681} until then.
+What documents are required for a personal loan of Rs 3 lakh? I am a salaried employee in Hyderabad.
+Kindly refund the amount to my UPI ID {UPI:jincy.varghese@okhdfcbank}. I do not want wallet credit.
+I am writing on behalf of my father, {NAME:Abdul Rahim Sheikh}, who is 71 and cannot use the app. His Aadhaar number is {AADHAAR:448662341421}. Please tell me how he can complete his life certificate.
+Someone called me from {PHONE:8681782427} claiming to be from your bank and asked for my OTP. Is this a genuine number?
+My PAN {PAN:FKQPM3038W} is showing as not verified even though I uploaded it twice. Please help.
+The passenger name on the ticket should be {NAME:Debjani Mukhopadhyay}. The surname is missing and I am travelling on the 30th. PNR is 4528817360.
+My broadband has been down since 9 pm last night. The address is {ADDRESS:14/2, 3rd Cross, Malleshwaram, Bengaluru 560003}. When will the technician come?
+Hello, I am {NAME:Bhavesh Patadia}, PAN {PAN:ALLPP3150F}. I need my interest certificate for the last financial year. Please email it to {EMAIL:bhavesh.patadia@patadiatraders.in}.
+I returned the shoes on Monday and the pickup was confirmed by your executive {NAME:Sushil}, but the app still says "pickup pending". Please refund to {UPI:mrs.thomas.kottayam@okicici}.
+My debit card number is {CARD:4144193761988346} and it expired last month. I have not received the replacement card.
+Please port my number {PHONE:7458947285} to your network. I would like the Rs 299 plan.
+My wife {NAME:Rukhsana Ansari} was admitted on Saturday and the hospital is asking for the cashless approval letter. Please call me on {PHONE:+91-8176066949}. This is urgent.
+Can I change my flight from Kochi to Delhi on 4 January to an evening one? What will the fare difference be?
+I sent Rs 5,000 to {UPI:tenzinwangdi@ybl} by mistake. Is there any way to reverse the transaction?
+I have changed my email ID. Please use {EMAIL:anthony_dmello@yahoo.co.in} for all statements from now on.
+The parcel was left with the security guard at the wrong building. My address is {ADDRESS:B-704, Lake View Towers, Hiranandani Estate, Thane West 400607} and I was at home all day.
+I am the nominee on the policy of the late {NAME:Venkata Ramana Chundru}. What is the process to file a death claim, and which form should I fill in?
+My KYC was rejected with the reason "Aadhaar mismatch". The correct number is {AADHAAR:4313 2180 6850} and the name on it is {NAME:Priyanka Barua}.
+Autopay for my electricity bill is set on {UPI:8553232754@paytm}, but I want to cancel it. The option is greyed out in the app.
+Please add my brother as an authorised contact for this loan account. His name is {NAME:Nagaraj Hegde}, mobile {PHONE:6881075299}, email {EMAIL:nagaraj.hegde@outlook.com}.
+I tried to pay my insurance premium with card {CARD:6005 0388 8316 0303} three times and it was declined each time. The bank says there is no problem at their end.
+The blood test report you sent has someone else's details. My name is {NAME:Anjali Nambiar} and I gave the sample on 22 December at 8:15 am.
+My form 26AS does not show the TDS you deducted. My PAN is {PAN:HDRPT7868P}. Please correct this before the quarter ends.
+Please arrange a pickup from {ADDRESS:House No. 27, Sector 15-A, Chandigarh 160015} any time after 4 pm tomorrow.
+I have closed my loan, but I am still getting reminder calls. Please remove {PHONE:7465415307} from your calling list.
+My EMI of Rs 11,340 was deducted twice this month. My name is {NAME:Zubin Daruwala} and the loan was taken from your Fort branch in Mumbai.
+I would like to convert the last purchase on my card {CARD:5174 7897 2576 8870} to a six-month EMI. The purchase was for Rs 42,000.
+The agent asked for a copy of my Aadhaar on WhatsApp. I only gave him the number, {AADHAAR:3793 7344 1713}. Should I be worried?
+Hi, I am {NAME:Harpreet Kaur Gill}. I had booked a hotel in Udaipur through your site and they are refusing check-in. Please call {PHONE:09187874882} right away.
+Cashback of Rs 75 has not come to my UPI ID {UPI:bikash.moharana@oksbi}. The offer said it would be credited within 48 hours.
+I would like to open a demat account. PAN: {PAN:HZTPK0992O}, mobile: {PHONE:7117320640}, email: {EMAIL:sneha.kulkarni.ca@gmail.com}. Please let me know the next step.
+# Hinglish
+Mera recharge ho gaya but data nahi chal raha. Number hai {PHONE:7821484280}, Rs 349 wala plan liya tha.
+Bhaiya order kab tak aayega? Do din se "out for delivery" dikha raha hai.
+Main {NAME:Omprakash Yadav} bol raha hoon Gorakhpur se. Mera loan approve hua ya nahi?
+Mera Aadhaar number {AADHAAR:6305 6432 6302} hai, isko bank account se link karna hai. Kya karna padega?
+Address galat dal gaya hai, please change kar do: {ADDRESS:Makan No. 118, Gali No. 4, Shivpuri Colony, Aligarh 202001}. Order kal hi place kiya tha.
+Refund mere UPI pe bhej dijiye {UPI:chandni.thakkar@okaxis}, bank account wala option kaam nahi kar raha.
+PAN card upload nahi ho raha app mein. Number {PAN:CYGPK0203C} hai, aap wahan se add kar sakte ho kya?
+Papa ka naam {NAME:Jaspal Singh Bedi} hai, unka health insurance renew karwana hai. Premium kitna banega?
+Mere card {CARD:6095 5043 5609 5863} se bina OTP ke 3,200 rupaye kat gaye. Jaldi block karo please.
+Statement mujhe {EMAIL:salma.khatoon91@gmail.com} pe mail kar do, last 6 months ka chahiye.
+Delivery boy phone nahi utha raha. Usko bolo {PHONE:6493544292} pe call kare, main ghar pe hi hoon.
+Doctor {NAME:Pallavi Deshmukh} aaj clinic mein baithengi kya? Shaam 6 baje ke baad ka time chahiye tha.
+Kal train cancel ho gayi thi, TDR file kiya hai. Paisa kitne din mein wapas aata hai?
+Galti se {UPI:9529925540@ybl} pe 1500 bhej diye, wapas kaise milenge? Samne wala phone nahi utha raha.
+Mera purana number band ho gaya hai. Naya number {PHONE:+91 7765608031} hai, account mein update kar dijiye.
+Main {NAME:Mahua Sarkar}, PAN {PAN:FUTPS1969P}. Credit card ke liye apply kiya tha 10 din pehle, abhi tak koi update nahi aaya.
+Didi ki shaadi hai isliye 2 lakh ka personal loan chahiye. Interest rate kitna chal raha hai abhi?
+Saaman lene aa jao, address hai {ADDRESS:C-45, Second Floor, Lajpat Nagar 2, New Delhi 110024}. Return ka request already dala hua hai.
+KYC ke liye Aadhaar {AADHAAR:999767152385} diya tha, phir bhi pending dikha raha hai. Naam {NAME:Faizan Siddiqui} hai.
+Net bahut slow hai yaar, 100 Mbps ka plan hai aur 5 bhi nahi aa raha. Mera number {PHONE:8169764924}, address {ADDRESS:21/B, Vijay Nagar, Indore 452010}, kisi ko bhejo.
+Policy mein nominee change karna hai. Pehle mummy ka naam tha, ab wife {NAME:Deepika Bisht} ka naam dalna hai.
+Sir mera debit card {CARD:5271 9921 7340 5100} ATM mein phas gaya hai. Kya karu, naya card kab milega?
+Ticket mein mera naam galat print hua hai, sahi naam {NAME:Lalrinpuia Hmar} hai. Kal subah 7 baje ki flight hai Guwahati se.
+Invoice {EMAIL:accounts@rathoretiles.co.in} pe bhej dena, GST ke liye chahiye.
+Mera beta {NAME:Aarav} 4 saal ka hai, usko kal se bukhar hai. Bachchon wale doctor ka appointment mil sakta hai kya aaj?
+Aapke executive ne bola tha 24 ghante mein callback aayega, 3 din ho gaye. {PHONE:09298943865} pe call karwao.
+Autopay band karna hai, UPI ID {UPI:vignesh.murugan@ibl} hai. Har mahine 199 kat raha hai bina wajah.
+Loan ki NOC nahi mili abhi tak. Naam {NAME:Arvind Kushwaha}, mobile {PHONE:9878731094}, PAN {PAN:FTLPK3184N}. Please check karke batao.
+Naya gas stove liya tha, installation wala aaya hi nahi. Address {ADDRESS:Flat 12, Shanti Niketan Society, Paldi, Ahmedabad 380007} hai, phone {PHONE:8483840243}.
+Aadhaar pe address change ho gaya hai, bank mein bhi karna hai. Aadhaar no {AADHAAR:3227 3395 7995}.
+Mujhe login nahi ho raha, OTP {EMAIL:trupti_solanki@rediffmail.com} pe aa raha hai jo ab main use nahi karti.
+Bhai {NAME:Rohit Saini} ne mere number se order kiya tha, ab usko cancel karna hai. Order ID OD43318872096.
+Card {CARD:6521269152462766} ka PIN bhool gaya hoon, naya PIN kaise generate karu?
+Meri sister ka number {PHONE:9063573693} hai, usko bhi family plan mein add kar do please.
+Subah se {PHONE:+91 94976 21684} se call aa raha hai ki meri KYC expire ho gayi. Ye aapka hi number hai kya?
+TDS certificate chahiye tha, PAN {PAN:ELQPT4340Q}. {EMAIL:shweta.tripathi@hotmail.com} pe bhej sakte ho?
+Mera naam {NAME:Naseem Bano} hai aur Aadhaar {AADHAAR:2393 7281 2517}. Subsidy ka paisa do mahine se nahi aaya.
+Paisa {UPI:prakashlohar77@okicici} pe credit hona tha, 7 din ho gaye. Reference number 436211908745.
+Mummy ki report ready ho gayi kya? Patient ka naam {NAME:Kamla Meena} hai, Jaipur branch mein sample diya tha.
+Courier yahan bhejna: {ADDRESS:Near Hanuman Mandir, Station Road, Darbhanga, Bihar 846004}. Naam {NAME:Sunil Paswan}, phone {PHONE:8572766716}.
+# Messy
+hi my numbr is {PHONE:63039 13903} recharge nt done but mony cut pls chk
+refnd kb ayega 10 din hogye
+aadhar no {AADHAAR:8924 977896 18} name {NAME:kiran jadhav} kyc pending since 2 weeks
+pan {PAN:bflps6481j} pls update asap
+plz deliver to {ADDRESS:h no 5-9-22 adarsh nagr hyderabad 500063} nt the old adress
+card no{CARD:5221-2249-5633-1985} block krdo jaldi koi use kr rha h
+send bill on {EMAIL:manjunathgowda.k@gmail.com}thx
+my upi is {UPI:ayesha.merchant@okhdfcbank} still no csahback recvd
+call me {PHONE:96621-00489} aftr 6pm im in ofice
+iam {NAME:Biren Thokchom} from imphal my parcel is stuck in guwahati from 5days..tracking 77120048316
+{PHONE:7391 303 933} is nt working no netwrk since mrng
+sir {NAME:shubham} here,i paid emi frm {UPI:shubham.dubey2@oksbi} on 5th still showing overdue y??
+pancard {PAN:jzypd5396r} adhar {AADHAAR:898696838872} both given alredy wat else u need
+wrng item recieved i orderd blue kurta size L got red xl
+mera add. {ADDRESS:204 sai plaza,nr bus stand,nashik 422001} h vaha bhejo..ph {PHONE:98013 43644}
+email id{EMAIL:rosy_kharkongor@yahoo.com} pasword reset link nt coming
+appoinment hai kya aaj dr {NAME:sameer gawande} ka?? tooth pain bht zyada
+crdt card {CARD:6080 22062711 5649} limit increse krna h
+aadhaar{AADHAAR:8598-2368-1864}linked or not pls tell
+{NAME:Imkong Longkumer} , pan {PAN:GREPL 7510 Y} , ph {PHONE:857-619-8716} loan status??
+paisa {UPI:7101264245@axl} pe bhejna tha glti se dusre ko chla gya 2000rs
+galat jagah chla gya parcel bhai, sahi adress {ADDRESS:Flat 19 Rose Apt, Park Circus,Kolkata17} h
+bima claim ka kya hua,adhar {AADHAAR:683865602642},hospitl bill 38000 submited on 11 dec
+my card{CARD:4312 7330 0484 4701}nt wrking on ur site,tried 4times.. mail me {EMAIL:nandini.iyengar7@gmail.com}
+pan no. is {PAN:djops7235j}. nd new mobile {PHONE:+91 866389 0614} . update both
+# Spoken
+My mobile number is {PHONE:nine eight nine seven one six zero five three four}, please call me back about the locker.
+Mera number likh lijiye, {PHONE:aath shoonya shoonya teen paanch nau paanch ek ek chhe}. Shaam ko call karna.
+Please send the ticket to {EMAIL:ritu dot chawla at gmail dot com}, I cannot open it in the app.
+Aadhaar number hai {AADHAAR:teen saat zero do chhe teen nau chhe saat do paanch teen}, isse KYC kar do.
+My card number is {CARD:five one double zero one five one two one two zero three four eight three eight} and the payment is stuck.
+This is {NAME:Karthik Palaniappan}, my email is {EMAIL:karthik underscore p ninety two at yahoo dot co dot in}. Please resend the invoice.
+UPI ID hai {UPI:mini chacko at okaxis}, usi pe refund bhej dena.
+Meri EMI teen hazaar paanch sau ki thi, lekin char hazaar do sau kat gaye. Aisa kyun?
+You can reach me on {PHONE:nine double nine one seven three two double two six} or on my husband's number, {PHONE:seven two double zero three eight three four three four}.
+PAN is {PAN:D S A P N six one eight zero E}, name {NAME:Ganesh Nikam}. Please check if it is linked.
+Mail kar dijiye {EMAIL:gita rani das at rediffmail dot com} par, sab chhote letters mein.
+Address note karo, {ADDRESS:house number forty two, gali number six, Shastri Nagar, Jodhpur}. Pickup kal subah karwa do.
+Aadhaar is {AADHAAR:five two zero three, eight four seven seven, eight seven seven two}. I am giving it for the SIM verification.
+Number hai {PHONE:eighty one ninety fifty three ninety one zero four}, {NAME:Murtaza} naam se booking hai, do log ke liye.
+Credit card {CARD:six zero seven five eight three six two three five three four eight five double six} hai, iska bill kitna aaya hai is mahine?
+# Hindi
+मेरा नाम {NAME:सुनीता रावत} है। मेरे खाते से 1,200 रुपये दो बार कट गए हैं, कृपया जाँच करें।
+मेरा मोबाइल नंबर {PHONE:7723639501} है, इस पर ओटीपी नहीं आ रहा है।
+आधार नंबर {AADHAAR:5778 9605 3840} को बैंक खाते से जोड़ना है। इसमें कितने दिन लगेंगे?
+मेरा ऑर्डर अभी तक नहीं आया। ऐप में 25 दिसंबर की तारीख दिखा रहा था।
+कृपया सामान इस पते पर भेजें: {ADDRESS:मकान नंबर 56, विकास नगर, लखनऊ 226022}। फोन नंबर {PHONE:9489439719} है।
+मेरे पिताजी {NAME:राधेश्याम गुप्ता} का बीमा क्लेम रुका हुआ है। उनका पैन {PAN:BMHPG7857E} है।
+कार्ड {CARD:4902 3474 8422 4379} खो गया है, इसे तुरंत बंद कर दीजिए।
+रिफंड मेरी यूपीआई आईडी {UPI:imranali.bpl@ybl} पर भेज दीजिए।
+डॉक्टर {NAME:वंदना जोशी} से कल सुबह 11 बजे का समय मिल सकता है क्या?
+मैं {NAME:गणपत सोनवणे} नासिक से बोल रहा हूँ। लोन की किस्त की तारीख 5 से 10 करवानी है। मेरा नंबर {PHONE:+91 91816 75827} है।
+बिल की कॉपी {EMAIL:hemlata.sahu@gmail.com} पर भेज दें, मुझे ऑफिस में जमा करनी है।
+सिम बंद हो गई है। नाम {NAME:अब्दुल करीम}, आधार {AADHAAR:274458539651}, नंबर {PHONE:9199613934}। कृपया दूसरी सिम दे दीजिए।
+नया कनेक्शन लगवाना है। पता है {ADDRESS:फ्लैट 8, गंगा अपार्टमेंट, बोरिंग रोड, पटना 800001}। कब तक लग जाएगा?
+मेरे कार्ड {CARD:6033149281197825} से पेमेंट नहीं हो रहा है और पैन {PAN:DHIPV0553W} भी अपडेट नहीं हो रहा।
+गलती से {UPI:7297857555@ptsbi} पर 800 रुपये चले गए। मेरी बहन {NAME:पूनम} को भेजने थे।
+# Harmless
+My order 171-8830245-6610938 was supposed to arrive on 24 December. Where is it?
+Is the coupon FESTIVE250 valid on Prestige pressure cookers?
+Bhai ye Redmi Note wala phone 8GB RAM mein available hai kya? Price kitna hai?
+The AWB number is 50386124479 and the last scan was at the Bhiwandi hub on Friday at 11:40 pm.
+What is the interest rate on a one-year fixed deposit of Rs 5,00,000 for senior citizens?
+Complaint number SR20261219004417 abhi tak open hai. Kab solve hoga?
+Do you deliver to PIN code 744101? The website says it is not serviceable.
+my wifi router red light blinking since mrng, restarted 3 times no use
+Flight 6E 2417 from Chennai to Kolkata is showing a delay of 2 hours. Will I get a free meal?
+UTR number 635918204476 hai, 18,500 rupaye abhi tak credit nahi hue.
+मुझे 239 रुपये वाले प्लान की वैधता जाननी है। क्या इसमें रोज़ 2 जीबी डेटा मिलता है?
+Can I use my Tata Neu points to pay for a BigBasket order?
+What are your clinic timings on Sunday? I need to get a flu vaccine.
+EMI 7,850 ki jagah 8,120 kyu kata is baar? Pehle to kabhi aisa nahi hua.
+The Bajaj mixer grinder I bought on 15/11/2026 has stopped working. Is it covered under the two-year warranty?
+Transaction ID T2612201845327719064 shows failed but money is gone from my account. Please check.
+Mera ticket Bhopal se Indore ka hai, kal 6:30 baje ki bus. Seat 14 ki jagah window seat mil sakti hai?
+Please cancel my subscription before 1 January. I do not want to be charged Rs 1,499 again.
+क्या मोतियाबिंद का ऑपरेशन इस बीमा में कवर होता है? वेटिंग पीरियड कितना है?
+size 8 is too small, want size 9 in same colour. exchange possible?
+I have been on hold for 40 minutes and the call dropped twice. This is really poor service.
+Fastag mein 500 dala tha, balance 120 hi dikha raha hai. Toll bhi do baar kat gaya Vadodara ke paas.
+How do I download the GST invoice for order OD55920173384? I need it for my office claim.
+What is the maximum baggage allowance on Air India for Mumbai to Dubai? Is 30 kg allowed in economy?
+Thank you, the issue is resolved now. The replacement Boat earphones reached today.

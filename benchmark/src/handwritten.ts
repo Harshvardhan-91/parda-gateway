@@ -24,3 +24,15 @@ export function readHandwritten(): Message[] {
     .filter((line) => line.trim() && !line.startsWith("#"))
     .map(readLine);
 }
+
+/** Reads an exam with parts such as "# Hinglish". Longer lines with # are skipped. */
+export function readSections(exam: string): Record<string, Message[]> {
+  const sections: Record<string, Message[]> = {};
+  let current: Message[] | undefined;
+  for (const line of exam.split("\n")) {
+    const heading = /^# (\S+)$/.exec(line);
+    if (heading) current = sections[heading[1]!] = [];
+    else if (line.trim() && !line.startsWith("#")) current?.push(readLine(line));
+  }
+  return sections;
+}

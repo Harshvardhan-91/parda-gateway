@@ -129,5 +129,5 @@ describe("POST /demo/check", () => {
 });
 
 it.each(["/demo/chat", "/demo/check"])("%s exists only when the demo is turned on", async (path) => {
-  expect((await send(createApp(), path, JSON.stringify({ text: "hi" }))).status).toBe(404);
+  expect((await send(createApp(), path, JSON.stringify({ text: "hi" }))).status).toBe(403);
 });

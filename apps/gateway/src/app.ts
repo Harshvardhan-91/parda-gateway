@@ -3,8 +3,11 @@ import express, { type ErrorRequestHandler, type Express } from "express";
 import { requireKey, type FindProject } from "./auth.ts";
 import { chatHandler, type Detect } from "./chat.ts";
 import { demoChatHandler, demoCheckHandler } from "./demo-chat.ts";
+import { limitPerMinute } from "./demo-guard.ts";
 import type { AskModel, StreamModel } from "./model.ts";
 import { countHidden, trackUsage, type SaveUsage } from "./usage.ts";
+
+const DEMO_CHATS_PER_MINUTE = 20;
 
 type Options = {
   /** Finds personal data. Without it, only the rules run and names are not found. */
@@ -62,8 +65,10 @@ export function createApp({
   );
 
   if (demo) {
-    app.post("/demo/chat", demoChatHandler(detect, askModel));
+    app.post("/demo/chat", limitPerMinute(DEMO_CHATS_PER_MINUTE), demoChatHandler(detect, askModel));
     app.post("/demo/check", demoCheckHandler(detect));
+  } else {
+    app.use("/demo", (_req, res) => void res.status(403).json({ error: "demo_off" }));
   }
 
   app.use(handleError);

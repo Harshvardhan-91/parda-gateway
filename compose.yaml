@@ -58,6 +58,9 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       NAME_DETECTION: ${NAME_DETECTION:-}
+      # The demo needs no API key. That is fine only while the ports below are for this computer.
+      # Set DEMO=off in .env before you open them to anyone else.
+      DEMO: ${DEMO:-on}
     ports:
       - "127.0.0.1:8080:8080"
     networks:

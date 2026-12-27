@@ -1,4 +1,4 @@
-import { GAP, removeGaps } from "./gap.ts";
+import { removeGaps, WIDE_GAP } from "./gap.ts";
 import { AFTER_JOINED_WORD } from "./joined-word.ts";
 import type { Finding } from "./types.ts";
 import { hasValidChecksum } from "./verhoeff.ts";
@@ -6,12 +6,12 @@ import { hasValidChecksum } from "./verhoeff.ts";
 // A word may be joined to it: "aadhaar234567890124".
 const START = `(?:(?<![A-Za-z0-9+])|${AFTER_JOINED_WORD}|(?<=(?<![A-Za-z0-9])AA?DH?AA?R))`;
 
-// 12 digits in groups of 4, not starting with 0 or 1, with small gaps allowed between groups.
+// 12 digits in groups of 4, not starting with 0 or 1, with gaps allowed between groups.
 // (?=...) looks ahead without using up the text, so in "4521 2345 6789 0124" we also try
 // starting from the second group and don't miss the real number.
 const AADHAAR = new RegExp(
-  `${START}(?=([2-9][0-9]{3}${GAP}[0-9]{4}${GAP}[0-9]{4})(?![0-9]))`,
-  "g",
+  `${START}(?=([2-9][0-9]{3}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[0-9]{4})(?![0-9]))`,
+  "gu",
 );
 
 const MENTIONS_AADHAAR = /aa?dh?aa?r|आधार/i;

@@ -9,8 +9,8 @@
     "migrate": "prisma7 generate && prisma7 migrate deploy",
     "keys": "node --env-file-if-exists=../../.env src/cli.ts keys",
     "usage": "node --env-file-if-exists=../../.env src/cli.ts usage",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "test": "prisma7 generate && vitest run",
+    "typecheck": "prisma7 generate && tsc --noEmit"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

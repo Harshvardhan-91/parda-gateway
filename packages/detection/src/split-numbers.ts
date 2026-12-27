@@ -1,3 +1,4 @@
+import { cleanText } from "./invisible.ts";
 import { passesLuhn } from "./luhn.ts";
 import {
   ASKS_OTHER,
@@ -232,6 +233,16 @@ function joinPieces(
  * `findings` has one list for each message, and so does the result.
  */
 export function findSplitNumbers(messages: Message[], findings: Finding[][], vault: Vault): Finding[][] {
+  const clean = messages.map(({ text }) => cleanText(text));
+  const found = findInCleanText(
+    messages.map(({ isUser }, i) => ({ text: clean[i]!.text, isUser })),
+    clean.map(({ toClean }, i) => toClean(findings[i]!)),
+    vault,
+  );
+  return clean.map(({ toOriginal }, i) => toOriginal(found[i]!));
+}
+
+function findInCleanText(messages: Message[], findings: Finding[][], vault: Vault): Finding[][] {
   const digits = findPieces(messages, findings, readDigits);
   const panPieces = findPieces(messages, findings, readPanPieces);
   const numbers = [

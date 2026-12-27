@@ -84,6 +84,8 @@ const ERRORS: Record<string, string> = {
   detection_failed:
     "The message could not be checked, so it was not sent to Gemini. The names service may still be starting, so try again in 20 seconds.",
   invalid_messages: "Write a message of up to 2,000 characters.",
+  demo_off: "The demo is turned off on this server.",
+  demo_busy: "Too many people are using the demo right now. Wait a minute and send it again.",
   chat_too_long: "This chat is too long. Start a new one.",
 };
 

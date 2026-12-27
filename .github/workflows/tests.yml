@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Gateway, detection, dashboard, SDK and database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: parda
+          POSTGRES_PASSWORD: parda
+          POSTGRES_DB: parda
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U parda" --health-interval 2s --health-retries 30
+    env:
+      # Only for this test run. The database is deleted when the run ends.
+      DATABASE_URL: postgresql://parda:parda@127.0.0.1:5432/parda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm -r --filter "!@parda/detector" test
+
+  python:
+    name: Names service
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/detector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: services/detector/uv.lock
+      # The tests use a pretend model, so nothing else is downloaded.
+      - run: uv run --frozen pytest -q

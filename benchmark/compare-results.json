@@ -1,0 +1,17 @@
+{
+  "messages": 0,
+  "total": {
+    "parda": {
+      "secrets": 0,
+      "caught": 0,
+      "falseAlarms": 0
+    },
+    "presidio": {
+      "secrets": 0,
+      "caught": 0,
+      "falseAlarms": 0
+    }
+  },
+  "sections": {},
+  "types": {}
+}

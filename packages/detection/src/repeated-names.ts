@@ -1,4 +1,5 @@
 import { mergeOverlaps } from "./detect.ts";
+import { cleanText } from "./invisible.ts";
 import { canStandAlone, readWords } from "./name-words.ts";
 import type { Finding } from "./types.ts";
 
@@ -61,7 +62,11 @@ function findKnownNames(text: string, index: NameIndex): Finding[] {
  * `findings` has one list for each text, and so does the result.
  */
 export function findRepeatedNames(texts: string[], findings: Finding[][]): Finding[][] {
-  const index = indexNames(texts, findings);
+  const clean = texts.map(cleanText);
+  const known = clean.map(({ toClean }, i) => toClean(findings[i]!));
+  const index = indexNames(clean.map(({ text }) => text), known);
   if (index.size === 0) return findings;
-  return texts.map((text, i) => mergeOverlaps([...findings[i]!, ...findKnownNames(text, index)]));
+  return clean.map(({ text, toOriginal }, i) =>
+    toOriginal(mergeOverlaps([...known[i]!, ...findKnownNames(text, index)])),
+  );
 }

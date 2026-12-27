@@ -2,6 +2,7 @@
   "name": "parda-gateway",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "PII masking gateway for LLM apps",
   "packageManager": "pnpm@10.29.1",
   "engines": {
@@ -16,6 +17,7 @@
     "keys": "pnpm --silent --filter @parda/database keys",
     "usage": "pnpm --silent --filter @parda/database usage",
     "benchmark": "pnpm --filter @parda/benchmark start",
+    "compare": "pnpm --filter @parda/benchmark compare",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }

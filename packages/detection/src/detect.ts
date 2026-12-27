@@ -2,6 +2,7 @@ import { detectAadhaar } from "./aadhaar.ts";
 import { detectAddress } from "./address.ts";
 import { detectCard } from "./card.ts";
 import { detectEmail } from "./email.ts";
+import { cleanText } from "./invisible.ts";
 import { dropLabelledIds } from "./labels.ts";
 import { detectPan } from "./pan.ts";
 import { detectPhone } from "./phone.ts";
@@ -55,7 +56,8 @@ function runDetectors(text: string): Finding[] {
 }
 
 /** Runs every detector and returns the findings in text order, with no overlaps. */
-export function detect(text: string): Finding[] {
-  // The original text is always checked too, so reading words can only add findings.
-  return mergeOverlaps([...runDetectors(text), ...detectSpoken(text, runDetectors)]);
+export function detect(original: string): Finding[] {
+  const { text, toOriginal } = cleanText(original);
+  // The digits are always checked too, so reading words can only add findings.
+  return toOriginal(mergeOverlaps([...runDetectors(text), ...detectSpoken(text, runDetectors)]));
 }

@@ -1,16 +1,16 @@
-import { GAP, removeGaps } from "./gap.ts";
+import { removeGaps, WIDE_GAP } from "./gap.ts";
 import { passesLuhn } from "./luhn.ts";
 import type { Finding } from "./types.ts";
 
-// The three ways a card number is usually written, with small gaps allowed between groups.
-const FOUR_GROUPS = `[2-68][0-9]{3}${GAP}[0-9]{4}${GAP}[0-9]{4}${GAP}[0-9]{4}`;
-const AMEX = `3[47][0-9]{2}${GAP}[0-9]{6}${GAP}[0-9]{5}`;
+// The three ways a card number is usually written, with gaps allowed between groups.
+const FOUR_GROUPS = `[2-68][0-9]{3}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[0-9]{4}`;
+const AMEX = `3[47][0-9]{2}${WIDE_GAP}[0-9]{6}${WIDE_GAP}[0-9]{5}`;
 const NO_GAPS = "[2-68][0-9]{12,18}";
 
 // (?=...) looks ahead without using up the text, so digits before a card can't hide it.
 const CARD = new RegExp(
   `(?<![A-Z0-9])(?=(${FOUR_GROUPS}|${AMEX}|${NO_GAPS})(?![0-9]))`,
-  "gi",
+  "giu",
 );
 
 const MENTIONS_CARD = /(?<![A-Z])cards?(?![A-Z])|कार्ड/i;

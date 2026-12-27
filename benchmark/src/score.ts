@@ -36,3 +36,14 @@ export function score(messages: Message[], detect: Detect): Score {
   }
   return total;
 }
+
+/** Joins findings that overlap, so that the same words are not counted twice. */
+export function mergeOverlaps(findings: Finding[]): Finding[] {
+  const merged: Finding[] = [];
+  for (const finding of [...findings].sort((a, b) => a.start - b.start)) {
+    const last = merged.at(-1);
+    if (last && finding.start < last.end) last.end = Math.max(last.end, finding.end);
+    else merged.push({ ...finding });
+  }
+  return merged;
+}

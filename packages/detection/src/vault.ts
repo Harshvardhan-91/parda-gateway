@@ -1,4 +1,5 @@
 import { removeGaps } from "./gap.ts";
+import { removeInvisible } from "./invisible.ts";
 import { readWords } from "./name-words.ts";
 import type { EntityType } from "./types.ts";
 
@@ -9,15 +10,16 @@ type PlaceholderType = EntityType | "TEXT";
  * Makes different ways of writing the same value equal, so they get the same placeholder.
  * "abcde 1234 f" becomes "ABCDE1234F", and "+91 98765 43210" becomes "9876543210".
  */
-function normalise(type: PlaceholderType, value: string): string {
-  if (type === "TEXT") return value;
+function normalise(type: PlaceholderType, original: string): string {
+  if (type === "TEXT") return original;
+  const value = removeInvisible(original);
   // Hyphens and dots are a real part of an address: a-b@example.com is not ab@example.com.
   if (type === "EMAIL" || type === "UPI") return value.replace(/\s/g, "").toLowerCase();
 
   if (type === "NAME" || type === "ADDRESS") return value.replace(/\s+/g, " ").toLowerCase();
 
   const compact = removeGaps(value).toUpperCase();
-  return type === "PHONE" ? compact.replace(/^(?:(?:\+|00)?91|0)(?=[0-9]{10}$)/, "") : compact;
+  return type === "PHONE" ? compact.replace(/^(?:(?:00)?91|0)(?=[0-9]{10}$)/, "") : compact;
 }
 
 /**
@@ -37,7 +39,7 @@ export class Vault {
     const existing = this.#placeholders.get(key);
     if (existing) return existing;
 
-    const words = type === "NAME" ? readWords(value).map(({ word }) => word) : [];
+    const words = type === "NAME" ? readWords(removeInvisible(value)).map(({ word }) => word) : [];
     const fullName = this.#findFullName(words);
     if (fullName) return fullName;
 

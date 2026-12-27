@@ -1,3 +1,4 @@
+import { WIDE_GAP } from "./gap.ts";
 import { passesLuhn } from "./luhn.ts";
 import type { Finding } from "./types.ts";
 import { hasValidChecksum } from "./verhoeff.ts";
@@ -47,6 +48,8 @@ const OTHER_DIGIT = /[٠-٩۰-۹०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-�
 
 const TOKEN = /[0-9]+|[\p{L}\p{M}]+/gu;
 const SMALL_GAP = /^[\s,.…–-]{0,4}$/;
+/** Between two words, as in "nau / aath". Between digits it could be maths: "8000 * 9000". */
+const WORD_GAP = new RegExp(`^${WIDE_GAP}$`, "u");
 
 export const PHONE_SHAPE = /^(?:(?:00)?91|0)?[6-9][0-9]{9}$/;
 
@@ -86,7 +89,9 @@ function findRuns(text: string): Part[][] {
   for (const match of text.matchAll(TOKEN)) {
     const word = match[0].normalize("NFC").toLowerCase();
     const end = match.index + match[0].length;
-    if (!SMALL_GAP.test(text.slice(runEnd, match.index))) endRun();
+    const gap = text.slice(runEnd, match.index);
+    const betweenWords = run.at(-1)?.spoken && !/^[0-9]/.test(word);
+    if (!SMALL_GAP.test(gap) && !(betweenWords && WORD_GAP.test(gap))) endRun();
     runEnd = end;
     if (PAUSES.has(word)) continue;
 

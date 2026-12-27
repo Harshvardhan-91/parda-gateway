@@ -1,5 +1,7 @@
 # parda-gateway
 
+[![Tests](https://github.com/Harshvardhan-91/parda-gateway/actions/workflows/tests.yml/badge.svg)](https://github.com/Harshvardhan-91/parda-gateway/actions/workflows/tests.yml)
+
 **A self-hosted PII masking gateway for LLM apps, built for Indian data and Hinglish text.**
 
 parda-gateway sits between your application and an AI model. It finds personal data in each message, replaces it with placeholders, sends the safe text to the model, and puts the real values back in the reply.
@@ -21,7 +23,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Remembers names in a chat:** once "Rahul Sharma" is found, "rahul" is hidden in every message too
 - **Addresses:** found by adding up clues, such as "flat 302", "Laxmi Nagar", a city and a PIN code
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
-- **Messy input:** handles spaces, hyphens and dots inside numbers, and Hinglish sentences
+- **Messy input:** handles spaces and symbols inside numbers, such as `98765 / 43210`, invisible characters, and Hinglish sentences
 - **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
 - **Numbers split across messages:** "mera number 98765" and then "43210" are joined, and both parts are hidden
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
@@ -219,7 +221,8 @@ These messages are generated, and some formats were fixed after seeing them fail
 - **Messages are not stored:** real values stay in memory for one request, then they are gone. With API keys on, only counts are saved, such as `{"PAN": 1}`.
 - **Fails closed:** if detection crashes or the Python service is not running, the request is blocked and the model receives nothing.
 - **Keys are stored as hashes:** someone who reads the database can't get a working key from it. If a key can't be checked, the request is blocked.
-- **Local only for now:** the gateway accepts connections only from your own computer, because the demo page has no login.
+- **Local only for now:** the gateway accepts connections only from your own computer.
+- **The demo page has no login:** it uses your Gemini key without asking for an API key, up to 20 messages a minute. If you open the gateway to other computers with `GATEWAY_HOST`, the demo turns off unless you set `DEMO=on`. Docker sets `DEMO=on`, because its ports are only for your own computer, so set `DEMO=off` before you change them.
 
 ## Project structure
 
@@ -259,10 +262,16 @@ benchmark/        Message generator and scoring
 
 ## Limitations
 
+- **Only the types listed under Features are hidden.** Passwords, OTPs, bank account numbers, IFSC codes, dates of birth, passport numbers, voter IDs, driving licences and vehicle numbers all reach the AI model.
 - Detection is not perfect, and some personal data can be missed, such as names in lowercase.
 - Some harmless numbers are still hidden. An order ID that looks like a phone number is let through only when a clear label such as `order id` is right before it. This is on purpose, because a leak is worse than a false alarm.
 - Names that are also normal words, such as "asha" or "suraj", are remembered only when they start with a capital letter.
 - Addresses without clear clues can be missed or only partly hidden, such as "near Dadar station, Mumbai".
 - The first part of a split number reaches the model before the second part is sent. After that, all parts are hidden.
 - Names of famous people are hidden too, so the model can't answer questions about them.
+- Someone who tries hard can still write a number in a way that is not found, such as with letters between the digits.
 - This is a privacy tool, not a guarantee of DPDP compliance.
+
+## License
+
+[MIT](LICENSE)

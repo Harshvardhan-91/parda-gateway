@@ -1,15 +1,15 @@
-import { GAP } from "./gap.ts";
+import { WIDE_GAP } from "./gap.ts";
 import type { Finding } from "./types.ts";
 
 // Five letters, four digits, one letter: "ABCDE1234F", "ABCDE 1234 F" or "ABCDE-1234-F".
-const NORMAL = `[A-Z]{5}${GAP}[0-9]{4}${GAP}[A-Z]`;
+const NORMAL = `[A-Z]{5}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[A-Z]`;
 // The same with a gap between every character: "A B C D E 1 2 3 4 F".
 const SPACED_OUT = "[A-Z](?:[ .-][A-Z]){4}(?:[ .-][0-9]){4}[ .-][A-Z]";
 
 // It must not start inside a longer code, but the word "pan" may be joined to it.
 // We don't use \b because it treats "_" as a letter and would miss "PAN_ABCDE1234F".
 const START = "(?:(?<![A-Z0-9])|(?<=(?<![A-Z0-9])pan))";
-const PAN = new RegExp(`${START}(?:${NORMAL}|${SPACED_OUT})(?![0-9])`, "gi");
+const PAN = new RegExp(`${START}(?:${NORMAL}|${SPACED_OUT})(?![0-9])`, "giu");
 
 const MENTIONS_PAN = /(?<![A-Z])pan(?![A-Z])|पैन/i;
 
@@ -24,8 +24,8 @@ function isLikelyPan(value: string, next: string, text: string): boolean {
     return !hasGap && (mentioned || (isCapitals && /[a-z]/.test(next)));
   }
 
-  // Normal text like "since 2020 I" also has the shape of a PAN once spaces are allowed.
-  return !/\s/.test(value) || isCapitals || mentioned;
+  // Normal text like "since 2020 I" also has the shape of a PAN once gaps are allowed.
+  return !/[^A-Z0-9.-]/i.test(value) || isCapitals || mentioned;
 }
 
 export function detectPan(text: string): Finding[] {

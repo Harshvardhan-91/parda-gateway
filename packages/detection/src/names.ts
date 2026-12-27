@@ -1,4 +1,5 @@
 import { detect, mergeOverlaps } from "./detect.ts";
+import { cleanText } from "./invisible.ts";
 import type { Finding } from "./types.ts";
 
 const TIMEOUT_MS = 30_000;
@@ -41,6 +42,8 @@ async function findNames(text: string, serviceUrl: string): Promise<Finding[]> {
  * It throws if the service doesn't answer, so a message is never treated as checked by mistake.
  */
 export function createDetectWithNames(serviceUrl: string) {
-  return async (text: string): Promise<Finding[]> =>
-    mergeOverlaps([...detect(text), ...(await findNames(text, serviceUrl))]);
+  return async (original: string): Promise<Finding[]> => {
+    const { text, toOriginal } = cleanText(original);
+    return toOriginal(mergeOverlaps([...detect(text), ...(await findNames(text, serviceUrl))]));
+  };
 }

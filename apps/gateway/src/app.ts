@@ -2,7 +2,7 @@ import { detect as detectWithRules, findRepeatedNames, redact } from "@parda/det
 import express, { type ErrorRequestHandler, type Express } from "express";
 import { requireKey, type FindProject } from "./auth.ts";
 import { chatHandler, type Detect } from "./chat.ts";
-import { demoChatHandler } from "./demo-chat.ts";
+import { demoChatHandler, demoCheckHandler } from "./demo-chat.ts";
 import type { AskModel, StreamModel } from "./model.ts";
 import { countHidden, trackUsage, type SaveUsage } from "./usage.ts";
 
@@ -17,7 +17,7 @@ type Options = {
   findProject?: FindProject | undefined;
   /** Saves how much each project uses the gateway. Works only together with findProject. */
   saveUsage?: SaveUsage | undefined;
-  /** Adds the endpoint used by the demo page. */
+  /** Adds the endpoints used by the demo page. */
   demo?: boolean;
 };
 
@@ -61,7 +61,10 @@ export function createApp({
     chatHandler(detect, askModel, streamModel),
   );
 
-  if (demo) app.post("/demo/chat", demoChatHandler(detect, askModel));
+  if (demo) {
+    app.post("/demo/chat", demoChatHandler(detect, askModel));
+    app.post("/demo/check", demoCheckHandler(detect));
+  }
 
   app.use(handleError);
   return app;

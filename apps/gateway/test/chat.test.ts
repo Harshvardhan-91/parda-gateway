@@ -215,6 +215,34 @@ describe("createModel", () => {
     await expect(ask).rejects.toThrow(/^Model returned status 429$/);
   });
 
+  /** Asks a pretend Gemini that answers with these statuses, one after the other. */
+  async function askWithStatuses(...statuses: number[]) {
+    let calls = 0;
+    const reply = await withServer(
+      (_req, res) => {
+        res.statusCode = statuses[calls++] ?? 200;
+        res.end(JSON.stringify({ choices: [{ message: { content: "hi" } }] }));
+      },
+      (baseUrl) =>
+        createModel({ apiKey: "fake-key", model: "test-model", baseUrl, retryAfterMs: [1, 1] })(messages).catch(
+          (error: Error) => error.message,
+        ),
+    );
+    return { reply, calls };
+  }
+
+  it("tries again when the AI is busy", async () => {
+    expect(await askWithStatuses(503, 503)).toEqual({ reply: { content: "hi", finishReason: "stop" }, calls: 3 });
+  });
+
+  it("stops trying after a few times", async () => {
+    expect(await askWithStatuses(503, 503, 503)).toEqual({ reply: "Model returned status 503", calls: 3 });
+  });
+
+  it.each([400, 401, 429, 500])("does not try again after status %i", async (status) => {
+    expect(await askWithStatuses(status)).toEqual({ reply: `Model returned status ${status}`, calls: 1 });
+  });
+
   it("fails when the reply has no text", async () => {
     const ask = withServer(
       (_req, res) => {

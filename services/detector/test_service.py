@@ -96,3 +96,18 @@ def test_a_crash_does_not_show_the_text(capsys):
 
 def test_health():
     assert TestClient(create_app(PretendModel())).get("/health").json() == {"status": "ok"}
+
+
+@pytest.mark.parametrize(
+    ("marked", "name"),
+    [
+        ("PAN ABCDE1234F", "ABCDE1234F"),
+        ("aadhaar card: Asha Rao", "Asha Rao"),
+        ("Asha Rao, PAN", "Asha Rao"),
+        ("Panna Rao", "Panna Rao"),
+        ("PAN1 Rao", "PAN1 Rao"),
+        ("Asha Pan Rao", "Asha Pan Rao"),
+    ],
+)
+def test_cuts_words_like_pan_from_the_edges(marked, name):
+    assert found(PretendModel(marked), f"mera {marked} hai") == [name]

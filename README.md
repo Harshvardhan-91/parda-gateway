@@ -4,7 +4,7 @@
 
 parda-gateway sits between your application and an AI model. It finds personal data in each message, replaces it with placeholders, sends the safe text to the model, and puts the real values back in the reply.
 
-![The demo page. Your side shows real values, Gemini's side shows only placeholders.](docs/demo.png)
+![The same chat twice. On the left you see the real values. On the right Gemini sees only placeholders.](docs/demo.png)
 
 > **Under active development.** It works from start to end, but it can miss some names and addresses. Use made-up data only.
 
@@ -32,7 +32,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
 - **One command to start:** Docker runs every part, and the part that reads raw messages has no internet access
-- **Demo page:** shows what you typed, what the model received, what it replied and what you see
+- **Demo page:** a chat with one switch, "You see" and "Gemini sees". Personal data turns yellow while you type
 
 ## Getting started
 

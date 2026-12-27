@@ -13,6 +13,10 @@ OVERLAP = 100
 
 # The model sometimes takes these for a person, as in "My PAN is ...".
 NOT_NAMES = {"pan", "aadhaar", "aadhar", "adhaar", "adhar", "upi", "kyc", "emi", "otp", "card"}
+# The same words at the edges of a name. "PAN ABCDE1234F" must be hidden as the same value as
+# "ABCDE1234F" alone, or the AI thinks that there are two.
+_WORDS = rf"(?:\W*\b(?:{'|'.join(sorted(NOT_NAMES))})\b)+\W*"
+EDGES = (re.compile(rf"^{_WORDS}", re.IGNORECASE), re.compile(rf"{_WORDS}$", re.IGNORECASE))
 
 
 def split_text(text):
@@ -32,6 +36,15 @@ def is_name(value):
     return bool(words) and not all(word in NOT_NAMES for word in words)
 
 
+def trim(text, start, end):
+    """Moves the start and the end past words that are not a part of the name."""
+    if first := EDGES[0].search(text[start:end]):
+        start += first.end()
+    if last := EDGES[1].search(text[start:end]):
+        end = start + last.start()
+    return start, end
+
+
 def javascript_positions(text):
     """Python counts an emoji as 1 character and JavaScript counts it as 2."""
     return [0, *accumulate(2 if ord(char) > 0xFFFF else 1 for char in text)]
@@ -45,8 +58,9 @@ def find_names(model, text):
     scores = {}
     for offset, piece in split_text(text):
         for found in model.predict_entities(piece, [LABEL, "address"], threshold=MIN_SCORE):
-            if found["label"] == LABEL and is_name(piece[found["start"] : found["end"]]):
-                place = (offset + found["start"], offset + found["end"])
+            start, end = trim(piece, found["start"], found["end"])
+            if found["label"] == LABEL and is_name(piece[start:end]):
+                place = (offset + start, offset + end)
                 scores[place] = max(scores.get(place, 0), found["score"])
 
     position = javascript_positions(text)

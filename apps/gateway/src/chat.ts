@@ -18,7 +18,7 @@ const PLACEHOLDER_RULE: ChatMessage = {
 };
 
 /** Keeps only the role and content, so no other field can carry personal data to the AI. */
-function readMessages(value: unknown): ChatMessage[] | undefined {
+export function readMessages(value: unknown): ChatMessage[] | undefined {
   if (!Array.isArray(value) || value.length === 0) return undefined;
 
   const messages: ChatMessage[] = [];

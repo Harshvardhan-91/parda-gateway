@@ -1,3 +1,5 @@
+import { setTimeout as sleep } from "node:timers/promises";
+
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 export type ModelReply = { content: string; finishReason: string };
 
@@ -10,29 +12,44 @@ export type ModelPiece = { content: string; finishReason?: string | undefined };
 /** Like AskModel, but gives the reply piece by piece. Stops when `signal` is aborted. */
 export type StreamModel = (messages: ChatMessage[], signal: AbortSignal) => AsyncIterable<ModelPiece>;
 
-type ModelOptions = { apiKey: string; model: string; baseUrl?: string };
+type ModelOptions = {
+  apiKey: string;
+  model: string;
+  baseUrl?: string;
+  /** How long to wait before each new try when the AI is busy. */
+  retryAfterMs?: number[];
+};
 
 // Gemini also accepts the OpenAI request format at this address.
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
 const TIMEOUT_MS = 60_000;
+const RETRY_AFTER_MS = [500, 1500];
 
 /** Small and fast. Set GEMINI_MODEL in .env to use another one. */
 export const DEFAULT_MODEL = "gemini-flash-lite-latest";
 
 async function callModel(
-  { apiKey, model, baseUrl = GEMINI_URL }: ModelOptions,
+  { apiKey, model, baseUrl = GEMINI_URL, retryAfterMs = RETRY_AFTER_MS }: ModelOptions,
   body: { messages: ChatMessage[]; stream?: true },
   signal: AbortSignal,
 ): Promise<Response> {
-  const response = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ model, ...body }),
-    signal,
-  });
-  // The provider's error text is left out, because it can repeat what the user wrote.
-  if (!response.ok) throw new Error(`Model returned status ${response.status}`);
-  return response;
+  const waits = [...retryAfterMs];
+  while (true) {
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({ model, ...body }),
+      signal,
+    });
+    if (response.ok) return response;
+
+    await response.body?.cancel();
+    // 503 means that the AI is busy, and that often ends in a second.
+    const wait = response.status === 503 ? waits.shift() : undefined;
+    // The provider's error text is left out, because it can repeat what the user wrote.
+    if (wait === undefined) throw new Error(`Model returned status ${response.status}`);
+    await sleep(wait, undefined, { signal });
+  }
 }
 
 export function createModel(options: ModelOptions): AskModel {

@@ -1,112 +1,170 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { Flow } from "@/components/flow";
-import { describe, EXAMPLES, SAVED, sendMessage, type Steps } from "@/lib/demo";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Composer } from "@/components/composer";
+import { Bubble, Marked, Messages } from "@/components/message";
+import {
+  checkText,
+  describe,
+  EXAMPLES,
+  keepMarks,
+  SAMPLE,
+  sendChat,
+  type ChatMessage,
+  type Segment,
+  type View,
+} from "@/lib/demo";
 
-type State =
-  | { status: "example" | "done"; steps: Steps }
-  | { status: "sending"; text: string }
-  | { status: "failed"; text: string; error: string };
+const CHECK_AFTER_MS = 250;
 
-/** The message box, and the four steps the message goes through. */
+const VIEWS: { view: View; name: string }[] = [
+  { view: "you", name: "You see" },
+  { view: "gemini", name: "Gemini sees" },
+];
+
+/** Marks personal data in the text, a moment after the user stops typing. */
+function useMarks(text: string): Segment[] {
+  const [checked, setChecked] = useState<Segment[]>([]);
+
+  useEffect(() => {
+    if (!text.trim()) return;
+    const stop = new AbortController();
+    const timer = setTimeout(async () => {
+      const segments = await checkText(text, stop.signal);
+      if (segments && !stop.signal.aborted) setChecked(segments);
+    }, CHECK_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+      stop.abort();
+    };
+  }, [text]);
+
+  return keepMarks(text, checked);
+}
+
+/** A chat with one switch: the same messages as you see them, and as Gemini sees them. */
 export function ChatDemo({ children }: { children: ReactNode }) {
+  const [view, setView] = useState<View>("you");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [sending, setSending] = useState<Segment[]>();
+  const [error, setError] = useState<string>();
   const [text, setText] = useState("");
-  const [state, setState] = useState<State>({ status: "example", steps: SAVED });
+  const marks = useMarks(text);
   const box = useRef<HTMLTextAreaElement>(null);
-  const sending = state.status === "sending";
+  const end = useRef<HTMLDivElement>(null);
+  const isEmpty = messages.length === 0 && !sending;
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    const message = text.trim();
-    if (!message || sending) return;
+  useEffect(() => {
+    if (!isEmpty || error) end.current?.scrollIntoView({ block: "end" });
+  }, [messages, sending, error, isEmpty]);
 
-    setState({ status: "sending", text: message });
-    const result = await sendMessage(message);
-    setState(
-      "error" in result
-        ? { status: "failed", text: message, error: result.error }
-        : { status: "done", steps: result },
-    );
+  async function send() {
+    if (!text.trim() || sending) return;
+    setSending(marks);
+    setText("");
+    setError(undefined);
+    box.current?.focus();
+
+    const result = await sendChat(messages, text);
+    setSending(undefined);
+    if ("messages" in result) {
+      setMessages(result.messages);
+      return;
+    }
+    setError(result.error);
+    // Gives the message back, unless the user already started a new one.
+    setText((current) => current || text);
   }
 
-  function sendOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-      event.preventDefault();
-      event.currentTarget.form?.requestSubmit();
-    }
+  function startAgain() {
+    setMessages([]);
+    setError(undefined);
+    box.current?.focus();
   }
 
   return (
-    <>
-      <section className="intro">
-        <div>{children}</div>
-
-        <form className="composer" onSubmit={submit}>
-          <label htmlFor="message">Your message</label>
-          <textarea
-            id="message"
-            ref={box}
-            rows={3}
-            maxLength={2000}
-            required
-            // Some browsers send text to their own servers to check spelling.
-            spellCheck={false}
-            placeholder="Type a message, or pick an example below"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            onKeyDown={sendOnEnter}
-          />
-          <div className="composer-actions">
-            <div className="examples" role="group" aria-label="Examples">
-              {EXAMPLES.map((example) => (
-                <button
-                  key={example.name}
-                  type="button"
-                  onClick={() => {
-                    setText(example.text);
-                    box.current?.focus();
-                  }}
-                >
-                  {example.name}
-                </button>
-              ))}
-            </div>
-            <button className="send" type="submit" disabled={sending}>
-              {sending ? "Sending…" : "Send to Gemini"}
+    <main className="chat" data-view={view}>
+      <div className="chat-top">
+        <div className="switch" role="group" aria-label="Whose side to show">
+          {VIEWS.map(({ view: side, name }) => (
+            <button key={side} aria-pressed={view === side} onClick={() => setView(side)}>
+              {name}
             </button>
-          </div>
-        </form>
-      </section>
-
-      {state.status === "failed" && (
-        <p className="error" role="alert">
-          {state.error}
+          ))}
+        </div>
+        <p role="status">
+          {isEmpty && "Press the switch to see the other side."}
+          {!isEmpty && (sending ? "Hiding personal data and asking Gemini…" : describe(messages))}
         </p>
-      )}
+      </div>
 
-      {"steps" in state ? (
-        <Flow {...state.steps} arrived={state.status === "done"} />
-      ) : sending ? (
-        <Flow
-          typed={[{ text: state.text }]}
-          received="Hiding personal data…"
-          replied="Waiting for Gemini…"
-          restored="Waiting for the reply…"
-        />
-      ) : (
-        <Flow
-          typed={[{ text: state.text }]}
-          received="Nothing to show"
-          replied="Nothing to show"
-          restored="Nothing to show"
-        />
-      )}
+      <div className="chat-scroll">
+        <div className={isEmpty ? "chat-column is-empty" : "chat-column"}>
+          {isEmpty ? (
+            <>
+              <div className="chat-intro">{children}</div>
+              <ul className="messages sample" aria-label="Example chat">
+                <Messages messages={SAMPLE} view={view} />
+              </ul>
+            </>
+          ) : (
+            <ul className="messages">
+              <Messages messages={messages} view={view} />
+              {sending && (
+                <>
+                  <Bubble role="user">
+                    {/* The gateway makes the placeholders, so Gemini's side is not known yet. */}
+                    {view === "you" ? <Marked segments={sending} view={view} /> : "Hiding personal data…"}
+                  </Bubble>
+                  <Bubble role="assistant">
+                    <span className="dots" aria-label="Gemini is writing">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </Bubble>
+                </>
+              )}
+            </ul>
+          )}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          <div ref={end} />
+        </div>
+      </div>
 
-      <p className="summary" role="status">
-        {state.status === "example" && `Example. ${describe(state.steps.received)}`}
-        {state.status === "done" && describe(state.steps.received)}
-      </p>
-    </>
+      <div className="chat-column chat-bottom">
+        <div className="chips">
+          {isEmpty ? (
+            EXAMPLES.map((example) => (
+              <button
+                key={example.name}
+                onClick={() => {
+                  setText(example.text);
+                  box.current?.focus();
+                }}
+              >
+                {example.name}
+              </button>
+            ))
+          ) : (
+            <button onClick={startAgain} disabled={Boolean(sending)}>
+              New chat
+            </button>
+          )}
+        </div>
+        <Composer
+          text={text}
+          marks={marks}
+          box={box}
+          isSending={Boolean(sending)}
+          onChange={setText}
+          onSend={send}
+        />
+      </div>
+    </main>
   );
 }

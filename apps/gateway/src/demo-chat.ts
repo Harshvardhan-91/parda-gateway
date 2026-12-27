@@ -1,12 +1,14 @@
 import type { Finding, Vault } from "@parda/detection";
 import type { RequestHandler } from "express";
-import { hideMessages, type Detect } from "./chat.ts";
+import { hideMessages, readMessages, type Detect } from "./chat.ts";
 import type { AskModel, ChatMessage, ModelReply } from "./model.ts";
 
 /** A piece of text. It has a type only if it is personal data or stands for it. */
 type Segment = { text: string; type?: string };
 
+/** For one new message, and for the whole chat. */
 const MAX_LENGTH = 2000;
+const MAX_CHAT_LENGTH = 20_000;
 
 const STYLE: ChatMessage = {
   role: "system",
@@ -43,12 +45,30 @@ function markPlaceholders(text: string, vault: Vault, showValues: boolean): Segm
     });
 }
 
-/** Used by the demo page. Returns every step of one chat, so the page can show what was hidden. */
+/** The page may only send a chat between a person and the AI, and the person speaks last. */
+function isDemoChat(messages: ChatMessage[]): boolean {
+  const last = messages.at(-1)!;
+  return (
+    messages.every(({ role }) => role !== "system") &&
+    last.role === "user" &&
+    last.content.trim() !== "" &&
+    last.content.length <= MAX_LENGTH
+  );
+}
+
+/**
+ * Used by the demo page. Returns every message in two ways: as the user sees it, and as the AI
+ * sees it. Old messages are included, because a new one can change what is hidden in them.
+ */
 export function demoChatHandler(detect: Detect, askModel: AskModel | undefined): RequestHandler {
   return async (req, res) => {
-    const text: unknown = req.body?.text;
-    if (typeof text !== "string" || !text.trim() || text.length > MAX_LENGTH) {
-      res.status(400).json({ error: "invalid_text" });
+    const messages = readMessages(req.body?.messages);
+    if (!messages || !isDemoChat(messages)) {
+      res.status(400).json({ error: "invalid_messages" });
+      return;
+    }
+    if (messages.reduce((sum, { content }) => sum + content.length, 0) > MAX_CHAT_LENGTH) {
+      res.status(400).json({ error: "chat_too_long" });
       return;
     }
     if (!askModel) {
@@ -56,11 +76,9 @@ export function demoChatHandler(detect: Detect, askModel: AskModel | undefined):
       return;
     }
 
-    let typed: Segment[];
     let hidden: Awaited<ReturnType<typeof hideMessages>>;
     try {
-      hidden = await hideMessages([STYLE, { role: "user", content: text }], detect);
-      typed = markFindings(text, hidden.findings.at(-1)!);
+      hidden = await hideMessages([STYLE, ...messages], detect);
     } catch {
       res.status(503).json({ error: "detection_failed" });
       return;
@@ -74,12 +92,38 @@ export function demoChatHandler(detect: Detect, askModel: AskModel | undefined):
       return;
     }
 
-    const received = hidden.messages.at(-1)?.content ?? "";
+    const { vault } = hidden;
+    const findings = hidden.findings.slice(-messages.length);
+    const sent = hidden.messages.slice(-messages.length);
     res.json({
-      typed,
-      received: markPlaceholders(received, hidden.vault, false),
-      replied: markPlaceholders(reply.content, hidden.vault, false),
-      restored: markPlaceholders(reply.content, hidden.vault, true),
+      messages: [
+        ...messages.map(({ role, content }, i) => ({
+          role,
+          you: markFindings(content, findings[i]!),
+          gemini: markPlaceholders(sent[i]!.content, vault, false),
+        })),
+        {
+          role: "assistant",
+          you: markPlaceholders(reply.content, vault, true),
+          gemini: markPlaceholders(reply.content, vault, false),
+        },
+      ],
     });
+  };
+}
+
+/** Finds personal data while the user is still typing. The AI is not asked. */
+export function demoCheckHandler(detect: Detect): RequestHandler {
+  return async (req, res) => {
+    const text: unknown = req.body?.text;
+    if (typeof text !== "string" || text.length > MAX_LENGTH) {
+      res.status(400).json({ error: "invalid_text" });
+      return;
+    }
+    try {
+      res.json({ segments: markFindings(text, await detect(text)) });
+    } catch {
+      res.status(503).json({ error: "detection_failed" });
+    }
   };
 }

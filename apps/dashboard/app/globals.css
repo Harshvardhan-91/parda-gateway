@@ -82,14 +82,6 @@ main {
   flex: 1;
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 56px;
-  align-items: center;
-  padding: 24px 0 36px;
-}
-
 h1 {
   font-size: clamp(30px, 3.6vw, 42px);
   line-height: 1.12;
@@ -98,82 +90,9 @@ h1 {
   text-wrap: balance;
 }
 
-.intro p {
-  margin-top: 16px;
-  max-width: 44ch;
-  color: var(--muted);
-}
-
-.composer {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 20px 16px;
-}
-
-.composer label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.composer textarea {
-  display: block;
-  width: 100%;
-  margin: 8px 0 14px;
-  padding: 11px 14px;
-  border: 1px solid #b9c2b9;
-  border-radius: 10px;
-  outline: 0;
-  resize: none;
-  background: #fbfcfa;
-  color: inherit;
-  font: inherit;
-  font-size: 17px;
-}
-
-.composer textarea::placeholder {
-  color: #6b7970;
-}
-
-.composer textarea:hover {
-  border-color: var(--muted);
-}
-
-.composer textarea:focus {
-  border-color: var(--action);
-  box-shadow: 0 0 0 3px rgb(23 105 76 / 16%);
-}
-
-.composer-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 button {
   font: inherit;
   cursor: pointer;
-}
-
-.examples button {
-  padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: none;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.examples button:hover {
-  border-color: var(--muted);
-  color: var(--ink);
 }
 
 .send {
@@ -201,130 +120,6 @@ button {
   outline-offset: 2px;
 }
 
-.error {
-  margin-bottom: 20px;
-  padding: 12px 16px;
-  border: 1px solid #e5b8ae;
-  border-radius: 10px;
-  background: #fdf1ee;
-  color: #82270f;
-}
-
-/* Two sides with a border between them. Real values stay on the left. */
-.flow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "side-you side-ai"
-    "typed received"
-    "restored replied";
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(to right, var(--card) 50%, var(--outside) 50%);
-}
-
-.side {
-  padding: 20px 32px 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.side-you {
-  grid-area: side-you;
-  color: var(--muted);
-}
-
-.side-ai {
-  grid-area: side-ai;
-  padding-left: 44px;
-  color: var(--outside-muted);
-}
-
-.typed {
-  grid-area: typed;
-}
-
-.received {
-  grid-area: received;
-}
-
-.replied {
-  grid-area: replied;
-}
-
-.restored {
-  grid-area: restored;
-}
-
-.step {
-  position: relative;
-  min-height: 158px;
-  padding: 20px 40px 26px 32px;
-}
-
-.ai {
-  padding-left: 44px;
-  color: var(--outside-ink);
-}
-
-.restored {
-  border-top: 1px solid var(--line);
-}
-
-.replied {
-  border-top: 1px solid var(--outside-line);
-}
-
-.step h3 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 10px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.step h3 span {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--page);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.ai h3 span {
-  background: var(--outside-line);
-}
-
-.step p {
-  font-size: 18px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* Arrows on the border: out to Gemini on top, back to you below. */
-.ai::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 38px;
-  height: 38px;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--card) url("/arrow.svg") center / 18px no-repeat;
-}
-
-.replied::before {
-  transform: translate(-50%, -50%) rotate(180deg);
-}
-
 /* inline-block keeps a number together instead of splitting it across two lines. */
 mark {
   display: inline-block;
@@ -337,27 +132,6 @@ mark {
   font-variant-numeric: tabular-nums;
 }
 
-.ai mark {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.88em;
-  font-weight: 600;
-}
-
-.waiting {
-  color: var(--muted);
-}
-
-.ai .waiting {
-  color: var(--outside-muted);
-}
-
-.summary {
-  min-height: 24px;
-  margin: 16px 0 28px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
 footer {
   padding-top: 18px;
   padding-bottom: 28px;
@@ -365,23 +139,316 @@ footer {
   font-size: 14px;
 }
 
+/* The demo page. The chat fills the screen, and only the messages scroll. */
+body:has(.chat) {
+  height: 100dvh;
+}
+
+/* One switch turns the whole page to Gemini's side. */
+body:has([data-view="gemini"]) {
+  color-scheme: dark;
+  --page: var(--outside);
+  --card: var(--outside-line);
+  --line: #3d5148;
+  --ink: var(--outside-ink);
+  --muted: var(--outside-muted);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.chat-top {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0 18px 14px;
+  text-align: center;
+}
+
+.chat-top p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+}
+
+.switch button {
+  padding: 9px 26px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.switch button:hover {
+  color: var(--ink);
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.chat-scroll {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat-column {
+  width: 100%;
+  max-width: 836px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.chat-scroll .chat-column {
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+
+.chat-column.is-empty {
+  margin: auto;
+}
+
+.chat-intro {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.chat-intro p {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.messages {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.sample {
+  padding: 22px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.message {
+  justify-self: start;
+  max-width: 88%;
+}
+
+.message-name {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.message p {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.from-you {
+  justify-self: end;
+}
+
+.from-you .message-name {
+  text-align: right;
+}
+
+.from-you p {
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 4px 18px;
+  background: var(--card);
+}
+
+[data-view="gemini"] .message mark {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.error {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #e5b8ae;
+  border-radius: 10px;
+  background: #fdf1ee;
+  color: #82270f;
+}
+
+.chat-bottom {
+  padding-bottom: 24px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chips button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.chips button:not(:disabled):hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+/* The message box is always yours, so it stays light on both sides. */
+.composer {
+  color-scheme: light;
+  padding: 16px 16px 14px 20px;
+  border: 1px solid #b9c2b9;
+  border-radius: 18px;
+  background: #fff;
+  color: #14211b;
+}
+
+.composer:focus-within {
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px rgb(23 105 76 / 16%);
+}
+
+/* The text and its yellow copy lie on top of each other, so both need the same letters. */
+.composer-box {
+  display: grid;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.composer-box > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  font: inherit;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.composer-marks {
+  color: transparent;
+}
+
+.composer-marks mark {
+  display: inline;
+  padding: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--mark);
+  color: transparent;
+  line-height: inherit;
+  font-variant-numeric: normal;
+}
+
+.composer textarea {
+  position: relative;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+}
+
+.composer textarea::placeholder {
+  color: #6b7970;
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.composer-actions p {
+  padding-left: 2px;
+  color: #56645c;
+  font-size: 14px;
+}
+
+.composer .send {
+  min-width: 104px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .flow.arrived .step p {
-    animation: arrive 0.35s ease-out backwards;
+  body:has(.chat) {
+    transition: background-color 0.35s;
   }
-  .flow.arrived .received p {
+
+  .message mark {
+    animation: swap 0.4s ease-out;
+  }
+
+  .dots i {
+    animation: wait 1.2s infinite;
+  }
+
+  .dots i:nth-child(2) {
     animation-delay: 0.15s;
   }
-  .flow.arrived .replied p {
+
+  .dots i:nth-child(3) {
     animation-delay: 0.3s;
   }
-  .flow.arrived .restored p {
-    animation-delay: 0.45s;
-  }
-  @keyframes arrive {
+
+  @keyframes swap {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      filter: blur(5px);
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes wait {
+    40% {
+      opacity: 0.25;
     }
   }
 }
@@ -916,50 +983,34 @@ tbody th {
     padding-right: 18px;
   }
 
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 8px 0 24px;
+  .chat,
+  .chat-top p {
+    padding: 0;
   }
 
-  .composer-actions {
-    flex-direction: column;
-    align-items: stretch;
+  .chat-column {
+    padding: 0 18px;
   }
 
-  .flow {
-    grid-template-columns: 1fr;
-    grid-template-areas: "typed" "received" "replied" "restored";
-    background: var(--card);
+  .sample {
+    padding: 16px 18px 20px;
   }
 
-  .side {
-    display: none;
+  .message p {
+    font-size: 17px;
   }
 
-  .step {
-    min-height: 0;
-    padding: 24px 20px;
+  .chips {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 
-  .ai {
-    background: var(--outside);
+  .chips button {
+    flex: none;
   }
 
-  .restored {
-    border-top: 0;
-  }
-
-  .received::before {
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-
-  .replied::before {
-    top: 100%;
-    left: 50%;
-    z-index: 1;
-    transform: translate(-50%, -50%) rotate(90deg);
+  .chat-bottom {
+    padding-bottom: 14px;
   }
 }

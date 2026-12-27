@@ -32,7 +32,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
 - **Rules for each app:** on the dashboard, choose which types an app hides. The others reach the AI
-- **SDK:** use the gateway from Node.js in a few lines
+- **SDK:** use the gateway from Node.js in a few lines. The demo has a Docs page that shows how
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
 - **One command to start:** Docker runs every part, and the part that reads raw messages has no internet access

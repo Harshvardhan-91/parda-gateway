@@ -5,6 +5,7 @@ export default function Home() {
   return (
     <>
       <TopBar>
+        <a href="/docs">Docs</a>
         <a href="/dashboard">Dashboard</a>
         <a href="https://github.com/Harshvardhan-91/parda-gateway" target="_blank" rel="noreferrer">
           GitHub

@@ -26,6 +26,7 @@ export function DashboardShell({
             {name}
           </a>
         ))}
+        <a href="/docs">Docs</a>
         <a href="/">Demo</a>
         <form action={signOut}>
           <button>Sign out</button>

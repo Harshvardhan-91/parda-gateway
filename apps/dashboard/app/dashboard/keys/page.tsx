@@ -35,6 +35,10 @@ export default async function Keys() {
       <DatabaseNotice problem={keys} />
       {typeof keys === "object" && (
         <>
+          <p className="keys-docs">
+            After you make a key, the <a href="/docs">Docs</a> page shows how to call the SDK from
+            your app.
+          </p>
           <NewKeyForm />
           <section className="panel">
             <h2>Your keys</h2>

@@ -1,12 +1,10 @@
 import { getDailyUsage, getDayStarts, getUsage } from "@parda/database";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { DashboardShell, DatabaseNotice, Notice } from "@/components/dashboard-shell";
 import { DayChart } from "@/components/day-chart";
-import { TopBar } from "@/components/top-bar";
 import { requireLogin } from "@/lib/auth";
 import { getDatabase } from "@/lib/database";
 import { TYPE_NAMES } from "@/lib/types";
-import { signOut } from "../login/actions";
 
 export const metadata: Metadata = { title: "Usage: Parda Gateway" };
 
@@ -34,8 +32,8 @@ function Usage({ projects, daily }: Exclude<Awaited<ReturnType<typeof loadUsage>
   if (projects.length === 0) {
     return (
       <Notice title="No requests yet">
-        Make a key with <code>pnpm keys create &quot;My app&quot;</code> and send a request with it. It
-        will show up here.
+        Make a key on the <a href="/dashboard/keys">Keys</a> page and send a request with it. It will
+        show up here.
       </Notice>
     );
   }
@@ -116,15 +114,6 @@ function Usage({ projects, daily }: Exclude<Awaited<ReturnType<typeof loadUsage>
   );
 }
 
-function Notice({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="panel notice">
-      <h2>{title}</h2>
-      <p>{children}</p>
-    </section>
-  );
-}
-
 export default async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
   await requireLogin();
   const asked = Number((await searchParams).days);
@@ -132,41 +121,22 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   const usage = await loadUsage(days);
 
   return (
-    <>
-      <TopBar>
-        <a href="/">Demo</a>
-        <form action={signOut}>
-          <button>Sign out</button>
-        </form>
-      </TopBar>
-
-      <main className="dashboard">
-        <div className="dashboard-title">
-          <h1>Usage</h1>
-          <nav className="ranges" aria-label="Time range">
-            {RANGES.map((range) => (
-              <a key={range} href={`?days=${range}`} aria-current={range === days ? "page" : undefined}>
-                {range} days
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        {usage === "no-database" && (
-          <Notice title="The database is not set up">
-            Add <code>DATABASE_URL</code> from <code>.env.example</code> to your <code>.env</code>, run{" "}
-            <code>pnpm db</code>, then restart <code>pnpm dev</code>.
-          </Notice>
-        )}
-        {usage === "offline" && (
-          <Notice title="The database did not answer">
-            Start it with <code>pnpm db</code>, then reload this page.
-          </Notice>
-        )}
-        {typeof usage === "object" && <Usage {...usage} />}
-      </main>
-
-      <footer>Only counts are saved. Messages and real values are never stored.</footer>
-    </>
+    <DashboardShell
+      page="Usage"
+      footer="Only counts are saved. Messages and real values are never stored."
+    >
+      <div className="dashboard-title">
+        <h1>Usage</h1>
+        <nav className="ranges" aria-label="Time range">
+          {RANGES.map((range) => (
+            <a key={range} href={`?days=${range}`} aria-current={range === days ? "page" : undefined}>
+              {range} days
+            </a>
+          ))}
+        </nav>
+      </div>
+      <DatabaseNotice problem={usage} />
+      {typeof usage === "object" && <Usage {...usage} />}
+    </DashboardShell>
   );
 }

@@ -441,7 +441,7 @@ code {
   font-weight: 600;
 }
 
-.login input {
+.field {
   width: 100%;
   padding: 11px 14px;
   border: 1px solid #b9c2b9;
@@ -452,7 +452,7 @@ code {
   font: inherit;
 }
 
-.login input:focus {
+.field:focus {
   border-color: var(--action);
   box-shadow: 0 0 0 3px rgb(23 105 76 / 16%);
 }
@@ -461,13 +461,14 @@ code {
   margin-top: 12px;
 }
 
-.login .field-error {
+.panel .field-error {
   color: #82270f;
   font-size: 14px;
 }
 
 .dashboard {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 20px;
   padding-top: 20px;
@@ -484,6 +485,122 @@ code {
 
 .dashboard h1 {
   font-size: 32px;
+}
+
+.topbar nav a[aria-current] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panel a {
+  color: var(--action);
+}
+
+.new-key form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+.new-key label {
+  flex: 1;
+  max-width: 420px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.new-key input {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.made-key {
+  margin-top: 22px;
+  padding: 18px 20px 20px;
+  border-radius: 12px;
+  background: var(--outside);
+  color: var(--outside-ink);
+}
+
+.made-key p {
+  color: var(--outside-muted);
+  font-size: 15px;
+}
+
+.made-key div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.made-key code {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--outside-line);
+  color: #fff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.small-button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.small-button:hover {
+  border-color: var(--muted);
+}
+
+.made-key .small-button {
+  min-width: 84px;
+  padding: 9px 14px;
+  border-color: transparent;
+}
+
+.danger {
+  border-color: #b3391b;
+  background: #b3391b;
+  color: #fff;
+}
+
+.danger:hover {
+  border-color: #82270f;
+  background: #82270f;
+}
+
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keys td:last-child {
+  min-width: 190px;
+  height: 56px;
+}
+
+.keys :is(th, td):not(:last-child) {
+  text-align: left;
+}
+
+.keys code {
+  white-space: nowrap;
+}
+
+.keys .is-off {
+  color: var(--muted);
+}
+
+.keys .is-off th {
+  font-weight: 400;
 }
 
 .ranges {
@@ -711,6 +828,60 @@ tbody th {
   /* Every second date, so they don't touch. */
   .bars li:nth-last-child(even) .bar-day {
     display: none;
+  }
+
+  .new-key form,
+  .made-key div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar nav {
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  /* Only the logo fits next to the dashboard links. The name stays for screen readers. */
+  .topbar:has(form) .brand span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  /* Each key becomes a block: the app and its button on top, the rest below. */
+  .table:has(.keys) {
+    overflow: visible;
+  }
+
+  .keys thead {
+    display: none;
+  }
+
+  .keys tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px 0;
+  }
+
+  .keys tbody tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .keys :is(th, td) {
+    padding: 0;
+  }
+
+  .keys td:last-child {
+    grid-area: 1 / 2;
+    min-width: 0;
+    height: auto;
+  }
+
+  .keys td:nth-child(3) {
+    color: var(--muted);
+    text-align: right;
   }
 
   .stats {

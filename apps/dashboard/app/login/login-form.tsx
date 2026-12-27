@@ -11,6 +11,7 @@ export function LoginForm() {
       <label htmlFor="password">Password</label>
       <input
         id="password"
+        className="field"
         name="password"
         type="password"
         autoComplete="current-password"

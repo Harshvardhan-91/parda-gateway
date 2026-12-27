@@ -29,7 +29,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
-- **Dashboard:** charts of requests and hidden values, behind a password
+- **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
 - **Demo page:** shows what you typed, what the model received, what it replied and what you see
 
 ## Getting started
@@ -61,7 +61,7 @@ Keys are optional, and need [Docker](https://docs.docker.com/get-docker/) for th
 
 1. Add the `DATABASE_URL` line from `.env.example` to your `.env`.
 2. Start the database and create its tables with `pnpm db`.
-3. Make a key with `pnpm keys create "My app"`. It is shown only once.
+3. Make a key with `pnpm keys create "My app"`, or on the Keys page of the [dashboard](#dashboard). It is shown only once.
 
 Restart `pnpm dev`. Every request to `/v1` now needs the key:
 
@@ -84,6 +84,8 @@ Bank chatbot: 2 requests, 0 failed
 ### Dashboard
 
 Add an `ADMIN_PASSWORD` of at least 12 characters to your `.env`, restart `pnpm dev`, and open `http://localhost:3000/dashboard`. It needs the database from the step above.
+
+The Usage page shows charts, and the Keys page makes keys and turns them off. A key that is off can't be turned on again.
 
 ![The dashboard, with made-up numbers.](docs/dashboard.png)
 
@@ -212,7 +214,7 @@ benchmark/        Message generator and scoring
 
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
-- Managing API keys and per-project policies in the dashboard
+- Per-project policies in the dashboard
 - TypeScript SDK and Docker Compose setup
 
 ## Limitations

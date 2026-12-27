@@ -8,6 +8,8 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  // "next dev" would print what is sent to the server, and that can be private.
+  logging: { serverFunctions: false },
   transpilePackages: ["@parda/database"],
   serverExternalPackages: ["@prisma/client", "@prisma/adapter-pg", "pg"],
   // These two stop "next dev" from creating an AGENTS.md file.

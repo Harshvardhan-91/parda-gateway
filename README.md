@@ -61,6 +61,7 @@ docker compose up
 The first start builds everything and takes a few minutes. Later starts take about 20 seconds. Then open:
 
 - `http://localhost:3000` for the demo page
+- `http://localhost:3000/docs` for the SDK docs
 - `http://localhost:3000/dashboard/keys` to make an API key
 - `http://localhost:8080` is the gateway for your apps. It always needs a key here.
 
@@ -163,7 +164,7 @@ for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.
 
 ### SDK
 
-The [SDK](packages/sdk/README.md) does the same in fewer lines, and has no dependencies:
+The [SDK](packages/sdk/README.md) does the same in fewer lines, and has no dependencies. Install it with `npm install @parda/sdk`. It needs Node.js 22 or newer.
 
 ```js
 import { Parda } from "@parda/sdk";
@@ -171,8 +172,6 @@ import { Parda } from "@parda/sdk";
 const parda = new Parda({ apiKey: "parda_your_key" });
 const { text } = await parda.chat("Mera PAN ABCDE1234F hai. Confirm karo.");
 ```
-
-It is not on npm yet. To try it, run `pnpm --filter @parda/sdk pack --pack-destination .` in this folder, then `npm install /path/to/parda-sdk-0.1.0.tgz` in your app.
 
 ## How it works
 
@@ -286,7 +285,6 @@ benchmark/        Message generator and scoring
 ## Planned
 
 - Encrypted storage for placeholders
-- Publishing the SDK on npm
 
 ## Limitations
 

@@ -12,8 +12,7 @@ const START = `docker compose up`;
 
 const KEY = `PARDA_API_KEY=parda_your_key`;
 
-const INSTALL = `pnpm --filter @parda/sdk pack --pack-destination .
-npm install /path/to/parda-sdk-0.1.0.tgz`;
+const INSTALL = `npm install @parda/sdk`;
 
 const QUICK = `import { Parda } from "@parda/sdk";
 
@@ -136,8 +135,8 @@ export default function Docs() {
           <section id="install">
             <h2>Install</h2>
             <p>
-              The SDK is not on npm yet. Pack it from this project, then install that file in your
-              app. It needs Node.js 22 or newer, and it has no other dependencies.
+              Install the SDK from npm. It needs Node.js 22 or newer, and it has no other
+              dependencies.
             </p>
             <Code label="Terminal" text={INSTALL} />
           </section>

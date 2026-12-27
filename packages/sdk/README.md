@@ -2,6 +2,12 @@
 
 Use [Parda Gateway](https://github.com/Harshvardhan-91/parda-gateway) from your Node.js app. It hides personal data before a message reaches the AI, and puts it back in the reply.
 
+```bash
+npm install @parda/sdk
+```
+
+It needs Node.js 22 or newer, and it has no other dependencies.
+
 ```js
 import { Parda } from "@parda/sdk";
 

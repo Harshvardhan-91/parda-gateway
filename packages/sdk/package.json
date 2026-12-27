@@ -1,19 +1,31 @@
 {
   "name": "@parda/sdk",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
   "description": "Use Parda Gateway from your app in a few lines",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harshvardhan-91/parda-gateway.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/Harshvardhan-91/parda-gateway/tree/main/packages/sdk",
+  "bugs": {
+    "url": "https://github.com/Harshvardhan-91/parda-gateway/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     "types": "./dist/index.d.ts",
     "default": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

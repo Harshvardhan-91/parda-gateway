@@ -1,4 +1,4 @@
-import { connectDatabase, findProjectId, saveUsage } from "@parda/database";
+import { connectDatabase, findProject, saveUsage } from "@parda/database";
 import { createApp } from "./app.ts";
 import { isDemoOn } from "./demo-guard.ts";
 import { checksNames, detectFromSettings } from "./detection.ts";
@@ -19,7 +19,7 @@ const app = createApp({
   detect: detectFromSettings,
   askModel: apiKey ? createModel({ apiKey, model }) : undefined,
   streamModel: apiKey ? createStreamModel({ apiKey, model }) : undefined,
-  findProject: db && ((key) => findProjectId(db, key)),
+  findProject: db && ((key) => findProject(db, key)),
   saveUsage: db && ((usage) => saveUsage(db, usage)),
   demo,
 });

@@ -3,7 +3,7 @@ import { createApp } from "../src/app.ts";
 import { withServer } from "./send.ts";
 
 const KEY = "parda_fake-key";
-const findProject = async (key: string) => (key === KEY ? 1 : undefined);
+const findProject = async (key: string) => (key === KEY ? { id: 1, hiddenTypes: null } : undefined);
 
 function post(app: ReturnType<typeof createApp>, path: string, authorization?: string, body = '{"text":"hi"}') {
   return withServer(app, async (url) => {

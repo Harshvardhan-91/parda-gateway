@@ -59,23 +59,35 @@ function findGroups(text: string): Word[][] {
 
   const matches = [...text.matchAll(WORD)];
   matches.forEach((match, i) => {
-    const word = match[0].normalize("NFC").toLowerCase();
-    const previous = group.at(-1);
-    if (previous) {
-      const gap = text.slice(previous.end, match.index);
-      const isShortForm = SHORT_FORM.test(previous.text);
-      if (/[^\s,.:#()–-]/.test(gap) || (/[.:]/.test(gap) && !isShortForm)) endGroup();
-      else if (/[,\n]/.test(gap)) part += 1;
-    }
+    // "Kolkata17" is a city with digits stuck to it.
+    const stuck = /^(\p{L}+)([0-9]{1,6})$/u.exec(match[0]);
+    const pieces =
+      stuck && CITIES.has(stuck[1]!.normalize("NFC").toLowerCase())
+        ? [
+            { text: stuck[1]!, start: match.index, end: match.index + stuck[1]!.length },
+            { text: stuck[2]!, start: match.index + stuck[1]!.length, end: match.index + match[0].length },
+          ]
+        : [{ text: match[0], start: match.index, end: match.index + match[0].length }];
 
-    // "main" is also "I am", and "a" is a normal word, but not in "Main Road" and "A Block".
-    const next = matches[i + 1]?.[0].toLowerCase() ?? "";
-    const isPlaceName = (word === "main" || word === "a") && PLACE_ENDINGS.has(next);
-    if ((OUTSIDE_WORDS.has(word) && !isPlaceName) || LONG_NUMBER.test(word)) {
-      endGroup();
-      return;
+    for (const piece of pieces) {
+      const word = piece.text.normalize("NFC").toLowerCase();
+      const previous = group.at(-1);
+      if (previous) {
+        const gap = text.slice(previous.end, piece.start);
+        const isShortForm = SHORT_FORM.test(previous.text);
+        if (/[^\s,.:#()–-]/.test(gap) || (/[.:]/.test(gap) && !isShortForm)) endGroup();
+        else if (/[,\n]/.test(gap)) part += 1;
+      }
+
+      // "main" is also "I am", and "a" is a normal word, but not in "Main Road" and "A Block".
+      const next = matches[i + 1]?.[0].toLowerCase() ?? "";
+      const isPlaceName = (word === "main" || word === "a") && PLACE_ENDINGS.has(next);
+      if ((OUTSIDE_WORDS.has(word) && !isPlaceName) || LONG_NUMBER.test(word)) {
+        endGroup();
+        continue;
+      }
+      group.push({ text: word, start: piece.start, end: piece.end, part });
     }
-    group.push({ text: word, start: match.index, end: match.index + match[0].length, part });
   });
   endGroup();
   return groups;
@@ -162,6 +174,9 @@ function findEdges(group: Word[], clues: Clue[]): [first: number, last: number] 
     const sameOrNext = rest.filter((word) => word.part <= group[last]!.part + 1);
     if (sameOrNext.length <= MAX_WORDS_AFTER) last += sameOrNext.length;
   }
+  // "Kolkata17": only digits that were stuck to the city, with nothing between them.
+  const after = group[last + 1];
+  if (after && /^[0-9]{1,6}$/.test(after.text) && after.start === group[last]!.end) last += 1;
   return [first, last];
 }
 

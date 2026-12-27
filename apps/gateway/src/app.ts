@@ -48,7 +48,9 @@ export function createApp({
     }
 
     try {
-      const findings = findRepeatedNames([text], [await detect(text)])[0]!;
+      const found = findRepeatedNames([text], [await detect(text)])[0]!;
+      const hiddenTypes = res.locals.hiddenTypes as string[] | null | undefined;
+      const findings = hiddenTypes ? found.filter((finding) => hiddenTypes.includes(finding.type)) : found;
       const hidden = redact(text, findings);
       countHidden(res, findings);
       res.json({ text: hidden, findings });

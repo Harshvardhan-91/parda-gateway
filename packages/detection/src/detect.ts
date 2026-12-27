@@ -6,6 +6,7 @@ import { cleanText } from "./invisible.ts";
 import { dropLabelledIds } from "./labels.ts";
 import { detectPan } from "./pan.ts";
 import { detectPhone } from "./phone.ts";
+import { detectSaid } from "./said.ts";
 import { detectSpoken } from "./spoken.ts";
 import type { Finding } from "./types.ts";
 import { detectUpi } from "./upi.ts";
@@ -59,5 +60,11 @@ function runDetectors(text: string): Finding[] {
 export function detect(original: string): Finding[] {
   const { text, toOriginal } = cleanText(original);
   // The digits are always checked too, so reading words can only add findings.
-  return toOriginal(mergeOverlaps([...runDetectors(text), ...detectSpoken(text, runDetectors)]));
+  return toOriginal(
+    mergeOverlaps([
+      ...runDetectors(text),
+      ...detectSpoken(text, runDetectors),
+      ...detectSaid(text, runDetectors),
+    ]),
+  );
 }

@@ -24,12 +24,14 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Addresses:** found by adding up clues, such as "flat 302", "Laxmi Nagar", a city and a PIN code
 - **Checksum validation:** Verhoeff for Aadhaar and Luhn for cards, to reduce false matches
 - **Messy input:** handles spaces and symbols inside numbers, such as `98765 / 43210`, invisible characters, and Hinglish sentences
-- **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six" and digits like ९८७
+- **Numbers in words:** understands "nau aath saat double five", "ninety eight seventy six", Hindi pairs such as "atthanve chhihattar", and digits like ९८७
+- **Said aloud:** hides an email or UPI ID written as words, such as "ritu dot sharma at gmail dot com"
 - **Numbers split across messages:** "mera number 98765" and then "43210" are joined, and both parts are hidden
 - **Reversible masking:** the same value always gets the same placeholder within a conversation
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
+- **Rules for each app:** on the dashboard, choose which types an app hides. The others reach the AI
 - **SDK:** use the gateway from Node.js in a few lines
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
@@ -109,7 +111,7 @@ Bank chatbot: 2 requests, 0 failed
 
 Add an `ADMIN_PASSWORD` of at least 12 characters to your `.env`, restart, and open `http://localhost:3000/dashboard`. With `pnpm dev`, it also needs the database from the step above.
 
-The Usage page shows charts, and the Keys page makes keys and turns them off. A key that is off can't be turned on again.
+The Usage page shows charts, and the Keys page makes keys and turns them off. A key that is off can't be turned on again. The Rules page chooses which types each app hides. By default every type is hidden.
 
 ![The dashboard, with made-up numbers.](docs/dashboard.png)
 
@@ -283,9 +285,7 @@ benchmark/        Message generator and scoring
 
 ## Planned
 
-- Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
-- Per-project policies in the dashboard
 - Publishing the SDK on npm
 
 ## Limitations
@@ -295,6 +295,7 @@ benchmark/        Message generator and scoring
 - Some harmless numbers are still hidden. An order ID that looks like a phone number is let through only when a clear label such as `order id` is right before it. This is on purpose, because a leak is worse than a false alarm.
 - Names that are also normal words, such as "asha" or "suraj", are remembered only when they start with a capital letter.
 - Addresses without clear clues can be missed or only partly hidden, such as "near Dadar station, Mumbai".
+- An email said with a domain that is not a well-known mailbox, such as "ravi at mycompany dot com", is hidden only when the name itself contains "dot" or "underscore".
 - The first part of a split number reaches the model before the second part is sent. After that, all parts are hidden.
 - Names of famous people are hidden too, so the model can't answer questions about them.
 - Someone who tries hard can still write a number in a way that is not found, such as with letters between the digits.

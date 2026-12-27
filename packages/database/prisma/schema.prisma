@@ -13,6 +13,8 @@ model Project {
   id        Int      @id @default(autoincrement())
   name      String   @unique
   createdAt DateTime @default(now())
+  /// Types this app hides. Empty means every type.
+  hiddenTypes String[] @default([])
   keys      ApiKey[]
   requests  Request[]
 }

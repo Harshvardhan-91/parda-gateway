@@ -5,11 +5,13 @@ import type { Finding } from "./types.ts";
 const NORMAL = `[A-Z]{5}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[A-Z]`;
 // The same with a gap between every character: "A B C D E 1 2 3 4 F".
 const SPACED_OUT = "[A-Z](?:[ .-][A-Z]){4}(?:[ .-][0-9]){4}[ .-][A-Z]";
+// Letters said one by one, then the digits: "D S A P N 6180 E".
+const SPACED_LETTERS = `[A-Z](?:[ .-][A-Z]){4}${WIDE_GAP}[0-9]{4}${WIDE_GAP}[A-Z]`;
 
 // It must not start inside a longer code, but the word "pan" may be joined to it.
 // We don't use \b because it treats "_" as a letter and would miss "PAN_ABCDE1234F".
 const START = "(?:(?<![A-Z0-9])|(?<=(?<![A-Z0-9])pan))";
-const PAN = new RegExp(`${START}(?:${NORMAL}|${SPACED_OUT})(?![0-9])`, "giu");
+const PAN = new RegExp(`${START}(?:${NORMAL}|${SPACED_OUT}|${SPACED_LETTERS})(?![0-9])`, "giu");
 
 const MENTIONS_PAN = /(?<![A-Z])pan(?![A-Z])|पैन/i;
 

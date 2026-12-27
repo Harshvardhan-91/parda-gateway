@@ -5,6 +5,7 @@ import { TopBar } from "./top-bar";
 const PAGES = [
   { name: "Usage", href: "/dashboard" },
   { name: "Keys", href: "/dashboard/keys" },
+  { name: "Rules", href: "/dashboard/rules" },
 ];
 
 /** The top bar and footer that every private page has. */

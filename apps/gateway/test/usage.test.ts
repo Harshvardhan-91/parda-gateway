@@ -12,7 +12,7 @@ afterEach(() => vi.restoreAllMocks());
 async function track(options: Parameters<typeof createApp>[0], path: string, body: unknown) {
   const saved: Usage[] = [];
   const app = createApp({
-    findProject: async () => 7,
+    findProject: async () => ({ id: 7, hiddenTypes: null }),
     saveUsage: async (usage) => void saved.push(usage),
     ...options,
   });
@@ -92,7 +92,7 @@ describe("usage", () => {
     };
     const app = createApp({
       streamModel,
-      findProject: async () => 7,
+      findProject: async () => ({ id: 7, hiddenTypes: null }),
       saveUsage: async (usage) => void saved.push(usage),
     });
     await withServer(app, async (url) => {

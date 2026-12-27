@@ -33,7 +33,7 @@ export function readMessages(value: unknown): ChatMessage[] | undefined {
  * Hides personal data in every message. The vault can put it back in the reply.
  * `findings` has one list for each message that was passed in.
  */
-export async function hideMessages(messages: ChatMessage[], detect: Detect) {
+export async function hideMessages(messages: ChatMessage[], detect: Detect, hiddenTypes?: string[] | null) {
   const found = await Promise.all(messages.map(async ({ content }) => detect(content)));
   // A name found in one message is hidden in all of them.
   const withNames = findRepeatedNames(
@@ -46,11 +46,14 @@ export async function hideMessages(messages: ChatMessage[], detect: Detect) {
     withNames,
     vault,
   );
+  const kept = hiddenTypes
+    ? findings.map((list) => list.filter((finding) => hiddenTypes.includes(finding.type)))
+    : findings;
   const hidden = messages.map(({ role, content }, i) => ({
     role,
-    content: redact(content, findings[i]!, vault),
+    content: redact(content, kept[i]!, vault),
   }));
-  return { messages: [PLACEHOLDER_RULE, ...hidden], findings, vault };
+  return { messages: [PLACEHOLDER_RULE, ...hidden], findings: kept, vault };
 }
 
 /** Hides personal data, asks the AI, then puts the real values back in its reply. */
@@ -74,7 +77,7 @@ export function chatHandler(
     // The app sends the whole conversation every time, so one vault per request is enough.
     let hidden: Awaited<ReturnType<typeof hideMessages>>;
     try {
-      hidden = await hideMessages(messages, detect);
+      hidden = await hideMessages(messages, detect, res.locals.hiddenTypes);
     } catch {
       // Fail closed: if we can't hide the data, the AI gets nothing.
       res.status(503).json({ error: "detection_failed" });

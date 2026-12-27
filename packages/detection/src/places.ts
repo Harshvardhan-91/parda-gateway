@@ -17,7 +17,8 @@ export const NUMBER_WORDS = words("no nos number num nambar नंबर नम�
 
 /** Comes after a place's own name: "Gandhi Nagar", "MG Road", "Andheri West". */
 export const PLACE_ENDINGS = words(`
-  road rd street st marg path lane gali nagar colony society apartment apartments apts residency
+  road rd street st marg path lane gali nagar colony society apartment apartments apt apts residency
+  plaza stand circus mall mandir temple masjid mosque church gurudwara gurdwara
   heights towers villa villas complex estate enclave vihar puram extension extn layout park garden
   gardens bazar bazaar market chowk chauraha circle lines cantt gaon mohalla ganj wadi pura kunj
   puri bagh west east bhawan bhavan niwas nivas sadan kutir block phase tower
@@ -65,6 +66,7 @@ export const OUTSIDE_WORDS = words(`
   address live lives living lived stay stays staying reside send deliver delivery courier ship
   please pls plz kindly thanks thank update change shift shifted moved call contact phone mobile
   email mail name pan aadhaar aadhar kyc upi loan emi account bank branch office card statement
+  adress addr
   hello hi dear sir madam regards located there here
   t-20 parcel order pickup home ghar interest rate status nominee permanent billing
   mera meri mere main mai mein hum hamara hamari humara tum tumhara aap aapka aapki hai hain hoon hu
@@ -78,4 +80,4 @@ export const OUTSIDE_WORDS = words(`
 
 /** The message is about someone's address, so fewer clues are needed. */
 export const MENTIONS_ADDRESS =
-  /(?<!\p{L})(?:address|pata|live|living|lives|stay|staying|reside|deliver|delivery|courier|parcel|ship|ghar|घर|reh?ta|reh?ti|reh?te|raht[aie]|पता|रहता|रहती|रहते)(?!\p{L})/iu;
+  /(?<!\p{L})(?:address|addr|pata|live|living|lives|stay|staying|reside|deliver|delivery|courier|parcel|ship|ghar|घर|reh?ta|reh?ti|reh?te|raht[aie]|पता|रहता|रहती|रहते)(?!\p{L})/iu;

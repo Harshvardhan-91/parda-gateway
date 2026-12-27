@@ -453,6 +453,18 @@ body:has([data-view="gemini"]) {
   }
 }
 
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+}
+.rules label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
 /* Login and dashboard */
 .panel {
   padding: 24px 28px 28px;

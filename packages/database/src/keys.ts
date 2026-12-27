@@ -37,6 +37,40 @@ export async function findProjectId(db: Database, key: string): Promise<number |
   return found?.projectId;
 }
 
+/** The project and the types it hides. An empty list means every type. */
+export async function findProject(
+  db: Database,
+  key: string,
+): Promise<{ id: number; hiddenTypes: string[] | null } | undefined> {
+  if (!KEY.test(key)) return undefined;
+  const found = await db.apiKey.findUnique({
+    where: { hash: hashKey(key), revokedAt: null },
+    select: { project: { select: { id: true, hiddenTypes: true } } },
+  });
+  if (!found) return undefined;
+  const { id, hiddenTypes } = found.project;
+  return { id, hiddenTypes: hiddenTypes.length === 0 ? null : hiddenTypes };
+}
+
+export function listProjects(db: Database) {
+  return db.project.findMany({
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, hiddenTypes: true },
+  });
+}
+
+const TYPES = ["PAN", "PHONE", "AADHAAR", "EMAIL", "UPI", "CARD", "NAME", "ADDRESS"];
+
+/** Saves which types an app hides. An empty list, or every type, means hide everything. */
+export async function setHiddenTypes(db: Database, projectId: number, types: string[]): Promise<boolean> {
+  const hiddenTypes = [...new Set(types)].filter((type) => TYPES.includes(type));
+  const { count } = await db.project.updateMany({
+    where: { id: projectId },
+    data: { hiddenTypes: hiddenTypes.length === TYPES.length ? [] : hiddenTypes },
+  });
+  return count > 0;
+}
+
 export function listApiKeys(db: Database) {
   return db.apiKey.findMany({
     orderBy: { id: "asc" },

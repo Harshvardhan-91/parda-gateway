@@ -9,5 +9,6 @@
 **/*.log
 packages/database/generated
 benchmark
+packages/sdk
 docs
 services

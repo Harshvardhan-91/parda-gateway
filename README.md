@@ -28,6 +28,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **OpenAI-style API:** send the usual `messages` and get the usual reply
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
+- **SDK:** use the gateway from Node.js in a few lines
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
 - **One command to start:** Docker runs every part, and the part that reads raw messages has no internet access
@@ -156,6 +157,19 @@ const stream = await client.chat.completions.create({
 for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
 ```
 
+### SDK
+
+The [SDK](packages/sdk/README.md) does the same in fewer lines, and has no dependencies:
+
+```js
+import { Parda } from "@parda/sdk";
+
+const parda = new Parda({ apiKey: "parda_your_key" });
+const { text } = await parda.chat("Mera PAN ABCDE1234F hai. Confirm karo.");
+```
+
+It is not on npm yet. To try it, run `pnpm --filter @parda/sdk pack --pack-destination .` in this folder, then `npm install /path/to/parda-sdk-0.1.0.tgz` in your app.
+
 ## How it works
 
 ```mermaid
@@ -214,6 +228,7 @@ apps/
 packages/
   detection/      Patterns, checksums, masking and restoring
   database/       PostgreSQL tables, API keys and usage counts
+  sdk/            Client for Node.js apps
 services/
   detector/       Python service that finds names
 benchmark/        Message generator and scoring
@@ -238,7 +253,7 @@ benchmark/        Message generator and scoring
 - Hindi number pairs, such as "atthanve chhihattar"
 - Encrypted storage for placeholders
 - Per-project policies in the dashboard
-- TypeScript SDK
+- Publishing the SDK on npm
 
 ## Limitations
 

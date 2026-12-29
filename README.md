@@ -32,7 +32,7 @@ parda-gateway is built for that messy input, and includes a benchmark that shows
 - **Streaming replies:** the reply can arrive piece by piece, with the real values already in place
 - **API keys:** give each app its own key, and turn it off at any time
 - **Rules for each app:** on the dashboard, choose which types an app hides. The others reach the AI
-- **SDK:** use the gateway from Node.js in a few lines. The demo has a Docs page that shows how
+- **SDK:** use the gateway from Node.js in a few lines. The docs site in `apps/docs` explains how
 - **Usage counts:** see how many requests each app made and how many values were hidden, without saving any message
 - **Dashboard:** see charts of requests and hidden values, and make or turn off keys, behind a password
 - **One command to start:** Docker runs every part, and the part that reads raw messages has no internet access
@@ -164,7 +164,7 @@ for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.
 
 ### SDK
 
-The [SDK](packages/sdk/README.md) does the same in fewer lines, and has no dependencies. Install it with `npm install @parda/sdk`. It needs Node.js 22 or newer.
+The [SDK](packages/sdk/README.md) does the same in fewer lines, and has no dependencies. Install it with `npm install @parda/sdk`. It needs Node.js 22 or newer. The public docs live in [`apps/docs`](apps/docs).
 
 ```js
 import { Parda } from "@parda/sdk";
@@ -258,6 +258,7 @@ Run it with `pnpm compare` while `pnpm detector` is running. Results are saved i
 apps/
   gateway/        Express API
   dashboard/      Next.js demo page and dashboard
+  docs/           Public docs site for the SDK
 packages/
   detection/      Patterns, checksums, masking and restoring
   database/       PostgreSQL tables, API keys and usage counts
@@ -280,7 +281,10 @@ benchmark/        Message generator and scoring
 | `pnpm detector` | Starts only the Python service |
 | `pnpm benchmark` | Runs the benchmark. Needs the Python service running |
 | `pnpm compare` | Compares Parda with Microsoft Presidio. Needs the Python service running |
+| `pnpm --filter @parda/docs dev` | Starts the public docs site on `http://localhost:3002` |
 | `pnpm typecheck` | Checks types |
+
+To put the docs on Vercel, import this repository and set the root directory to `apps/docs`. The gateway itself stays on your own machine.
 
 ## Planned
 

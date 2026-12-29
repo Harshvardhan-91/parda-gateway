@@ -24,7 +24,9 @@ export function useTestDatabase(label: string): () => Database {
     await main.$executeRawUnsafe(`CREATE DATABASE ${name} TEMPLATE template0`);
     const testUrl = new URL(url!);
     testUrl.pathname = name;
-    execFileSync("pnpm", ["migrate"], {
+    // The client is already generated once before the tests. Generating again here
+    // would clash when two test files start together.
+    execFileSync("pnpm", ["exec", "prisma7", "migrate", "deploy"], {
       cwd: fileURLToPath(new URL("..", import.meta.url)),
       env: { ...process.env, DATABASE_URL: testUrl.href },
     });
